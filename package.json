@@ -1,0 +1,130 @@
+{
+  "name": "omnicog-studio",
+  "version": "0.1.0",
+  "description": "Desktop workbench for OmniCog collectives",
+  "homepage": "https://github.com/Jpmullins/omnicog-studio",
+  "license": "Apache-2.0",
+  "type": "module",
+  "desktopName": "omnicog.desktop",
+  "main": "build/src/desktop/main.js",
+  "bin": {
+    "omnicog-studio": "build/src/daemon/cli.js"
+  },
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "postinstall": "node scripts/backport-zod-bounds.mjs",
+    "preview": "node scripts/backport-zod-bounds.mjs && vite --host 127.0.0.1",
+    "check": "node scripts/backport-zod-bounds.mjs && tsc --noEmit",
+    "build": "node scripts/backport-zod-bounds.mjs && tsc && vite build && vite build --config vite.mcp.config.mjs && node scripts/package-worker.mjs --desktop",
+    "test": "node scripts/backport-zod-bounds.mjs && tsc && node --test build/tests/*.test.js",
+    "package": "npm run build && electron-builder",
+    "package:worker": "npm run check && node scripts/package-worker.mjs",
+    "bootstrap": "node scripts/bootstrap.mjs"
+  },
+  "dependencies": {
+    "@a2a-js/sdk": "1.3.0",
+    "@a2ui/react": "0.16.1",
+    "@a2ui/web_core": "0.16.1",
+    "@ag-ui/core": "1.0.5",
+    "@ag-ui/encoder": "1.0.5",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/ext-apps": "1.1.2",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/hashes": "1.8.0",
+    "csv-parse": "7.0.3",
+    "express": "5.3.0",
+    "jose": "^6.2.18",
+    "lucide-react": "^0.577.0",
+    "markdown-it": "14.3.3",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "saxes": "6.0.0",
+    "semver": "7.8.6",
+    "three": "^0.187.0",
+    "zod": "4.6.7",
+    "@omnicog/core": "file:.dependencies/omnicog-core-0.1.0.tgz",
+    "@omnicog/worlds": "file:.dependencies/omnicog-worlds-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@ag-ui/client": "1.0.5",
+    "@types/express": "^5.0.6",
+    "@types/markdown-it": "14.1.2",
+    "@types/node": "^24.12.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/semver": "7.8.0",
+    "@types/three": "^0.187.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^6.0.0",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "2.3.4"
+  },
+  "build": {
+    "appId": "org.omnicog.desktop",
+    "productName": "Omnicog",
+    "directories": {
+      "output": "release"
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
+    },
+    "files": [
+      "LICENSE",
+      "build/**",
+      "dist/**",
+      "!build/tests/**",
+      "!**/node_modules/@oven/bun-*/**",
+      "!**/node_modules/@rollup/rollup-*/**",
+      "!**/node_modules/@napi-rs/canvas*/**"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "syncDesktopName": true,
+      "category": "Development"
+    },
+    "appImage": {
+      "executableArgs": []
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libasound2t64 | libasound2",
+        "libcups2t64 | libcups2",
+        "libgbm1"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.developer-tools"
+    }
+  },
+  "overrides": {
+    "@a2ui/react": {
+      "zod": "$zod"
+    },
+    "@a2ui/web_core": {
+      "zod": "$zod"
+    }
+  },
+  "productName": "Omnicog"
+}

@@ -1,0 +1,36 @@
+name: Intel WebGL probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    name: ${{ matrix.image }}
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [macos-15-intel, macos-26-intel, macos-15]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.21.0'
+      - name: Probe the pinned Electron version
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/probe" electron@45.5.0 --no-audit --no-fund
+          cat > "$RUNNER_TEMP/probe/probe.cjs" <<'JS'
+          const { app, BrowserWindow } = require('electron');
+          app.whenReady().then(() => {
+            const window = new BrowserWindow({ show: true });
+            window.loadURL('data:text/html,WebGL probe');
+          });
+          JS
+          npm_config_arch=x64 node "$RUNNER_TEMP/probe/node_modules/electron/install.js"
+          electron="$RUNNER_TEMP/probe/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+          lipo -archs "$electron"
+          node scripts/probe-electron-x64.mjs "$electron" "$RUNNER_TEMP/probe/probe.cjs"

@@ -1,0 +1,24 @@
+:root { background: transparent; }
+:root[data-host-theme="dark"] { color-scheme: dark; }
+body { min-width: 0; }
+.swarm-embed { padding: 12px; }
+.swarm-embed > header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 12px; }
+.swarm-embed h1 { font-size: clamp(16px, 3.2vw, 22px); line-height: 1.25; overflow-wrap: anywhere; }
+.swarm-embed-status { padding: 4px 7px; border-radius: 5px; background: var(--tint); color: var(--ink); font: 11px var(--mono); }
+[data-host-theme="dark"] .swarm-embed > header h1 { color: #ebf4ee; }
+.swarm-embed-tools { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.swarm-embed-tools button { font-size: 11px; white-space: nowrap; background: var(--surface); color: var(--green-strong); }
+.swarm-embed-tools button[aria-pressed="true"] { background: var(--green-soft); }
+.swarm-embed .observation-viewport { min-height: 360px; }
+.swarm-embed .observed-board { max-height: 400px; }
+.swarm-embed .callout { margin-bottom: 8px; }
+.swarm-embed > .workspace-views { background: var(--canvas); border-radius: 10px; }
+@media (max-width: 920px) {
+  .swarm-embed .observation { grid-template-columns: minmax(0, 1.25fr) minmax(235px, 1fr); }
+}
+@media (max-width: 685px) {
+  .swarm-embed { padding: 6px; }
+  .swarm-embed .observation { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .swarm-embed .observation-viewport { min-height: 310px; }
+  .swarm-embed .observed-board { max-height: 310px; }
+}

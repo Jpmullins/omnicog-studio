@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+release/
+*.log
+.env*
+.DS_Store
+/platform/target/
+/scripts/__pycache__/
+/sdk/python/**/__pycache__/
+/sdk/python/*.egg-info/
+/.dependencies/
+/public
+/research

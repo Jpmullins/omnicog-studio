@@ -1,0 +1,107 @@
+name: Linux Debian package checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/linux-package.yml'
+      - 'index.html'
+      - 'package*.json'
+      - 'research/experiments/**'
+      - 'scripts/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'tsconfig.json'
+      - 'vite*.mjs'
+
+defaults:
+  run:
+    working-directory: studio
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Linux ${{ matrix.deb_arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x64
+            cpu: x86_64
+            deb_arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            cpu: aarch64
+            deb_arch: arm64
+    env:
+      OMNICOG_ARCH: ${{ matrix.arch }}
+      OMNICOG_CPU: ${{ matrix.cpu }}
+      OMNICOG_DEB_ARCH: ${{ matrix.deb_arch }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          path: studio
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ vars.OMNICOG_CORE_REPOSITORY || 'Jpmullins/omnicog' }}
+          ref: ${{ vars.OMNICOG_CORE_REF || 'main' }}
+          token: ${{ secrets.OMNICOG_DEPENDENCY_READ_TOKEN || github.token }}
+          persist-credentials: false
+          path: omnicog
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ vars.OMNICOG_WORLDS_REPOSITORY || 'Jpmullins/omnicog-worlds' }}
+          ref: ${{ vars.OMNICOG_WORLDS_REF || 'codex/worlds-extraction' }}
+          token: ${{ secrets.OMNICOG_DEPENDENCY_READ_TOKEN || github.token }}
+          persist-credentials: false
+          path: omnicog-worlds
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.21.0'
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm run bootstrap
+      - run: npm test
+      - name: Build the Debian package
+        run: npm run package -- --linux deb "--$OMNICOG_ARCH" '--config.deb.maintainer=Omnicog QA <qa@example.invalid>' --publish never
+      - name: Install from the package on Ubuntu
+        shell: bash
+        run: |
+          test "$(uname -m)" = "$OMNICOG_CPU"
+          shopt -s nullglob
+          packages=(release/omnicog-studio_*_"$OMNICOG_DEB_ARCH".deb)
+          test "${#packages[@]}" -eq 1
+          package="${packages[0]}"
+          test "$(dpkg-deb -f "$package" Architecture)" = "$OMNICOG_DEB_ARCH"
+          mkdir -p release/linux-check
+          sha256sum "$package" > release/linux-check/package.sha256
+          sudo apt-get update -q
+          sudo apt-get install -y "$PWD/$package" xvfb xauth dbus-x11
+          test "$(dpkg-query -W -f='${Architecture} ${db:Status-Status}' omnicog-studio)" = "$OMNICOG_DEB_ARCH installed"
+          test "$(readlink -f /usr/bin/omnicog-studio)" = /opt/Omnicog/omnicog-studio
+          test "$(ELECTRON_RUN_AS_NODE=1 /usr/bin/omnicog-studio -p 'process.arch')" = "$OMNICOG_ARCH"
+          if grep -qx Y /sys/module/apparmor/parameters/enabled 2>/dev/null; then
+            cmp /etc/apparmor.d/omnicog-studio /opt/Omnicog/resources/apparmor-profile
+            sudo grep '^omnicog-studio ' /sys/kernel/security/apparmor/profiles > release/linux-check/apparmor.txt
+          fi
+      - name: Launch from the installed entry point
+        run: xvfb-run -a dbus-run-session -- node scripts/verify-desktop-package.mjs /usr/bin/omnicog-studio release/linux-check
+      - name: Save verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: linux-${{ matrix.deb_arch }}-evidence
+          path: studio/release/linux-check/
+          if-no-files-found: ignore
+          retention-days: 7

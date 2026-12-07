@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "omnicog",
+  "version": "0.1.0",
+  "description": "Inspect and run shared Omnicog swarms from a local desktop session.",
+  "license": "Apache-2.0",
+  "extensions": {
+    "com.openai": {
+      "interface": { "displayName": "Omnicog", "shortDescription": "Your local swarm workspace" }
+    }
+  }
+}
