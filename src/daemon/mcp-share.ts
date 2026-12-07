@@ -4,8 +4,8 @@ import type { IncomingMessage, Server, ServerResponse } from 'node:http'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 import { z } from 'zod'
-import { mcpDraftScope, mcpShareScope } from "@omnicog/core/shared/mcp-swarm"
-import type { McpShareCommand, McpShareConnection, McpShareGrant } from "@omnicog/core/shared/mcp-swarm"
+import { mcpDraftScope, mcpShareScope } from "../shared/mcp-swarm.js"
+import type { McpShareCommand, McpShareConnection, McpShareGrant } from "../shared/mcp-swarm.js"
 import { swarmMcpServer } from './mcp.js'
 import type { Store } from './store.js'
 

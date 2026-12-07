@@ -2,9 +2,9 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { basename } from 'node:path'
 import { realpath } from 'node:fs/promises'
-import { repositorySchema } from "@omnicog/core/shared/coding"
-import type { CodingRepository } from "@omnicog/core/shared/coding"
-import { repositoryEvidencePaths } from "@omnicog/core/shared/repository-evidence"
+import { repositorySchema } from "../shared/coding.js"
+import type { CodingRepository } from "../shared/coding.js"
+import { repositoryEvidencePaths } from "../shared/repository-evidence.js"
 import { sourceSchema, sourceTextLimit } from '../shared/protocol.js'
 
 const execute = promisify(execFile)

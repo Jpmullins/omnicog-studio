@@ -3,8 +3,8 @@ import { societyWorkArchitecture } from './society-work.js'
 import { AssistantWorkQueue } from './assistant-work.js'
 import { editSwarmAgent } from './assistant-swarm.js'
 import { Societies } from './society.js'
-import { checkInitialResources } from "@omnicog/core/runtime/org-readiness"
-import { adaptiveImportBytes } from "@omnicog/core/shared/adaptive-charter"
+import { checkInitialResources } from "../runtime/org-readiness.js"
+import { adaptiveImportBytes } from "../shared/adaptive-charter.js"
 import { societyCommand, initialSociety } from '../shared/society.js'
 import { createServer } from 'node:http'
 import type { IncomingMessage } from 'node:http'
@@ -29,21 +29,21 @@ import { WorldEvolution } from './world-evolution.js'
 import type { GameVerifier } from '../shared/world-work.js'
 import { Store } from './store.js'
 import { call, dataDirectory } from './transport.js'
-import { checkProviderAccess, listProviderModels, providerUrl, validateKey } from "@omnicog/core/daemon/providers"
+import { checkProviderAccess, listProviderModels, providerUrl, validateKey } from "./providers.js"
 import { CodingRuntime } from './coding.js'
 import { AgUiBridge } from './ag-ui.js'
 import { agUiCommandSchema } from '../shared/ag-ui.js'
-import { workerId, workerSchema } from "@omnicog/core/shared/workers"
-import type { ResearchReader } from "@omnicog/core/shared/research"
+import { workerId, workerSchema } from "../shared/workers.js"
+import type { ResearchReader } from "../shared/research.js"
 import { desktopSwarmMcp } from './swarm-mcp-ipc.js'
 import type { SwarmMcpReader } from '../shared/swarm-mcp.js'
 import { desktopResearch } from './research-ipc.js'
-import { observeRun } from "@omnicog/core/shared/observation"
-import { assignmentProvider } from "@omnicog/core/shared/assignment-models"
-import { mcpDraftRequest, mcpShareCommand } from "@omnicog/core/shared/mcp-swarm"
-import type { SwarmViewData } from "@omnicog/core/shared/mcp-swarm"
+import { observeRun } from "../shared/observation.js"
+import { assignmentProvider } from "../shared/assignment-models.js"
+import { mcpDraftRequest, mcpShareCommand } from "../shared/mcp-swarm.js"
+import type { SwarmViewData } from "../shared/mcp-swarm.js"
 import { McpShare } from './mcp-share.js'
-import type { Workspace } from "@omnicog/core/shared/workspace"
+import type { Workspace } from "../shared/workspace.js"
 
 async function read(request: IncomingMessage, maximum: number = workflowLimits.bytes): Promise<unknown> {
   const chunks: Buffer[] = []

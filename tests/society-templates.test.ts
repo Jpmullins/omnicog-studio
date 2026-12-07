@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { initialSociety, societyOperation, prepareSocietyOperations, applySocietyOperations, compileSociety } from '../src/shared/society.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../src/kernel/canonical.js"
 import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
 

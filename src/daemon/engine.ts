@@ -2,41 +2,41 @@ import { queueRetry, downstreamTasks } from './task-attempts.js'
 import { prepareSwarmAmendment } from './swarm-amendment.js'
 import { localGrammarSchema } from './model-output-schema.js'
 import { minimumSwarmWorkers } from '../shared/swarm-count.js'
-import { modelRouter } from "@omnicog/core/runtime/org-models"
-import type { OrgSpec } from "@omnicog/core/kernel/spec"
+import { modelRouter } from "../runtime/org-models.js"
+import type { OrgSpec } from "../kernel/spec.js"
 import type { SocietyNode } from '../shared/society.js'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { assignmentRevisionFields, canPostGuidance, definitionSchema } from '../shared/protocol.js'
 import type { Command, Definition, McpReceipt, Message, Provider, Result, Run, SwarmPlan, TaskDefinition, TaskRun } from '../shared/protocol.js'
-import type { McpGrant } from "@omnicog/core/shared/mcp-apps"
+import type { McpGrant } from "../shared/mcp-apps.js"
 import type { SwarmMcpReader } from '../shared/swarm-mcp.js'
 import { proposeToolPrompt, toolHistory, toolProposal } from './swarm-tool.js'
-import type { CodingEvent, CodingPatch, CodingRepository } from "@omnicog/core/shared/coding"
-import { codingRuntimeNames } from "@omnicog/core/shared/coding"
-import { workspacePrompt, workspaceSchema } from "@omnicog/core/shared/workspace"
-import type { Workspace } from "@omnicog/core/shared/workspace"
-import { ChatgptPlanError, discover, generate, generateMetered, meteredFailure, modelJson, providerUrl, validateKey } from "@omnicog/core/daemon/providers"
+import type { CodingEvent, CodingPatch, CodingRepository } from "../shared/coding.js"
+import { codingRuntimeNames } from "../shared/coding.js"
+import { workspacePrompt, workspaceSchema } from "../shared/workspace.js"
+import type { Workspace } from "../shared/workspace.js"
+import { ChatgptPlanError, discover, generate, generateMetered, meteredFailure, modelJson, providerUrl, validateKey } from "./providers.js"
 import { Store } from './store.js'
 import { addToTeam, coordinatorResponse, inbox, makeTeam, post, rosterResponse, verificationResult, workerDirectory, workerResponse } from './swarm.js'
 import type { CodingRuntime } from './coding.js'
 import { WorkerPool } from './worker-pool.js'
 import type { WorkerLease } from './worker-pool.js'
-import type { ExecutorReceipt, RemoteExecution } from "@omnicog/core/shared/workers"
-import { balancedLaneNames, flatRosterTimeout, swarmPlanningTimeout, swarmSizeTimeout, swarmTeamLimits, swarmTopologies } from "@omnicog/core/shared/topology"
-import type { SwarmPlanningProgress, SwarmRouting, SwarmTopology } from "@omnicog/core/shared/topology"
+import type { ExecutorReceipt, RemoteExecution } from "../shared/workers.js"
+import { balancedLaneNames, flatRosterTimeout, swarmPlanningTimeout, swarmSizeTimeout, swarmTeamLimits, swarmTopologies } from "../shared/topology.js"
+import type { SwarmPlanningProgress, SwarmRouting, SwarmTopology } from "../shared/topology.js"
 import { researchTurn } from './research-turn.js'
-import { researchActionLabel, researchPageSchema, researchUrl, ResearchSessionEnded } from "@omnicog/core/shared/research"
-import type { ResearchConfig, ResearchInteraction, ResearchPage, ResearchReader, ResearchVisit } from "@omnicog/core/shared/research"
-import { readDataset } from "@omnicog/core/shared/dataset"
-import type { DatasetRun } from "@omnicog/core/shared/dataset"
+import { researchActionLabel, researchPageSchema, researchUrl, ResearchSessionEnded } from "../shared/research.js"
+import type { ResearchConfig, ResearchInteraction, ResearchPage, ResearchReader, ResearchVisit } from "../shared/research.js"
+import { readDataset } from "../shared/dataset.js"
+import type { DatasetRun } from "../shared/dataset.js"
 import { datasetEvidence, datasetPlanPrompt, datasetPlanSchema, datasetTeam } from './dataset-swarm.js'
 import { groupedReviewContext, planGroupedSwarm } from './grouped-swarm.js'
-import { assignmentProvider, assignmentWorkers, canChangeReviewModel, modelLane } from "@omnicog/core/shared/assignment-models"
-import type { AssignmentModels, LaneModel } from "@omnicog/core/shared/assignment-models"
+import { assignmentProvider, assignmentWorkers, canChangeReviewModel, modelLane } from "../shared/assignment-models.js"
+import type { AssignmentModels, LaneModel } from "../shared/assignment-models.js"
 import { deliverablePlanningInstruction, deliverableWordCount } from './swarm-deliverable.js'
-import { keepsDependentAttempts, verifiedDeliverable } from "@omnicog/core/shared/deliverable"
-import { teamSettingsFromRun } from "@omnicog/core/shared/swarm-setup"
+import { keepsDependentAttempts, verifiedDeliverable } from "../shared/deliverable.js"
+import { teamSettingsFromRun } from "../shared/swarm-setup.js"
 
 const taskQueue = (): TaskRun => ({ status: 'queued', attempt: 0 })
 const finished = (task: TaskRun) => task.status === 'complete' || task.status === 'retired'

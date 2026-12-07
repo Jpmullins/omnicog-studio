@@ -1,6 +1,6 @@
 import { lstat, mkdir, mkdtemp, realpath, rm, rmdir, writeFile } from 'node:fs/promises'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
-import type { VerifiedCodingPatch } from "@omnicog/core/shared/coding"
+import type { VerifiedCodingPatch } from "../shared/coding.js"
 import type { SwarmBranch } from '../shared/git.js'
 
 type Git = (directory: string, args: string[]) => Promise<string>

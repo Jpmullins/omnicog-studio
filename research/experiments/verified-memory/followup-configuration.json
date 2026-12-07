@@ -1,0 +1,94 @@
+{
+  "spec": {
+    "version": 1,
+    "id": "csv-reproduction",
+    "name": "Reproduce a published CSV total",
+    "roles": [
+      {
+        "id": "analyst",
+        "name": "Analyst",
+        "kind": "author",
+        "family": "qwen",
+        "model": "qwen3.8-27b",
+        "route": "local",
+        "instruction": "Check the published numerical claim. Report the total and cite the receipt of the independent computation."
+      },
+      {
+        "id": "reader",
+        "name": "Source reviewer",
+        "kind": "reviewer",
+        "family": "qwen",
+        "model": "qwen3.8-27b",
+        "route": "local",
+        "instruction": "Verify the reported total against the source data. Approve only if a supporting receipt corroborates it. Reject an incorrect total and cite the contrary receipt."
+      },
+      {
+        "id": "calculator",
+        "name": "Calculation reviewer",
+        "kind": "reviewer",
+        "family": "qwen",
+        "model": "qwen3.8-27b",
+        "route": "local",
+        "instruction": "Check the numerical claim against the independent computation and original data. Approve only when the claim has a supporting receipt."
+      }
+    ],
+    "phases": [
+      {
+        "id": "draft",
+        "kind": "draft",
+        "visibility": "self-only",
+        "participants": [
+          "analyst"
+        ]
+      },
+      {
+        "id": "review",
+        "kind": "review",
+        "visibility": "anonymized-claims",
+        "participants": [
+          "reader",
+          "calculator"
+        ]
+      }
+    ],
+    "budget": {
+      "inputTokens": 24576,
+      "outputTokens": 3072,
+      "costMicros": 0,
+      "inferenceCalls": 3,
+      "toolCalls": 1
+    },
+    "adjudication": {
+      "minimumApprovals": 2,
+      "minimumFamilies": 1,
+      "requireSupportingEvidence": true
+    }
+  },
+  "artifact": {
+    "ref": "measurements-v2.csv",
+    "sha256": "8d15c91be307f61c3dfa2381fa85a1810db6892be27d6dedc373771b10eb60b8"
+  },
+  "objective": "Determine whether the pinned CSV supports the published claim that the total of value is 43.",
+  "concurrency": 2,
+  "routes": [
+    {
+      "id": "local",
+      "kind": "compatible",
+      "endpoint": "http://127.0.0.1:18005/v1",
+      "inputMicrosPerMillion": 0,
+      "outputMicrosPerMillion": 0,
+      "maxInputTokens": 8192,
+      "maxOutputTokens": 1024,
+      "temperature": 0,
+      "thinking": "disabled"
+    }
+  ],
+  "checks": [
+    {
+      "id": "independent-total",
+      "kind": "csv-integer-total",
+      "column": "value",
+      "expected": "43"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { Engine } from '../src/daemon/engine.js'
 import { PersonalAssistant } from '../src/daemon/assistant.js'
 import { editSwarmAgent } from '../src/daemon/assistant-swarm.js'
 import { sample } from '../src/shared/templates.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../src/kernel/canonical.js"
 
 for (const status of ['paused', 'complete'] as const) test(`Conversational agent edits preserve bindings and reports and never execute a ${status} swarm`, async () => {
   const store = new Store(':memory:'); const engine = new Engine(store)

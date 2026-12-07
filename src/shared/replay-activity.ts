@@ -1,6 +1,6 @@
-import { observationBounds } from "@omnicog/core/shared/observation"
-import type { Observation } from "@omnicog/core/shared/observation"
-import { workspaceNeedsAttention } from "@omnicog/core/shared/workspace"
+import { observationBounds } from "./observation.js"
+import type { Observation } from "./observation.js"
+import { workspaceNeedsAttention } from "./workspace.js"
 
 type ActivityCounts = { posts: number; states: number; attention: number; evidence: number; deliverables: number }
 export type ActivityBucket = ActivityCounts & { lastAt?: number }

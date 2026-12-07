@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { analyzeSafety, defaultSafetyGame, safetyGame, verifySafetyCertificate } from "@omnicog/core/shared/safety-game"
-import type { SafetyGame } from "@omnicog/core/shared/safety-game"
+import { analyzeSafety, defaultSafetyGame, safetyGame, verifySafetyCertificate } from "../src/shared/safety-game.js"
+import type { SafetyGame } from "../src/shared/safety-game.js"
 import { compileSociety, societySchema } from '../src/shared/society.js'
 import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
@@ -94,7 +94,7 @@ test('The assistant obtains saved-model analysis from the checker instead of inv
 })
 
 test('Admitted execution captures the safety certificate in its configuration commitment', async () => {
-  const { hashJson } = await import("@omnicog/core/kernel/canonical"); const { zeroUsage } = await import("@omnicog/core/kernel/spec")
+  const { hashJson } = await import("../src/kernel/canonical.js"); const { zeroUsage } = await import("../src/kernel/spec.js")
   const store = new Store(':memory:'); store.saveProvider({ id: 'local', name: 'Local', kind: 'compatible', model: 'test', baseUrl: 'http://127.0.0.1:1/v1' })
   const service = new Societies(store, { reply: async () => '', models: () => (role, input) => ({ requestHash: hashJson({ role, input }), limit: { ...zeroUsage, inferenceCalls: 1, inputTokens: 100, outputTokens: 100 }, execute: async () => ({ complete: true, usage: { ...zeroUsage, inferenceCalls: 1, inputTokens: 10, outputTokens: 10 }, text: JSON.stringify(role.kind === 'author' ? { kind: 'claim', text: 'Result', evidence: [] } : { kind: 'assessment', verdict: 'approve', text: 'Reviewed', evidence: [] }) }) }) })
   try {

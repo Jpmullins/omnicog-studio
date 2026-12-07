@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import type { AssignmentModels } from "@omnicog/core/shared/assignment-models"
+import type { AssignmentModels } from "../shared/assignment-models.js"
 import type { Provider } from '../shared/protocol.js'
-import type { RemoteExecution, WorkerStatus } from "@omnicog/core/shared/workers"
+import type { RemoteExecution, WorkerStatus } from "../shared/workers.js"
 import { Modal } from "@omnicog/worlds/ui/Modal"
 
 export function AssignmentModelSettings({ providers, workers, execution, models, reviewOnly, save, close }: {

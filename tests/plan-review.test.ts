@@ -6,7 +6,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import test from 'node:test'
 import { Engine } from '../src/daemon/engine.js'
 import { Store } from '../src/daemon/store.js'
-import type { ResearchReader } from "@omnicog/core/shared/research"
+import type { ResearchReader } from "../src/shared/research.js"
 
 test('Reviewed rosters wait for approval and execute only the approved edits', { timeout: 10_000 }, async () => {
   const store = new Store(':memory:')

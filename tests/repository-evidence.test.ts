@@ -106,8 +106,8 @@ test('A repository capture can become the exact pinned source of a normally admi
   const { Store } = await import('../src/daemon/store.js')
   const { Societies } = await import('../src/daemon/society.js')
   const { PersonalAssistant } = await import('../src/daemon/assistant.js')
-  const { hashJson } = await import("@omnicog/core/kernel/canonical")
-  const { zeroUsage } = await import("@omnicog/core/kernel/spec")
+  const { hashJson } = await import("../src/kernel/canonical.js")
+  const { zeroUsage } = await import("../src/kernel/spec.js")
   const repo = await fixture(), store = new Store(':memory:'), seen: string[] = []
   store.saveProvider({ id: 'local', name: 'Local', kind: 'compatible', model: 'fixture', baseUrl: 'http://127.0.0.1:1' })
   const societies = new Societies(store, { reply: async () => '', models: () => (role, input) => {
@@ -198,7 +198,7 @@ test('A read-only repository request cannot acquire execution authority from the
 test('User-supplied repository provenance cannot impersonate an application-owned cached capture', async () => {
   const { Store } = await import('../src/daemon/store.js')
   const { PersonalAssistant } = await import('../src/daemon/assistant.js')
-  const { hashJson } = await import("@omnicog/core/kernel/canonical")
+  const { hashJson } = await import("../src/kernel/canonical.js")
   const store = new Store(':memory:'), repo = await fixture()
   store.saveProvider({ id: 'local', name: 'Local', kind: 'compatible', model: 'fixture', baseUrl: 'http://127.0.0.1:1' })
   let calls = 0, captures = 0

@@ -4,10 +4,10 @@ import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from '@model
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
-import { mcpDraftInput, mcpDraftStatusSchema, swarmAppData, swarmAppRefresh, swarmAppUri, swarmRunId } from "@omnicog/core/shared/mcp-swarm"
-import type { McpDraftInput, McpDraftStatus, SwarmViewData, SwarmViewUpdate } from "@omnicog/core/shared/mcp-swarm"
+import { mcpDraftInput, mcpDraftStatusSchema, swarmAppData, swarmAppRefresh, swarmAppUri, swarmRunId } from "../shared/mcp-swarm.js"
+import type { McpDraftInput, McpDraftStatus, SwarmViewData, SwarmViewUpdate } from "../shared/mcp-swarm.js"
 import type { Result, Run, Snapshot } from '../shared/protocol.js'
-import { verifiedDeliverable } from "@omnicog/core/shared/deliverable"
+import { verifiedDeliverable } from "../shared/deliverable.js"
 import { call } from './transport.js'
 
 const list = (value?: string) => new Set(value?.split(',').map(item => item.trim()).filter(Boolean) ?? [])

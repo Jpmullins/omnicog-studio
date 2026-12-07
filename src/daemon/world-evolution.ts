@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../kernel/canonical.js"
 import { availableWorldCapacity, initialWorldLaws, reorganizationChoice, reorganizationConsent, worldAllocation, worldEvolutionCommand, worldLaws } from "../shared/world-evolution.js"
 import type { WorldAgreement, WorldEvolutionCommand, WorldEvolutionEvent, WorldEvolutionResult, WorldEvolutionState } from "../shared/world-evolution.js"
 import type { Society, SocietyOperation } from '../shared/society.js'
-import { sqliteWrite } from "@omnicog/core/runtime/org-lease"
+import { sqliteWrite } from "../runtime/org-lease.js"
 import type { Societies } from './society.js'
 import type { Store } from './store.js'
 import type { Worlds } from './world.js'

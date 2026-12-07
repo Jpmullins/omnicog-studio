@@ -8,7 +8,7 @@ import {
 import type { Object3D } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import type { ObservedAgent, ObservedMessage } from "@omnicog/core/shared/observation"
+import type { ObservedAgent, ObservedMessage } from "../shared/observation.js"
 import { AgentIcon, agentStateLabel, agentStateTone } from './AgentIdentity.js'
 import { makeStationModels } from "@omnicog/worlds/ui/agent-station-models"
 

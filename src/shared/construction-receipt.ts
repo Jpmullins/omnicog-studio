@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { identifier } from "@omnicog/core/kernel/spec"
+import { identifier } from "../kernel/spec.js"
 import type { SocietyBuild } from './society.js'
 
 export const constructionReceipt = z.strictObject({

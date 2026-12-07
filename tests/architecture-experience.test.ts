@@ -187,8 +187,8 @@ test('Disabling memory while a response is pending prevents its late memory writ
 })
 
 test('Conversational execution controls operate the real kernel and reject runs from other organizations', async () => {
-  const { hashJson } = await import("@omnicog/core/kernel/canonical")
-  const { zeroUsage } = await import("@omnicog/core/kernel/spec")
+  const { hashJson } = await import("../src/kernel/canonical.js")
+  const { zeroUsage } = await import("../src/kernel/spec.js")
   const store = setup(); let started = false; let action: 'pause' | 'resume' | 'cancel' = 'pause'; let runId = ''
   const societies = new Societies(store, { reply: async () => '', models: () => (role, input) => ({
     requestHash: hashJson({ role, input }), limit: { ...zeroUsage, inferenceCalls: 1, inputTokens: 100, outputTokens: 100 },
@@ -223,8 +223,8 @@ test('Conversational execution controls operate the real kernel and reject runs 
 })
 
 test('An assistant decision pins an exact user attachment and launches one replayable kernel execution', async () => {
-  const { hashJson } = await import("@omnicog/core/kernel/canonical")
-  const { zeroUsage } = await import("@omnicog/core/kernel/spec")
+  const { hashJson } = await import("../src/kernel/canonical.js")
+  const { zeroUsage } = await import("../src/kernel/spec.js")
   const store = setup(); const pinned: string[] = []; let sourceMessageId = ''; let invalidSource = false
   const societies = new Societies(store, { reply: async () => '', models: () => (role, input) => ({
     requestHash: hashJson({ role, input }), limit: { ...zeroUsage, inferenceCalls: 1, inputTokens: 100, outputTokens: 100 },

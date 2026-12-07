@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Brain, Ellipsis, FileText, FolderPlus, Network, PanelRight, Plus, Send, Settings2, Square, X } from 'lucide-react'
 import type { AssistantAction, AssistantCommand, AssistantMemory, AssistantResult, AssistantSession } from '../shared/assistant.js'
 import type { Command, DesktopBridge, Provider, Result, Run, SwarmPlan, SwarmSource } from '../shared/protocol.js'
-import type { WorkerStatus } from "@omnicog/core/shared/workers"
+import type { WorkerStatus } from "../shared/workers.js"
 import { ConnectionModelPicker } from './ConnectionModelPicker.js'
 import { SwarmPlanReview } from './SwarmPlanReview.js'
 import type { WorldFocus } from './WorldEntity.js'
@@ -26,7 +26,7 @@ export function Assistant({ desktop, providers, workers, runs, command, openRun,
   initialSessionId?: string; initialInstruction?: { key: string; text: string }; instructionConsumed?: () => void;
   organization?: { id: string; focusId?: string; focusName?: string; name: string; revision?: number; building?: boolean; stopBuilding: () => void; constructionStarted?: () => void; focus?: (id: string) => void }; compact?: boolean;
   buildInstitution: (instruction: string, societyId?: string, sessionId?: string, followConstruction?: boolean, startedWork?: import('./world-handoffs.js').HandoffCursor) => void;
-  repository?: import("@omnicog/core/shared/coding").SelectedRepository; removeRepository: () => void;
+  repository?: import("../shared/coding.js").SelectedRepository; removeRepository: () => void;
   initialRunId?: string; desktop?: DesktopBridge; providers: Provider[]; workers: WorkerStatus[]; runs: Run[]; command: (command: Command) => Promise<Result>
   worlds?: ReadonlyArray<{ id: string; name: string; revision: number }>; openWorldId?: string;
   attachment?: WorldFocus; clearAttachment?: () => void; onPanel?: () => void; panelOpen?: boolean; onWorlds?: () => void;
@@ -61,7 +61,7 @@ export function Assistant({ desktop, providers, workers, runs, command, openRun,
   const [modelOpen, setModelOpen] = useState(false)
   const [sourceOpen, setSourceOpen] = useState(false)
   const [connectedOpen, setConnectedOpen] = useState<'files' | 'repositories'>()
-  const [linkedRepository, setLinkedRepository] = useState<import("@omnicog/core/shared/coding").SelectedRepository>()
+  const [linkedRepository, setLinkedRepository] = useState<import("../shared/coding.js").SelectedRepository>()
   const currentRepository = linkedRepository ?? repository
   const [pinnedSources, setPinnedSources] = useState<SwarmSource[]>([])
   const attachedSources = [...sources, ...pinnedSources]

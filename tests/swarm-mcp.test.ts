@@ -10,8 +10,8 @@ import { Engine } from '../src/daemon/engine.js'
 import { Store } from '../src/daemon/store.js'
 import { McpApps } from '../src/desktop/mcp-apps.js'
 import { DesktopSwarmMcp } from '../src/desktop/swarm-mcp.js'
-import { observationAt, observeRun } from "@omnicog/core/shared/observation"
-import { readSwarmRecording, swarmRecording } from "@omnicog/core/shared/recording"
+import { observationAt, observeRun } from "../src/shared/observation.js"
+import { readSwarmRecording, swarmRecording } from "../src/shared/recording.js"
 import type { SwarmMcpReader, SwarmMcpResult } from '../src/shared/swarm-mcp.js'
 
 test('An approved live MCP result reaches workers, verifiers and portable replay', async t => {

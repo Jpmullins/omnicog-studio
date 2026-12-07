@@ -1,6 +1,6 @@
 import { Worker } from 'node:worker_threads'
-import { auditReviewCommand, auditReviewLimit } from "@omnicog/core/shared/audit-review"
-import type { AuditReviewReply } from "@omnicog/core/shared/audit-review"
+import { auditReviewCommand, auditReviewLimit } from "../shared/audit-review.js"
+import type { AuditReviewReply } from "../shared/audit-review.js"
 type Pending = { resolve: (reply: AuditReviewReply) => void; reject: (cause: Error) => void; timer: ReturnType<typeof setTimeout> }
 type Session = { id: string; worker: Worker; pending: Map<number, Pending>; next: number }
 export class AuditReviews {

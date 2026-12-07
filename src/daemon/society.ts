@@ -1,6 +1,6 @@
 import { siteKitIds } from "@omnicog/worlds/shared/luma-site-kit"
 import { summarizeConstruction } from '../shared/construction-receipt.js'
-import { createInstitutionAudit, institutionAuditLimit } from "@omnicog/core/runtime/institution-audit"
+import { createInstitutionAudit, institutionAuditLimit } from "../runtime/institution-audit.js"
 import { institutionControls } from '../shared/institution-controls.js'
 import { assertInstitutionScope } from '../shared/institution-scope.js'
 import { characterLabels, skinToneIds } from "@omnicog/worlds/shared/character-assets"
@@ -8,32 +8,32 @@ import { placeAssetIds } from "@omnicog/worlds/shared/place-assets"
 import { roomFurnishingIds } from "@omnicog/worlds/shared/room-furnishing-catalog"
 import { facadeFinishIds } from "@omnicog/worlds/shared/luma-facade-finishes"
 import { modularFacadeIds } from "@omnicog/worlds/shared/luma-architecture-kit"
-import { institutionModelIssue } from "@omnicog/core/shared/institution-models"
+import { institutionModelIssue } from "../shared/institution-models.js"
 import { generatedLightingGuide,generatedMotionLinkGuide,generatedRouteGuide,generatedShapeGuide,generatedSlideGuide } from "@omnicog/worlds/shared/generated-scene"
 import { artifactDisplayGuide } from "@omnicog/worlds/shared/world-artifact"
 import { artifactReadingGuide } from "@omnicog/worlds/shared/world-readings"
 import { analyzeInstitution } from '../shared/institution-report.js'
-import type { ProgramRun, ProgramSummary } from "@omnicog/core/shared/institution-program"
-import { canStartWorkflowUnit, checkWorkflowAllocations, compileInstitutionWorkflow, summarizeWorkflowGroups } from "@omnicog/core/shared/institution-workflow"
-import { compileReorganization, reorganizationInputSchema } from "@omnicog/core/runtime/org-reorganization"
-import type { ReorganizationPlan } from "@omnicog/core/kernel/events"
-import { steerOrganization } from "@omnicog/core/runtime/org-steering"
-import { organizationCheck, checkInput } from "@omnicog/core/runtime/org-checks"
-import type { EvidenceReceipt } from "@omnicog/core/kernel/events"
+import type { ProgramRun, ProgramSummary } from "../shared/institution-program.js"
+import { canStartWorkflowUnit, checkWorkflowAllocations, compileInstitutionWorkflow, summarizeWorkflowGroups } from "../shared/institution-workflow.js"
+import { compileReorganization, reorganizationInputSchema } from "../runtime/org-reorganization.js"
+import type { ReorganizationPlan } from "../kernel/events.js"
+import { steerOrganization } from "../runtime/org-steering.js"
+import { organizationCheck, checkInput } from "../runtime/org-checks.js"
+import type { EvidenceReceipt } from "../kernel/events.js"
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { societyCommand, societySchema, validateKnowledgeConfiguration, societyOperation, societyBuildReply, applySocietyOperations, prepareSocietyOperations, compileSociety, verifySocietySafety, ancestry, effectivePolicy, effectiveBudget } from '../shared/society.js'
 import type { EntityChanges, Society, SocietyCommand, SocietyNode, SocietyResult, SocietyExecution, SocietyBuild } from '../shared/society.js'
-import { usageKeys, zeroUsage } from "@omnicog/core/kernel/spec"
-import type { OrgSpec, Usage } from "@omnicog/core/kernel/spec"
-import { contentHash, hashJson } from "@omnicog/core/kernel/canonical"
-import { OrgLedger } from "@omnicog/core/runtime/org-ledger"
-import { runOrganization } from "@omnicog/core/runtime/org-runner"
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
-import type { InitialResourceInput } from "@omnicog/core/runtime/org-readiness"
-import { AdaptiveReviews } from "@omnicog/core/runtime/adaptive-reviews"
-import { adaptiveImportBytes, adaptiveReviewLimits } from "@omnicog/core/shared/adaptive-charter"
-import { modelJson } from "@omnicog/core/daemon/providers"
+import { usageKeys, zeroUsage } from "../kernel/spec.js"
+import type { OrgSpec, Usage } from "../kernel/spec.js"
+import { contentHash, hashJson } from "../kernel/canonical.js"
+import { OrgLedger } from "../runtime/org-ledger.js"
+import { runOrganization } from "../runtime/org-runner.js"
+import type { ModelRouter } from "../runtime/org-runner.js"
+import type { InitialResourceInput } from "../runtime/org-readiness.js"
+import { AdaptiveReviews } from "../runtime/adaptive-reviews.js"
+import { adaptiveImportBytes, adaptiveReviewLimits } from "../shared/adaptive-charter.js"
+import { modelJson } from "./providers.js"
 import type { Store } from './store.js'
 
 type Job = { requestedBudget?: Usage | null; previousRunId?: string; checkDefinitions?: unknown[]; id: string; societyId: string; target: string; revision: number; scopes: string[]; spec: OrgSpec; nodes: Society['nodes']; objective: string;

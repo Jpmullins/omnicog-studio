@@ -3,7 +3,7 @@ import test from 'node:test'
 import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
 import { compileSociety, societySchema } from '../src/shared/society.js'
-import { institutionModelIssue, preferredInstitutionModel } from "@omnicog/core/shared/institution-models"
+import { institutionModelIssue, preferredInstitutionModel } from "../src/shared/institution-models.js"
 import { minimumSwarmWorkers } from '../src/shared/swarm-count.js'
 
 test('Institutional routing distinguishes subscription planning, missing/unavailable models and metered local execution', () => {

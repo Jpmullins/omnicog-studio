@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises'
 import { dialog, session, WebContentsView } from 'electron'
 import type { BrowserWindow, Rectangle } from 'electron'
 import type { BrowserCommand, BrowserState, BrowserTab } from '../shared/protocol.js'
-import { ResearchSessionEnded, signedInResearchOrigin } from "@omnicog/core/shared/research"
+import { ResearchSessionEnded, signedInResearchOrigin } from "../shared/research.js"
 import { captureBrowserImage } from './browser-screenshot.js'
 import { cookieMatchesOrigin, researchCookieHeader } from './research-session.js'
 import type { ResearchSession } from './research-session.js'

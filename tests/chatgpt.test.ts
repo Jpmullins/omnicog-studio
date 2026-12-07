@@ -9,7 +9,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose'
 import { ChatgptPlan } from '../src/desktop/chatgpt.js'
 import { authorize } from '../src/desktop/oauth.js'
-import { readPlanResponse } from "@omnicog/core/daemon/providers"
+import { readPlanResponse } from "../src/daemon/providers.js"
 import { serve } from '../src/daemon/server.js'
 import { call } from '../src/daemon/transport.js'
 import type { Provider, Snapshot } from '../src/shared/protocol.js'

@@ -3,8 +3,8 @@ import {
   ArrowRightLeft, ArrowUpRight, ChevronRight, CircleAlert, FileText, Filter, Globe, Hash, MessageSquare,
   Radio, Search, Send, Users, X,
 } from 'lucide-react'
-import { mcpReceiptsAt, observedAgentsAt, researchAt } from "@omnicog/core/shared/observation"
-import type { Observation, ObservedMessage, ObserverResult } from "@omnicog/core/shared/observation"
+import { mcpReceiptsAt, observedAgentsAt, researchAt } from "../shared/observation.js"
+import type { Observation, ObservedMessage, ObserverResult } from "../shared/observation.js"
 import type { Command, Result, Run } from '../shared/protocol.js'
 import { replayActivity } from '../shared/replay-activity.js'
 import { ResearchSources } from './Research.js'

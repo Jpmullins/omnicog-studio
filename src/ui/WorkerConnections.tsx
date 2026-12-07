@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Cpu, Network, Plus, Terminal, Trash2 } from 'lucide-react'
 import type { Command, DesktopBridge, Result } from '../shared/protocol.js'
-import { readWorkerPairingCode, sshWorkerCommand, workerPairingCodeLimit } from "@omnicog/core/shared/workers"
-import type { WorkerConfig, WorkerStatus } from "@omnicog/core/shared/workers"
+import { readWorkerPairingCode, sshWorkerCommand, workerPairingCodeLimit } from "../shared/workers.js"
+import type { WorkerConfig, WorkerStatus } from "../shared/workers.js"
 import { Modal } from './Editor.js'
 
 export function WorkerConnections({ workers, connect, startSsh, command, sshHosts }: {

@@ -13,7 +13,7 @@ import { call } from '../src/daemon/transport.js'
 import { serve } from '../src/daemon/server.js'
 import { Engine } from '../src/daemon/engine.js'
 import { Store } from '../src/daemon/store.js'
-import { verifiedDeliverable } from "@omnicog/core/shared/deliverable"
+import { verifiedDeliverable } from "../src/shared/deliverable.js"
 
 const definition: Definition = {
   ...starterTemplates[1],

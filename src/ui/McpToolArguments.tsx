@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import type { AppTool } from "@omnicog/core/shared/mcp-apps"
+import type { AppTool } from "../shared/mcp-apps.js"
 import { toolFields, toolFormValues } from '../shared/mcp-tool-fields.js'
 import type { ToolField } from '../shared/mcp-tool-fields.js'
 

@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { swarmToolArguments } from "@omnicog/core/shared/mcp-apps"
-import type { McpGrant } from "@omnicog/core/shared/mcp-apps"
+import { swarmToolArguments } from "../shared/mcp-apps.js"
+import type { McpGrant } from "../shared/mcp-apps.js"
 import type { McpReceipt, Run, TaskDefinition } from '../shared/protocol.js'
 
 export const toolProposal = z.strictObject({ arguments: swarmToolArguments.nullable() })

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import type { RemoteExecution, WorkerStatus } from "@omnicog/core/shared/workers"
+import type { RemoteExecution, WorkerStatus } from "../shared/workers.js"
 import { Modal } from "@omnicog/worlds/ui/Modal"
 
 export function ExecutionSettings({ workers, execution, save, close }: {

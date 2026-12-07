@@ -1,5 +1,5 @@
 import { parentPort, workerData } from 'node:worker_threads'
-import { AuditDocument } from "@omnicog/core/runtime/audit-document"
+import { AuditDocument } from "../runtime/audit-document.js"
 import { z } from 'zod'
 function reason(cause: unknown) {
   if (cause instanceof SyntaxError) return 'This file is not valid JSON. Choose an Omnicog workflow audit export.'

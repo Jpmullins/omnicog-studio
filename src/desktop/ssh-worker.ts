@@ -6,8 +6,8 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Readable, Writable } from 'node:stream'
 import { promisify } from 'node:util'
-import type { SshWorkerLaunch } from "@omnicog/core/shared/workers"
-import { workerAddress } from "@omnicog/core/shared/workers"
+import type { SshWorkerLaunch } from "../shared/workers.js"
+import { workerAddress } from "../shared/workers.js"
 
 const run = promisify(execFile)
 const archive = fileURLToPath(new URL('../../worker/omnicog-worker.tgz', import.meta.url))

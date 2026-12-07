@@ -1,4 +1,4 @@
-import { listProviderModels } from "@omnicog/core/daemon/providers"
+import { listProviderModels } from "../daemon/providers.js"
 import { tunnelSchema } from './tunnels.js'
 import type { TunnelOptions } from './tunnels.js'
 import type { SshModelEndpoint, ProviderModel } from '../shared/protocol.js'

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { BoxGeometry,Matrix4 } from 'three'
-import { canonicalJson } from "@omnicog/core/kernel/canonical"
+import { canonicalJson } from "../src/kernel/canonical.js"
 import { generatedDesignPart,generatedObject,generatedPartTexture } from "@omnicog/worlds/shared/generated-design"
 import type { GeneratedPart } from "@omnicog/worlds/shared/generated-design"
 import { readWorldObject,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"

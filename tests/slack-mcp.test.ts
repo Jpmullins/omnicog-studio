@@ -10,7 +10,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { z } from 'zod'
 import { McpApps } from '../src/desktop/mcp-apps.js'
 import { McpConnectionStore } from '../src/desktop/mcp-connections.js'
-import { slackCallbackPort, slackMcpEndpoint } from "@omnicog/core/shared/mcp-apps"
+import { slackCallbackPort, slackMcpEndpoint } from "../src/shared/mcp-apps.js"
 
 test('Slack uses a registered public client, restores a rotated token, and captures approved MCP results', async t => {
   const clientId = '123456789.987654321'

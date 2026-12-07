@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { researchActionLabel, researchStepSchema, ResearchSessionEnded } from "@omnicog/core/shared/research"
-import type { ResearchPage, ResearchRun, ResearchStep, ResearchVisit } from "@omnicog/core/shared/research"
-import { modelJson } from "@omnicog/core/daemon/providers"
+import { researchActionLabel, researchStepSchema, ResearchSessionEnded } from "../shared/research.js"
+import type { ResearchPage, ResearchRun, ResearchStep, ResearchVisit } from "../shared/research.js"
+import { modelJson } from "./providers.js"
 import { verificationResult, workerResponse } from './swarm.js'
 
 const browseAction = z.strictObject({ browse: z.string().regex(/^source-\d+$/) })

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AppBridge, PostMessageTransport } from '@modelcontextprotocol/ext-apps/app-bridge'
-import { appCommandSchema } from "@omnicog/core/shared/mcp-apps"
-import type { AppArguments, AppCommand, AppResult, AppView, McpCapture } from "@omnicog/core/shared/mcp-apps"
+import { appCommandSchema } from "../shared/mcp-apps.js"
+import type { AppArguments, AppCommand, AppResult, AppView, McpCapture } from "../shared/mcp-apps.js"
 
 export default function McpFrame({ view, args, send, title, onCapture }: {
   view: AppView; args: AppArguments; send: (command: AppCommand) => Promise<AppResult>; title: string; onCapture: (capture: McpCapture) => void

@@ -1,4 +1,4 @@
-import type { AppResult } from "@omnicog/core/shared/mcp-apps"
+import type { AppResult } from "./mcp-apps.js"
 
 export type WorkspaceFile = { id: string; title: string; mimeType?: string; modifiedTime?: string; ownerName?: string; contentSnippet?: string }
 const object = (value: unknown): Record<string, unknown> | undefined => value !== null && typeof value === 'object' && !Array.isArray(value)

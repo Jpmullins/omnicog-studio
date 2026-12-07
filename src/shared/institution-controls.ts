@@ -1,4 +1,4 @@
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../kernel/canonical.js"
 import { compileSociety, effectiveBudget } from './society.js'
 import type { Society } from './society.js'
 

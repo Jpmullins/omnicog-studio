@@ -8,9 +8,9 @@ import { McpSharePanel } from './McpShare.js'
 import { WorkerConnections } from './WorkerConnections.js'
 import { serverMatchesConnector, useMcpApps } from './McpApps.js'
 import type { McpConnector } from './McpApps.js'
-import type { WorkerStatus } from "@omnicog/core/shared/workers"
+import type { WorkerStatus } from "../shared/workers.js"
 import type { ChatgptAccount, ChatgptCommand, ChatgptResult } from '../shared/chatgpt-plan.js'
-import type { SavedWorkspace } from "@omnicog/core/shared/workspace"
+import type { SavedWorkspace } from "../shared/workspace.js"
 
 function connectionError(cause: unknown) {
   const detail = (cause as Error).message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '')

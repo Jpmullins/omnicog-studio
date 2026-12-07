@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "corpusSha256": "b0b0971c65f054da9554fa7f5ae9dd812c91c43278c153bd3fae9a998b60f7d5",
+  "seed": "90b9b86335d2b5fd48cca1c0809171e9",
+  "pairsPerBasin": 16,
+  "criteria": {
+    "alpha": 0.025,
+    "maxError": 0.02,
+    "minCorrectCommitment": 0.9
+  },
+  "models": [
+    {
+      "id": "qwen",
+      "model": "qwen3.8-27b",
+      "modelRevision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+      "route": {
+        "id": "qwen-local",
+        "kind": "compatible",
+        "endpoint": "http://127.0.0.1:18005/v1",
+        "inputMicrosPerMillion": 0,
+        "outputMicrosPerMillion": 0,
+        "maxInputTokens": 4096,
+        "maxOutputTokens": 8,
+        "timeoutMs": 90000,
+        "temperature": 0,
+        "thinking": "disabled"
+      },
+      "experimentConcurrency": 8
+    },
+    {
+      "id": "smollm",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "modelRevision": "31b70e2e869a7173562077fd711b654946d38674",
+      "route": {
+        "id": "smollm-local",
+        "kind": "compatible",
+        "endpoint": "http://127.0.0.1:18007/v1",
+        "inputMicrosPerMillion": 0,
+        "outputMicrosPerMillion": 0,
+        "maxInputTokens": 4096,
+        "maxOutputTokens": 8,
+        "timeoutMs": 90000,
+        "temperature": 0
+      },
+      "experimentConcurrency": 4
+    }
+  ],
+  "population": {
+    "EP/hold": 260,
+    "EP/release": 208,
+    "NA/hold": 172,
+    "NA/release": 240,
+    "NI/hold": 68,
+    "NI/release": 67,
+    "SI/hold": 194,
+    "SI/release": 240,
+    "SP/hold": 96,
+    "SP/release": 146,
+    "WP/hold": 273,
+    "WP/release": 449
+  },
+  "cohortHash": "c323bc61549453733b5e8c8a5596d1f7367d909bfc407b37de9e6b227ab07a33",
+  "basinSeasonGroups": 125,
+  "plans": {
+    "qwen": "bf0dbf5949a5341362938153f3d1d902ab9e9edf1b24c507ea37354fe8e82111",
+    "smollm": "91f423bbc2b8e5942cd483f8a38db045a8727d760fdbeaed5311b1f230c1b8b0"
+  }
+}

@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
-import { inspectAdaptiveCharter } from "@omnicog/core/runtime/adaptive-review"
-import { AdaptiveReviews } from "@omnicog/core/runtime/adaptive-reviews"
-import { compileOrganization, compileRunSpecification } from "@omnicog/core/runtime/org-compiler"
+import { hashJson } from "../src/kernel/canonical.js"
+import { zeroUsage } from "../src/kernel/spec.js"
+import { inspectAdaptiveCharter } from "../src/runtime/adaptive-review.js"
+import { AdaptiveReviews } from "../src/runtime/adaptive-reviews.js"
+import { compileOrganization, compileRunSpecification } from "../src/runtime/org-compiler.js"
 import { Societies } from '../src/daemon/society.js'
 import { Store } from '../src/daemon/store.js'
 import { societyBuildReply } from '../src/shared/society.js'
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
 import { adaptiveFixture } from './helpers/adaptive-fixture.js'
 
 const fixtureInput = () => { const fixture = adaptiveFixture();return { ...fixture, request: { initial: fixture.initial, input: fixture.input, nodeId: 'lab', name: 'Lab', revision: 0 } } }

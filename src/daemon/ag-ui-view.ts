@@ -1,9 +1,9 @@
 import { EventType } from '@ag-ui/core'
 import type { AGUIEvent } from '@ag-ui/core'
-import { observationBounds } from "@omnicog/core/shared/observation"
-import type { Observation, ObservedAgent } from "@omnicog/core/shared/observation"
-import type { Workspace } from "@omnicog/core/shared/workspace"
-import { workspaceAgentMatches, workspaceLiveData } from "@omnicog/core/shared/workspace"
+import { observationBounds } from "../shared/observation.js"
+import type { Observation, ObservedAgent } from "../shared/observation.js"
+import type { Workspace } from "../shared/workspace.js"
+import { workspaceAgentMatches, workspaceLiveData } from "../shared/workspace.js"
 
 const catalogId = 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json'
 const normalize = (value?: string) => value?.trim().toLowerCase()

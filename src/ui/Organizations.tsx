@@ -7,9 +7,9 @@ import { isLumaRoom, lumaRoomForPlace, lumaRoomLabels } from "@omnicog/worlds/sh
 import { StrategicModelEditor } from './StrategicModelEditor.js'
 import { KnowledgeModelEditor } from './KnowledgeModelEditor.js'
 import { AgentModelSetup } from './AgentModelSetup.js'
-import { institutionModelIssue, preferredInstitutionModel } from "@omnicog/core/shared/institution-models"
+import { institutionModelIssue, preferredInstitutionModel } from "../shared/institution-models.js"
 import { SafetyGameEditor } from './SafetyGameEditor.js'
-import { analyzeSafety } from "@omnicog/core/shared/safety-game"
+import { analyzeSafety } from "../shared/safety-game.js"
 import { InstitutionWorkflow } from './InstitutionWorkflow.js'
 import { Assistant } from './Assistant.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -38,8 +38,8 @@ import { newCampusTramStops } from "@omnicog/worlds/ui/luma-tram-route"
 import { newFieldOutpostPosition, newFlightYardPosition, newSurveyHubPosition } from "@omnicog/worlds/ui/luma-flight-yard"
 import { lumaGrounds } from "@omnicog/worlds/ui/luma-grounds"
 import { plantLandscape } from "@omnicog/worlds/ui/luma-meadow-planting"
-import { usageKeys } from "@omnicog/core/kernel/spec"
-import { analyzeGame, analyzeKnowledge } from "@omnicog/core/shared/institution-analysis"
+import { usageKeys } from "../kernel/spec.js"
+import { analyzeGame, analyzeKnowledge } from "../shared/institution-analysis.js"
 import { OrganizationMap, nodePosition } from "@omnicog/worlds/ui/OrganizationMap"
 import { CommissionActivity } from './WorldWork.js'
 import { WorldEvolutionPanel } from './WorldEvolution.js'

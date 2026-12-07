@@ -1,5 +1,5 @@
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
-import type { AppServer, AppTool, McpCapture } from "@omnicog/core/shared/mcp-apps"
+import type { AppServer, AppTool, McpCapture } from "../shared/mcp-apps.js"
 import { sourceTextLimit } from '../shared/protocol.js'
 
 export function captureMcpResult(result: CallToolResult, server: AppServer, tool: AppTool): McpCapture {

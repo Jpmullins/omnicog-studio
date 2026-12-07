@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "design": "mirrored-bayes",
+  "model": "qwen3.8-27b",
+  "route": {
+    "id": "local",
+    "kind": "compatible",
+    "endpoint": "http://127.0.0.1:18005/v1",
+    "inputMicrosPerMillion": 0,
+    "outputMicrosPerMillion": 0,
+    "maxInputTokens": 8192,
+    "maxOutputTokens": 256,
+    "temperature": 0,
+    "thinking": "disabled",
+    "structuredReports": "json-schema"
+  },
+  "environments": ["service-capacity", "evidence-continuity"],
+  "calibrationSeeds": [1334828382, 1633080228, 2205360532, 34017032, 3495317968, 108832181],
+  "holdoutSeeds": [1949934938, 1880493184, 2300446938, 538996395, 2667414605, 1256468952, 1432618421, 556570323, 2838097821, 4003162718, 1455294653, 1121655163],
+  "shockProbability": 0.12,
+  "feedbackDelay": 2,
+  "rounds": 10,
+  "reviewers": 2,
+  "bestOf": 2,
+  "episodeConcurrency": 8,
+  "earlySuccessCeiling": 0.60,
+  "confidenceResamples": 10000,
+  "analysisSeed": 20261203,
+  "totalBudget": {
+    "inputTokens": 36569088,
+    "outputTokens": 1142784,
+    "costMicros": 0,
+    "inferenceCalls": 3408,
+    "toolCalls": 0
+  }
+}

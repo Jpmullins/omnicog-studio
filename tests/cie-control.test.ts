@@ -8,19 +8,19 @@ import { DatabaseSync } from 'node:sqlite'
 import { setTimeout as delay } from 'node:timers/promises'
 import test from 'node:test'
 import { InstitutionControl } from '../src/shared/institution-client.js'
-import { contentHash, hashJson } from "@omnicog/core/kernel/canonical"
-import { parseRecord, readJournalLines, replayJournal } from "@omnicog/core/kernel/journal"
-import { peerView } from "@omnicog/core/kernel/reducer"
-import { orgSpecSchema, zeroUsage } from "@omnicog/core/kernel/spec"
-import { calibrationRegistrySchema, calibrationWindow, signCalibrationAudit } from "@omnicog/core/runtime/org-calibration"
-import { verifyOrganizationCertificate } from "@omnicog/core/runtime/org-certificate"
-import { EvidenceMemory } from "@omnicog/core/runtime/evidence-memory"
-import { backupInstitution, restoreInstitution } from "@omnicog/core/runtime/org-backup"
-import { controlGrantsSchema, controlRoutesSchema, startOrganizationControl } from "@omnicog/core/runtime/org-control"
-import { createOrganizationFork, verifyOrganizationFork } from "@omnicog/core/runtime/org-fork"
-import { projectOrganization } from "@omnicog/core/runtime/org-observation"
-import { exportInstitutionTrace } from "@omnicog/core/runtime/org-trace"
-import { observationAt } from "@omnicog/core/shared/observation"
+import { contentHash, hashJson } from "../src/kernel/canonical.js"
+import { parseRecord, readJournalLines, replayJournal } from "../src/kernel/journal.js"
+import { peerView } from "../src/kernel/reducer.js"
+import { orgSpecSchema, zeroUsage } from "../src/kernel/spec.js"
+import { calibrationRegistrySchema, calibrationWindow, signCalibrationAudit } from "../src/runtime/org-calibration.js"
+import { verifyOrganizationCertificate } from "../src/runtime/org-certificate.js"
+import { EvidenceMemory } from "../src/runtime/evidence-memory.js"
+import { backupInstitution, restoreInstitution } from "../src/runtime/org-backup.js"
+import { controlGrantsSchema, controlRoutesSchema, startOrganizationControl } from "../src/runtime/org-control.js"
+import { createOrganizationFork, verifyOrganizationFork } from "../src/runtime/org-fork.js"
+import { projectOrganization } from "../src/runtime/org-observation.js"
+import { exportInstitutionTrace } from "../src/runtime/org-trace.js"
+import { observationAt } from "../src/shared/observation.js"
 
 const token = 'control-plane-token-that-is-long-enough-for-tests'
 const file = 'name,value\na,17\nb,25\n'

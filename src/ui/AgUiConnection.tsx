@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import { Cable, Copy, Eye, EyeOff, Radio } from 'lucide-react'
 import type { AgUiCommand, AgUiConnection } from '../shared/ag-ui.js'
 import type { DesktopBridge, Provider, Run } from '../shared/protocol.js'
-import type { SavedWorkspace } from "@omnicog/core/shared/workspace"
+import type { SavedWorkspace } from "../shared/workspace.js"
 
 export function AgUiConnectionPanel({ send, providers, runs, workspaces }: {
   send?: DesktopBridge['agUi']; providers: Provider[]; runs: Run[]; workspaces: SavedWorkspace[]

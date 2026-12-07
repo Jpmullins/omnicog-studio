@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "sourceCommit": "526973c095a97d7346b397d7647bc5a8d1ac7f5f",
+  "providerVersion": "0.20.1+7124b12a.dev",
+  "configHash": "bf0dbf5949a5341362938153f3d1d902ab9e9edf1b24c507ea37354fe8e82111",
+  "reportHash": "7731903974460301460eccf00c9556b4af0e02fee539a5decc33775fc806291e",
+  "rawSha256": "29b042e28efed1e9b366c4f12ba1c21ca2cf6553a693ae83ed757b1eb48bb7e8",
+  "archiveSha256": "a9479e2f2c321022c7bb38f04128c18b0e35a762575096306e50cde7489d7c92",
+  "manifestHash": "fbaaa99d1b315a80724074da900367843c0787fe28b37441371cbc725cc577e1",
+  "inferenceCalls": 1728,
+  "measuredCalls": 1728,
+  "correctLetter": {
+    "A": {
+      "trials": 66,
+      "correct": 0
+    },
+    "B": {
+      "trials": 69,
+      "correct": 69
+    },
+    "C": {
+      "trials": 57,
+      "correct": 47
+    }
+  }
+}

@@ -3,7 +3,7 @@ import type { ChildProcess } from 'node:child_process'
 import { createConnection, createServer } from 'node:net'
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
-import { workerSshHost } from "@omnicog/core/shared/workers"
+import { workerSshHost } from "../shared/workers.js"
 
 export const tunnelSchema = z.object({
   host: workerSshHost,

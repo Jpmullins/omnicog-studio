@@ -8,9 +8,9 @@ import { generatedDistrictObjects,generatedObject } from "@omnicog/worlds/shared
 import { generatedScene } from "@omnicog/worlds/shared/generated-scene"
 import { initialSociety,societySchema } from '../src/shared/society.js'
 import { instantiateWorldScene,readWorldScene,sceneContents,writeWorldScene } from '../src/shared/world-scene-file.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
+import { hashJson } from "../src/kernel/canonical.js"
+import { zeroUsage } from "../src/kernel/spec.js"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
 
 function setup(store = new Store(':memory:')) {
   store.saveProvider({ id: 'local', name: 'Fixture', kind: 'compatible', model: 'fixture', baseUrl: 'http://127.0.0.1:1' })

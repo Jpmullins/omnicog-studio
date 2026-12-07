@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
-import type { SwarmViewGrant } from "@omnicog/core/shared/mcp-swarm"
+import type { SwarmViewGrant } from "../shared/mcp-swarm.js"
 
 const pluginName = 'omnicog'
 const marketplaceName = 'omnicog-local'

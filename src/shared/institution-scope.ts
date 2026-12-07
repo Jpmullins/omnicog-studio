@@ -1,6 +1,6 @@
 import { ancestry } from './society.js'
 import type { Society } from './society.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../kernel/canonical.js"
 
 /** A project builder may change its own subtree, not its containing world,
  * another project, or a world-level authority/communication edge.

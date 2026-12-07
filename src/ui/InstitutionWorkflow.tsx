@@ -1,6 +1,6 @@
-import type { InstitutionProgram } from "@omnicog/core/shared/institution-program"
+import type { InstitutionProgram } from "../shared/institution-program.js"
 import type { SocietyNode } from '../shared/society.js'
-import { usageKeys } from "@omnicog/core/kernel/spec"
+import { usageKeys } from "../kernel/spec.js"
 
 export function InstitutionWorkflow({ value, places, change }: { value?: InstitutionProgram; places: SocietyNode[]; change: (value?: InstitutionProgram) => void }) {
   const update = (index: number, patch: Partial<InstitutionProgram['steps'][number]>) => {

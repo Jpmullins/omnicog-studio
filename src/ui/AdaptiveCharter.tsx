@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { adaptiveImportBytes } from "@omnicog/core/shared/adaptive-charter"
-import type { AdaptiveCharterReview } from "@omnicog/core/shared/adaptive-charter"
+import { adaptiveImportBytes } from "../shared/adaptive-charter.js"
+import type { AdaptiveCharterReview } from "../shared/adaptive-charter.js"
 import type { DesktopBridge } from '../shared/protocol.js'
 import type { SocietyCommand, SocietyNode, SocietyResult } from '../shared/society.js'
 

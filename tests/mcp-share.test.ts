@@ -12,10 +12,10 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { exportJWK, generateKeyPair, SignJWT } from 'jose'
 import type { JWTPayload } from 'jose'
 import { serve } from '../src/daemon/server.js'
-import { mcpDraftScope, mcpDraftStatusSchema, mcpShareScope, swarmAppData, swarmAppRefresh, swarmAppUri } from "@omnicog/core/shared/mcp-swarm"
-import type { McpShareConnection, SwarmViewUpdate } from "@omnicog/core/shared/mcp-swarm"
+import { mcpDraftScope, mcpDraftStatusSchema, mcpShareScope, swarmAppData, swarmAppRefresh, swarmAppUri } from "../src/shared/mcp-swarm.js"
+import type { McpShareConnection, SwarmViewUpdate } from "../src/shared/mcp-swarm.js"
 import { sample } from '../src/shared/templates.js'
-import { exampleWorkspace } from "@omnicog/core/shared/workspace"
+import { exampleWorkspace } from "../src/shared/workspace.js"
 
 async function createDaemon(t: TestContext) {
   const directory = await mkdtemp(join(tmpdir(), 'omnicog-mcp-share-'))

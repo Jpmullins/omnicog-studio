@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { setTimeout as delay } from 'node:timers/promises'
 import { z } from 'zod'
-import { contentHash, hashJson } from "@omnicog/core/kernel/canonical"
+import { contentHash, hashJson } from "../kernel/canonical.js"
 import { worldWorkCommand, gameDraft, studioBrief } from '../shared/world-work.js'
 import type { GameChecks, GameDraft, GameVerifier, WorldCommission, WorldWorkCommand, WorldWorkEvent, WorldWorkResult } from '../shared/world-work.js'
 import type { Store } from './store.js'

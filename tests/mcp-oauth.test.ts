@@ -17,7 +17,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { McpApps } from '../src/desktop/mcp-apps.js'
 import { McpConnectionStore } from '../src/desktop/mcp-connections.js'
-import { linearMcpEndpoint } from "@omnicog/core/shared/mcp-apps"
+import { linearMcpEndpoint } from "../src/shared/mcp-apps.js"
 
 async function oauthServer(linear = false) {
   const app = express()

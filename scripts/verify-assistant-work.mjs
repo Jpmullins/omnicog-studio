@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { verifyInstitutionAudit } from "@omnicog/core/runtime/institution-audit"
+import { verifyInstitutionAudit } from "../build/src/runtime/institution-audit.js"
 export async function verifyAssistantWork({ evaluate, cdp, waitFor, evidence, modelRequests, allowBuild }) {
   const before = modelRequests(), source = 'value\n42'
   const budget = { inputTokens: 100000, outputTokens: 20000, inferenceCalls: 16, toolCalls: 4, costMicros: 0 }

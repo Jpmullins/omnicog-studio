@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { assistantWork, workSummary } from '../shared/assistant-work.js'
 import type { AssistantWork, WorkExecution, WorkLaunch, WorkSummary } from '../shared/assistant-work.js'
 import type { ConstructionReceipt } from '../shared/construction-receipt.js'
-import { contentHash, hashJson } from "@omnicog/core/kernel/canonical"
+import { contentHash, hashJson } from "../kernel/canonical.js"
 import type { Store } from './store.js'
 
 type BuildStarted = { buildId: string; initialRevision: number }

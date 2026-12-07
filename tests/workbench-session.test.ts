@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { WorkbenchSession } from '../src/desktop/workbench-session.js'
-import { recordingBytes } from "@omnicog/core/shared/recording"
+import { recordingBytes } from "../src/shared/recording.js"
 import type { WorkbenchLocation } from '../src/shared/workbench-session.js'
 
 const location: WorkbenchLocation = {

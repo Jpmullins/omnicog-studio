@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { generatedScenePlan,generatedLightingGuide,generatedMotionLinkGuide,generatedRouteGuide,generatedShapeGuide,generatedSlideGuide,realizeGeneratedScene } from "@omnicog/worlds/shared/generated-scene"
 import { artifactDisplayGuide } from "@omnicog/worlds/shared/world-artifact"
 import { artifactReadingGuide } from "@omnicog/worlds/shared/world-readings"
-import { modelJson } from "@omnicog/core/daemon/providers"
+import { modelJson } from "./providers.js"
 
 const outputSchema = z.toJSONSchema(generatedScenePlan,{ target:'draft-7',io:'input',reused:'ref' })
 

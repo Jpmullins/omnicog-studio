@@ -1,0 +1,88 @@
+{
+  "spec": {
+    "version": 1,
+    "id": "csv-reproduction",
+    "name": "Reproduce a published CSV total",
+    "roles": [
+      {
+        "id": "analyst",
+        "name": "Analyst",
+        "kind": "author",
+        "family": "qwen",
+        "model": "qwen3.8-27b",
+        "route": "local",
+        "instruction": "Check the published numerical claim. Report the total and cite the receipt of the independent computation."
+      },
+      {
+        "id": "reader",
+        "name": "Source reviewer",
+        "kind": "reviewer",
+        "family": "qwen",
+        "model": "qwen3.8-27b",
+        "route": "local",
+        "instruction": "Verify the reported total against the source data. Approve only if a supporting receipt corroborates it. Reject an incorrect total and cite the contrary receipt."
+      },
+      {
+        "id": "calculator",
+        "name": "Calculation reviewer",
+        "kind": "reviewer",
+        "family": "qwen",
+        "model": "qwen3.8-27b",
+        "route": "local",
+        "instruction": "Check the numerical claim against the independent computation and original data. Approve only when the claim has a supporting receipt."
+      }
+    ],
+    "phases": [
+      {
+        "id": "draft",
+        "kind": "draft",
+        "visibility": "self-only",
+        "participants": [
+          "analyst"
+        ]
+      },
+      {
+        "id": "review",
+        "kind": "review",
+        "visibility": "evidence-packets",
+        "participants": [
+          "reader",
+          "calculator"
+        ],
+        "draftSources": {
+          "reader": [
+            "analyst"
+          ],
+          "calculator": []
+        }
+      }
+    ],
+    "budget": {
+      "inputTokens": 32768,
+      "outputTokens": 4096,
+      "costMicros": 0,
+      "inferenceCalls": 4,
+      "toolCalls": 1
+    },
+    "adjudication": {
+      "minimumApprovals": 2,
+      "minimumFamilies": 1,
+      "requireSupportingEvidence": true
+    }
+  },
+  "artifact": {
+    "ref": "measurements.csv",
+    "sha256": "bc2ca99a882b105b6fba5d77683a93e395c35111f5dda6b861953570cb520f9c"
+  },
+  "objective": "Determine whether the pinned CSV supports the published claim that the total of value is 42.",
+  "concurrency": 2,
+  "checks": [
+    {
+      "id": "independent-total",
+      "kind": "csv-integer-total",
+      "column": "value",
+      "expected": "42"
+    }
+  ],
+  "artifactText": "group,value\na,17\nb,25\n"
+}

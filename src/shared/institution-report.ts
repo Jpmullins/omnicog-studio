@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { digest, identifier } from "@omnicog/core/kernel/spec"
-import { analyzeGame, analyzeKnowledge } from "@omnicog/core/shared/institution-analysis"
-import { analyzeSafety } from "@omnicog/core/shared/safety-game"
+import { hashJson } from "../kernel/canonical.js"
+import { digest, identifier } from "../kernel/spec.js"
+import { analyzeGame, analyzeKnowledge } from "./institution-analysis.js"
+import { analyzeSafety } from "./safety-game.js"
 import type { Society } from './society.js'
 
 export const institutionAnalysisReport = z.strictObject({ nodeId: identifier, revision: z.number().int().nonnegative(), modelHash: digest,

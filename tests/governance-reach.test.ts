@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { societySchema, societyOperation, compileSociety, applySocietyOperations, prepareSocietyOperations } from '../src/shared/society.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
+import { hashJson } from "../src/kernel/canonical.js"
+import { zeroUsage } from "../src/kernel/spec.js"
 import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
 const providers = [{ id: 'local', kind: 'compatible', model: 'fixture' }]
 function fixture(reach?: 'place' | 'subtree') {
   return societySchema.parse({ version: 1, id: 'reach-world', name: 'Governance reach', revision: 0,

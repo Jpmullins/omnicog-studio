@@ -1,11 +1,11 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Braces, Download, LayoutTemplate, Plus, Save, Sparkles, Trash2, Upload } from 'lucide-react'
-import type { Observation, ObserverResult } from "@omnicog/core/shared/observation"
+import type { Observation, ObserverResult } from "../shared/observation.js"
 import { canPostGuidance } from '../shared/protocol.js'
 import type { Command, Provider, Result, Run } from '../shared/protocol.js'
-import { exampleWorkspace, workspaceSchema } from "@omnicog/core/shared/workspace"
-import type { SavedWorkspace, Workspace } from "@omnicog/core/shared/workspace"
+import { exampleWorkspace, workspaceSchema } from "../shared/workspace.js"
+import type { SavedWorkspace, Workspace } from "../shared/workspace.js"
 import { download, Modal } from './Editor.js'
 import { useMcpApps } from './McpApps.js'
 import type { EarlierMessages } from './Observe.js'

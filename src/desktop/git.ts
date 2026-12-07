@@ -7,7 +7,7 @@ import { clipboard, dialog, shell } from 'electron'
 import type { BrowserWindow } from 'electron'
 import { z } from 'zod'
 import type { GitCommand, GitHubConnection, GitHubDraftContext, GitHubDraftPreview, GitHubWork, GitResult, GitSearchResult, GitStatus } from '../shared/git.js'
-import type { VerifiedCodingPatch } from "@omnicog/core/shared/coding"
+import type { VerifiedCodingPatch } from "../shared/coding.js"
 import { Vault } from './vault.js'
 import { createGitHubRepository } from './github-repository.js'
 import { readPullRequest } from './github-review.js'

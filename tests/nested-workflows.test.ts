@@ -2,13 +2,13 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
+import { hashJson } from "../src/kernel/canonical.js"
+import { zeroUsage } from "../src/kernel/spec.js"
 import { societySchema, societyOperation, applySocietyOperations, prepareSocietyOperations } from '../src/shared/society.js'
-import { compileInstitutionWorkflow } from "@omnicog/core/shared/institution-workflow"
-import { verifyInstitutionAudit } from "@omnicog/core/runtime/institution-audit"
-import { AuditDocument } from "@omnicog/core/runtime/audit-document"
-import type { ModelRouter, RoleInput } from "@omnicog/core/runtime/org-runner"
+import { compileInstitutionWorkflow } from "../src/shared/institution-workflow.js"
+import { verifyInstitutionAudit } from "../src/runtime/institution-audit.js"
+import { AuditDocument } from "../src/runtime/audit-document.js"
+import type { ModelRouter, RoleInput } from "../src/runtime/org-runner.js"
 
 const budget = { inputTokens: 1000, outputTokens: 1000, inferenceCalls: 8, toolCalls: 0, costMicros: 0 }
 const source = 'Original evidence'

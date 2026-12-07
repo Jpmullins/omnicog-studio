@@ -1,0 +1,14 @@
+[
+  {
+    "id": "local",
+    "kind": "compatible",
+    "endpoint": "http://127.0.0.1:18005/v1",
+    "inputMicrosPerMillion": 0,
+    "outputMicrosPerMillion": 0,
+    "maxInputTokens": 8192,
+    "maxOutputTokens": 1024,
+    "temperature": 0,
+    "thinking": "disabled",
+    "structuredReports": "json-schema"
+  }
+]

@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Copy, Radio } from 'lucide-react'
-import { mcpShareGrant, swarmRunId } from "@omnicog/core/shared/mcp-swarm"
-import type { McpShareCommand, McpShareConnection } from "@omnicog/core/shared/mcp-swarm"
+import { mcpShareGrant, swarmRunId } from "../shared/mcp-swarm.js"
+import type { McpShareCommand, McpShareConnection } from "../shared/mcp-swarm.js"
 import type { DesktopBridge, Run } from '../shared/protocol.js'
 
 export function McpSharePanel({ send, runs, runId, workspaceId, acceptDrafts }: {

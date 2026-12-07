@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "manifestHash": "af0c81d752bbccdc36ba9c04a613128609e3f8a19be42b8e1680b3031004c516",
+  "complete": true,
+  "reports": [
+    {
+      "id": "published-browser-handoff",
+      "kind": "handoff-study",
+      "inputHash": "cee769d6aeffc581a95f7f00dc7ca2420d4fca194be91a55f0e445757b3b8366",
+      "report": "run.json.gz",
+      "complete": true,
+      "reportHash": "2c84f6838df2c631bb0b3a352a82c7d1f3f919f370ba67ee66fa4aa086928b19"
+    }
+  ],
+  "sourceCommit": "257b0e1d72f91907e8a5f567e3f0009fa9766009",
+  "provider": {
+    "version": "0.20.1+7124b12a.dev",
+    "models": [
+      {
+        "id": "qwen3.8-27b",
+        "root": "Qwen/Qwen3.8-27B-FP8"
+      }
+    ]
+  },
+  "registrationSha256": "8b0ca42bd604235d08baec229ef6003362bfcea9fee7c00ccef1ed57b02fc154",
+  "rawSha256": "3b3eedcae07700084eac1a237590025b683ce6e1e21686d592d660039477baff",
+  "reportSha256": "2f1b29e2e3f1c2e3614088ece69ee4d6cad08074f7566cd80c825150f1aaf41b",
+  "replayedRawSha256": "3b3eedcae07700084eac1a237590025b683ce6e1e21686d592d660039477baff",
+  "measuredCalls": 240
+}

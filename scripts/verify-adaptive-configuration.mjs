@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../build/src/kernel/canonical.js"
 import { adaptiveFixture } from '../build/tests/helpers/adaptive-fixture.js'
 
 export async function verifyAdaptiveConfiguration({ evaluate, cdp, waitFor, evidence, root, downloads, modelRequests }) {

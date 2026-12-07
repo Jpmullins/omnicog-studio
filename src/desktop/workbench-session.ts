@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { closeSync, openSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
-import { projectOrganizationJournal } from "@omnicog/core/runtime/org-observation"
-import { recordingBytes, swarmRecording } from "@omnicog/core/shared/recording"
+import { projectOrganizationJournal } from "../runtime/org-observation.js"
+import { recordingBytes, swarmRecording } from "../shared/recording.js"
 import { workbenchCommandSchema, workbenchLocation } from '../shared/workbench-session.js'
 import type { WorkbenchLocation, WorkbenchReply } from '../shared/workbench-session.js'
 

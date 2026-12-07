@@ -8,9 +8,9 @@ import { CommonSchemas } from '@a2ui/web_core/v1_0'
 import { ArrowLeft, ChevronRight, Clock3, Globe2, Hash, ShieldCheck, UsersRound } from 'lucide-react'
 import { z } from 'zod/v3'
 import { replayActivity } from '../shared/replay-activity.js'
-import type { Observation, ObservedAgent, ObservedMessage, ObserverResult } from "@omnicog/core/shared/observation"
-import type { Workspace, WorkspaceFilter } from "@omnicog/core/shared/workspace"
-import { workspaceAgentMatches, workspaceCatalog, workspaceLiveData, workspaceNeedsAttention, workspaceStates, workspaceSurface } from "@omnicog/core/shared/workspace"
+import type { Observation, ObservedAgent, ObservedMessage, ObserverResult } from "../shared/observation.js"
+import type { Workspace, WorkspaceFilter } from "../shared/workspace.js"
+import { workspaceAgentMatches, workspaceCatalog, workspaceLiveData, workspaceNeedsAttention, workspaceStates, workspaceSurface } from "../shared/workspace.js"
 import { McpAppPanel } from './McpApps.js'
 import type { EarlierMessages } from './Observe.js'
 import { GuidanceComposer } from './GuidanceComposer.js'

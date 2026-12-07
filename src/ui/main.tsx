@@ -12,14 +12,14 @@ import {
 } from 'lucide-react'
 import type { Command, Definition, DesktopBridge, Result, Run, Snapshot, SwarmSource } from '../shared/protocol.js'
 import { sourceCountLimit, sourcesTextLimit } from '../shared/protocol.js'
-import type { SelectedRepository } from "@omnicog/core/shared/coding"
-import type { RemoteExecution } from "@omnicog/core/shared/workers"
-import type { SwarmTopology } from "@omnicog/core/shared/topology"
-import type { ResearchConfig } from "@omnicog/core/shared/research"
-import type { AssignmentModels, LaneModel } from "@omnicog/core/shared/assignment-models"
-import { assignmentWorkers, canChangeReviewModel } from "@omnicog/core/shared/assignment-models"
-import { teamSettingsFromRun } from "@omnicog/core/shared/swarm-setup"
-import type { SwarmTeamSettings } from "@omnicog/core/shared/swarm-setup"
+import type { SelectedRepository } from "../shared/coding.js"
+import type { RemoteExecution } from "../shared/workers.js"
+import type { SwarmTopology } from "../shared/topology.js"
+import type { ResearchConfig } from "../shared/research.js"
+import type { AssignmentModels, LaneModel } from "../shared/assignment-models.js"
+import { assignmentWorkers, canChangeReviewModel } from "../shared/assignment-models.js"
+import { teamSettingsFromRun } from "../shared/swarm-setup.js"
+import type { SwarmTeamSettings } from "../shared/swarm-setup.js"
 import { sample, starterTemplates } from '../shared/templates.js'
 import { discoveredProviders } from '../shared/local-models.js'
 import { Artifacts, Blocked, Graph, Status, Timeline } from './Swarm.js'
@@ -48,7 +48,7 @@ import { CodeChanges } from './CodeChanges.js'
 import { AssignmentModelSettings } from './AssignmentModelSettings.js'
 import { SwarmSetupDialog, SwarmSetups } from './SwarmSetups.js'
 import type { SetupAction } from './SwarmSetups.js'
-import { observeRun } from "@omnicog/core/shared/observation"
+import { observeRun } from "../shared/observation.js"
 import { InstitutionControl } from '../shared/institution-client.js'
 import type { WorkbenchLocation } from '../shared/workbench-session.js'
 import type { WorldRunLink } from '../shared/world.js'

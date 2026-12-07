@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
-import { makeRecord } from "@omnicog/core/kernel/journal"
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { makeRecord } from "../src/kernel/journal.js"
+import { hashJson } from "../src/kernel/canonical.js"
 import { randomUUID } from 'node:crypto'
 import { test } from 'node:test'
-import { AuditDocument } from "@omnicog/core/runtime/audit-document"
+import { AuditDocument } from "../src/runtime/audit-document.js"
 import { AuditReviews } from '../src/desktop/audit-review.js'
-import { auditPageSize, auditReviewCommand } from "@omnicog/core/shared/audit-review"
+import { auditPageSize, auditReviewCommand } from "../src/shared/audit-review.js"
 import { makeAuditDocument } from './helpers/audit-document.js'
 
 test('Readable audit history preserves actual agent reports, human rulings and exact sources with bounded pages and search', async () => {

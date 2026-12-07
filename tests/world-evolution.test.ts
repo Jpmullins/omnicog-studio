@@ -10,7 +10,7 @@ import { Store } from '../src/daemon/store.js'
 import { WorldEvolution } from '../src/daemon/world-evolution.js'
 import { Worlds } from '../src/daemon/world.js'
 import { PersonalAssistant } from '../src/daemon/assistant.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../src/kernel/canonical.js"
 import { initialSociety } from '../src/shared/society.js'
 import type { SocietyOperation } from '../src/shared/society.js'
 import { availableWorldCapacity, worldAllocation } from "../src/shared/world-evolution.js"

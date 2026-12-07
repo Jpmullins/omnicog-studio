@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "sourceCommit": "6a813f78ab41a62ab6929f66924350fb3faa685e",
+  "providerVersion": "0.20.1+7124b12a.dev",
+  "configHash": "02d279c6a838b285eb6e3ea339579dfb85336140230404d9c50fc0ee1225b10e",
+  "planSha256": "a09a99ac297d5a298f032b55082ea8d167fa497bb7c9fa9ddf6cf79791d10fd4",
+  "reportHash": "435b3435ff22d501f1d81b627d05422d78059f631945d68f1b7cbfe071d4bde8",
+  "reportSha256": "726a6bfc3acd9db97ce8a0a1fbff0459419fe464c68a70a0a3fa26d1c69f27e9",
+  "acceptedEnvironments": 2,
+  "inferenceCalls": 3408
+}

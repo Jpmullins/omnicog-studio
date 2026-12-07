@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../kernel/canonical.js"
 import { CollectiveRuntime, RuntimeError } from "@omnicog/core/sdk/collective"
 import type { Action, Job, Json, Manifest, MechanismInput, MechanismProposal, MemberSelector, Outcome, Run } from "@omnicog/core/sdk/collective"
 import { CollectivePackageError, CollectivePackageRunner, WorldFixtureMismatch, collectivePackageDigest, deployCollectivePackage, deployCollectiveWorld, extensionBytes, validateCollectivePackage, validateEvaluatorRevision } from "@omnicog/core/sdk/collective-package"
@@ -12,7 +12,7 @@ import type {
   CollectiveAttempt, CollectiveAuthoringJob, CollectiveAuthoringStage, CollectiveBuildRequest, CollectiveDeployment,
   CollectiveDesign, CollectivePackage, CollectiveProject, CollectiveWorldComparison,
 } from '../shared/collective-authoring.js'
-import { modelJson } from "@omnicog/core/daemon/providers"
+import { modelJson } from "./providers.js"
 import type { Store } from './store.js'
 import { CollectiveExtensionBuilder, ExtensionBuildDiagnostic } from "@omnicog/core/daemon/collective-extension-builder"
 

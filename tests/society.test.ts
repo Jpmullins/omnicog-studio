@@ -4,12 +4,12 @@ import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
 import { societySchema, societyOperation, prepareSocietyOperations, applySocietyOperations, compileSociety, effectivePolicy } from '../src/shared/society.js'
 import type { Society } from '../src/shared/society.js'
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
-import { analyzeGame, analyzeKnowledge } from "@omnicog/core/shared/institution-analysis"
-import { checkInitialResources } from "@omnicog/core/runtime/org-readiness"
-import { modelRouter } from "@omnicog/core/runtime/org-models"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
+import { hashJson } from "../src/kernel/canonical.js"
+import { zeroUsage } from "../src/kernel/spec.js"
+import { analyzeGame, analyzeKnowledge } from "../src/shared/institution-analysis.js"
+import { checkInitialResources } from "../src/runtime/org-readiness.js"
+import { modelRouter } from "../src/runtime/org-models.js"
 
 const budget = { inputTokens: 10000, outputTokens: 10000, costMicros: 0, inferenceCalls: 20, toolCalls: 4 }
 function fixture(): Society {
@@ -286,7 +286,7 @@ test('Communication grants on enclosing teams expand to their member agents', ()
 
 test('Knowledge model edits reject dangling worlds and unknown agents even in unevaluated branches', () => {
   const society = fixture(); const node = society.nodes[2]
-  const model: import("@omnicog/core/shared/institution-analysis").EpistemicModel = { worlds: [{ id: 'a', facts: [] }], actual: 'a', relations: { reviewer: [['a', 'a']] }, query: { op: 'and', values: [{ op: 'atom', name: 'absent' }, { op: 'knows', agent: 'missing', value: { op: 'atom', name: 'p' } }] } }
+  const model: import("../src/shared/institution-analysis.js").EpistemicModel = { worlds: [{ id: 'a', facts: [] }], actual: 'a', relations: { reviewer: [['a', 'a']] }, query: { op: 'and', values: [{ op: 'atom', name: 'absent' }, { op: 'knows', agent: 'missing', value: { op: 'atom', name: 'p' } }] } }
   assert.throws(() => applySocietyOperations(society, [{ type: 'putNode', node: { ...node, analysis: { knowledge: model } } }]), /explicit accessibility/)
   assert.throws(() => applySocietyOperations(society, [{ type: 'putNode', node: { ...node, analysis: { knowledge: { ...model, relations: { reviewer: [['a', 'missing']] }, query: { op: 'atom', name: 'p' } } } } }]), /existing worlds/)
   const valid = applySocietyOperations(society, [{ type: 'putNode', node: { ...node, analysis: { knowledge: { ...model, query: { op: 'knows', agent: 'reviewer', value: { op: 'atom', name: 'p' } } } } } }])

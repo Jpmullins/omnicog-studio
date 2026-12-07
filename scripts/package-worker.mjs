@@ -20,7 +20,7 @@ try {
   const bundle = await build({
     root, configFile: false, envDir: false,
     build: {
-      ssr: fileURLToPath(import.meta.resolve('@omnicog/core/daemon/worker-entry')), outDir: staging, emptyOutDir: false, target: 'node24', minify: false,
+      ssr: fileURLToPath(import.meta.resolve('../build/src/daemon/worker-entry.js')), outDir: staging, emptyOutDir: false, target: 'node24', minify: false,
       rolldownOptions: { output: { entryFileNames: 'worker.mjs', chunkFileNames: 'chunks/[name]-[hash].mjs' } },
     },
   })

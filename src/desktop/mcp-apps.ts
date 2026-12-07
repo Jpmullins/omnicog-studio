@@ -6,9 +6,9 @@ import { getToolUiResourceUri, RESOURCE_MIME_TYPE } from '@modelcontextprotocol/
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
 import type { CallToolResult, Tool } from '@modelcontextprotocol/sdk/types.js'
 import type { Tool as ModernTool } from '@modelcontextprotocol/client'
-import type { AppArguments, AppCommand, AppResult, AppServer, AppTool } from "@omnicog/core/shared/mcp-apps"
-import { googleWorkspaceClient, googleWorkspaceEndpoints, linearMcpEndpoint, slackClientId, slackMcpEndpoint } from "@omnicog/core/shared/mcp-apps"
-import type { GoogleWorkspaceService } from "@omnicog/core/shared/mcp-apps"
+import type { AppArguments, AppCommand, AppResult, AppServer, AppTool } from "../shared/mcp-apps.js"
+import { googleWorkspaceClient, googleWorkspaceEndpoints, linearMcpEndpoint, slackClientId, slackMcpEndpoint } from "../shared/mcp-apps.js"
+import type { GoogleWorkspaceService } from "../shared/mcp-apps.js"
 import type { SwarmMcpOutcome, SwarmMcpRequest } from '../shared/swarm-mcp.js'
 import { McpOAuth, McpSignInRequired } from './mcp-oauth.js'
 import type { McpConnectionStore, McpCredential, McpProfile } from './mcp-connections.js'

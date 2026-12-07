@@ -1,5 +1,5 @@
 import { Bot, ShieldCheck, UserRound, Workflow } from 'lucide-react'
-import type { ObservedAgent, ObservedState } from "@omnicog/core/shared/observation"
+import type { ObservedAgent, ObservedState } from "../shared/observation.js"
 
 export const agentStateLabel: Record<ObservedState, string> = {
   running: 'Working', waiting: 'Standing by', queued: 'Queued', blocked: 'Needs attention', interrupted: 'Interrupted',

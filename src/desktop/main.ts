@@ -34,22 +34,22 @@ import { ProviderTunnels } from './provider-tunnels.js'
 import { ChatgptPlan } from './chatgpt.js'
 import { authorize } from './oauth.js'
 import { chatgptCommandSchema } from '../shared/chatgpt-plan.js'
-import { observerCommandSchema } from "@omnicog/core/shared/observation"
+import { observerCommandSchema } from "../shared/observation.js"
 import { LiveObserver } from './observer.js'
-import { appCommandSchema } from "@omnicog/core/shared/mcp-apps"
+import { appCommandSchema } from "../shared/mcp-apps.js"
 import { appScheme, McpApps } from './mcp-apps.js'
 import { McpConnectionStore } from './mcp-connections.js'
 import { DesktopSwarmMcp } from './swarm-mcp.js'
-import type { SelectedRepository } from "@omnicog/core/shared/coding"
+import type { SelectedRepository } from "../shared/coding.js"
 import { agUiCommandSchema } from '../shared/ag-ui.js'
 import type { AgUiConnection } from '../shared/ag-ui.js'
-import { sshWorkerCommand, workerSchema } from "@omnicog/core/shared/workers"
-import type { SshWorkerLaunch, WorkerConfig } from "@omnicog/core/shared/workers"
+import { sshWorkerCommand, workerSchema } from "../shared/workers.js"
+import type { SshWorkerLaunch, WorkerConfig } from "../shared/workers.js"
 import { startSshWorker } from './ssh-worker.js'
 import type { SshWorkerSession } from './ssh-worker.js'
-import { mcpShareCommand, swarmViewGrant } from "@omnicog/core/shared/mcp-swarm"
-import type { McpShareConnection, SwarmViewGrant } from "@omnicog/core/shared/mcp-swarm"
-import { flatRosterTimeout, swarmPlanningTimeout, swarmSizeTimeout, swarmTeamLimits } from "@omnicog/core/shared/topology"
+import { mcpShareCommand, swarmViewGrant } from "../shared/mcp-swarm.js"
+import type { McpShareConnection, SwarmViewGrant } from "../shared/mcp-swarm.js"
+import { flatRosterTimeout, swarmPlanningTimeout, swarmSizeTimeout, swarmTeamLimits } from "../shared/topology.js"
 import { pluginDetailsUrl, writeMarketplace } from './plugin-export.js'
 import type { PluginRuntime } from './plugin-export.js'
 

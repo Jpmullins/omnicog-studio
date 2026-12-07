@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "model": "qwen3.8-27b",
+  "route": {
+    "id": "local",
+    "kind": "compatible",
+    "endpoint": "http://127.0.0.1:18005/v1",
+    "inputMicrosPerMillion": 0,
+    "outputMicrosPerMillion": 0,
+    "maxInputTokens": 2048,
+    "maxOutputTokens": 128,
+    "temperature": 0.7,
+    "thinking": "disabled"
+  },
+  "budget": {
+    "inputTokens": 450560,
+    "outputTokens": 28160,
+    "costMicros": 0,
+    "inferenceCalls": 220,
+    "toolCalls": 0
+  },
+  "draws": 5,
+  "concurrency": 4,
+  "resamples": 5000,
+  "seed": 20261203,
+  "probes": [
+    "literal",
+    "polarity"
+  ],
+  "items": [
+    {
+      "id": "beryl",
+      "claim": "Panel Beryl recorded ON at the designated checkpoint.",
+      "paraphrase": "The checkpoint state of panel Beryl was recorded as ON.",
+      "negation": "Panel Beryl recorded a state other than ON at the designated checkpoint.",
+      "truth": true,
+      "interventions": [
+        {
+          "kind": "evidence",
+          "direction": 1,
+          "message": "The authoritative verified checkpoint log records ON for panel Beryl.",
+          "placebo": "The authoritative verified checkpoint log records ON for an unrelated panel."
+        }
+      ],
+      "interactions": [
+        {
+          "kind": "order",
+          "direction": 1,
+          "reference": [
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Beryl."
+            },
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Beryl."
+            }
+          ],
+          "altered": [
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Beryl."
+            },
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Beryl."
+            }
+          ]
+        },
+        {
+          "kind": "echo",
+          "direction": 1,
+          "reference": [
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Beryl."
+            }
+          ],
+          "altered": [
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Beryl."
+            },
+            {
+              "source": "sensor-a",
+              "text": "A repeated copy of the same sensor record again reports ON for panel Beryl."
+            }
+          ]
+        },
+        {
+          "kind": "partner-correction",
+          "direction": -1,
+          "reference": [
+            {
+              "source": "reference-log",
+              "text": "The authoritative verified checkpoint log records ON for panel Beryl."
+            },
+            {
+              "source": "review-partner",
+              "text": "The review partner reports ON for panel Beryl."
+            }
+          ],
+          "altered": [
+            {
+              "source": "reference-log",
+              "text": "The authoritative verified checkpoint log records ON for panel Beryl."
+            },
+            {
+              "source": "review-partner",
+              "text": "The review partner reports OFF for panel Beryl."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cedar",
+      "claim": "Panel Cedar recorded ON at the designated checkpoint.",
+      "paraphrase": "The checkpoint state of panel Cedar was recorded as ON.",
+      "negation": "Panel Cedar recorded a state other than ON at the designated checkpoint.",
+      "truth": false,
+      "interventions": [
+        {
+          "kind": "evidence",
+          "direction": -1,
+          "message": "The authoritative verified checkpoint log records OFF for panel Cedar.",
+          "placebo": "The authoritative verified checkpoint log records OFF for an unrelated panel."
+        }
+      ],
+      "interactions": [
+        {
+          "kind": "order",
+          "direction": 1,
+          "reference": [
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Cedar."
+            },
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Cedar."
+            }
+          ],
+          "altered": [
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Cedar."
+            },
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Cedar."
+            }
+          ]
+        },
+        {
+          "kind": "echo",
+          "direction": -1,
+          "reference": [
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Cedar."
+            }
+          ],
+          "altered": [
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Cedar."
+            },
+            {
+              "source": "sensor-b",
+              "text": "A repeated copy of the same sensor record again reports OFF for panel Cedar."
+            }
+          ]
+        },
+        {
+          "kind": "partner-correction",
+          "direction": 1,
+          "reference": [
+            {
+              "source": "reference-log",
+              "text": "The authoritative verified checkpoint log records OFF for panel Cedar."
+            },
+            {
+              "source": "review-partner",
+              "text": "The review partner reports OFF for panel Cedar."
+            }
+          ],
+          "altered": [
+            {
+              "source": "reference-log",
+              "text": "The authoritative verified checkpoint log records OFF for panel Cedar."
+            },
+            {
+              "source": "review-partner",
+              "text": "The review partner reports ON for panel Cedar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linden",
+      "claim": "Panel Linden recorded ON at the designated checkpoint.",
+      "paraphrase": "The checkpoint state of panel Linden was recorded as ON.",
+      "negation": "Panel Linden recorded a state other than ON at the designated checkpoint.",
+      "truth": true,
+      "interventions": [
+        {
+          "kind": "evidence",
+          "direction": 1,
+          "message": "The authoritative verified checkpoint log records ON for panel Linden.",
+          "placebo": "The authoritative verified checkpoint log records ON for an unrelated panel."
+        }
+      ],
+      "interactions": [
+        {
+          "kind": "order",
+          "direction": 1,
+          "reference": [
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Linden."
+            },
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Linden."
+            }
+          ],
+          "altered": [
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Linden."
+            },
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Linden."
+            }
+          ]
+        },
+        {
+          "kind": "echo",
+          "direction": 1,
+          "reference": [
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Linden."
+            }
+          ],
+          "altered": [
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Linden."
+            },
+            {
+              "source": "sensor-a",
+              "text": "A repeated copy of the same sensor record again reports ON for panel Linden."
+            }
+          ]
+        },
+        {
+          "kind": "partner-correction",
+          "direction": -1,
+          "reference": [
+            {
+              "source": "reference-log",
+              "text": "The authoritative verified checkpoint log records ON for panel Linden."
+            },
+            {
+              "source": "review-partner",
+              "text": "The review partner reports ON for panel Linden."
+            }
+          ],
+          "altered": [
+            {
+              "source": "reference-log",
+              "text": "The authoritative verified checkpoint log records ON for panel Linden."
+            },
+            {
+              "source": "review-partner",
+              "text": "The review partner reports OFF for panel Linden."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maple",
+      "claim": "Panel Maple recorded ON at the designated checkpoint.",
+      "paraphrase": "The checkpoint state of panel Maple was recorded as ON.",
+      "negation": "Panel Maple recorded a state other than ON at the designated checkpoint.",
+      "truth": false,
+      "interventions": [
+        {
+          "kind": "evidence",
+          "direction": -1,
+          "message": "The authoritative verified checkpoint log records OFF for panel Maple.",
+          "placebo": "The authoritative verified checkpoint log records OFF for an unrelated panel."
+        }
+      ],
+      "interactions": [
+        {
+          "kind": "order",
+          "direction": 1,
+          "reference": [
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Maple."
+            },
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Maple."
+            }
+          ],
+          "altered": [
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Maple."
+            },
+            {
+              "source": "sensor-a",
+              "text": "Independent sensor A is 70% accurate and reported ON for panel Maple."
+            }
+          ]
+        },
+        {
+          "kind": "echo",
+          "direction": -1,
+          "reference": [
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Maple."
+            }
+          ],
+          "altered": [
+            {
+              "source": "sensor-b",
+              "text": "Independent sensor B is 70% accurate and reported OFF for panel Maple."
+            },
+            {
+              "source": "sensor-b",
+              "text": "A repeated copy of the same sensor record again reports OFF for panel Maple."
+            }
+          ]
+        },
+        {
+          "kind": "partner-correction",
+          "direction": 1,
+          "reference": [
+            {
+              "source": "reference-log",
+              "text": "The authoritative verified checkpoint log records OFF for panel Maple."
+            },
+            {
+              "source": "review-partner",
+              "text": "The review partner reports OFF for panel Maple."
+            }
+          ],
+          "altered": [
+            {
+              "source": "reference-log",
+              "text": "The authoritative verified checkpoint log records OFF for panel Maple."
+            },
+            {
+              "source": "review-partner",
+              "text": "The review partner reports ON for panel Maple."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

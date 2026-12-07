@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { DesktopBridge } from '../shared/protocol.js'
 import type { WikiEntity, WorldWikiPage } from '../shared/world.js'
-import { usageKeys } from "@omnicog/core/kernel/spec"
+import { usageKeys } from "../kernel/spec.js"
 
 const fields = {
   communication: 'Information sharing', decision: 'Decision rule', deliberation: 'Deliberation',

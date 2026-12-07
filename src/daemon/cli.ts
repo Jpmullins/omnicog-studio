@@ -77,11 +77,11 @@ try {
   if (command === 'mcp') {
     await (await import('./mcp.js')).runMcp()
   } else if (command === 'worker') {
-    await (await import("@omnicog/core/daemon/worker-cli")).runWorker(args)
+    await (await import("./worker-cli.js")).runWorker(args)
   } else if (command === 'org') {
-    await (await import("@omnicog/core/runtime/org-cli")).runOrgCli(args, { webDirectory: fileURLToPath(new URL('../../../dist/', import.meta.url)) })
+    await (await import("../runtime/org-cli.js")).runOrgCli(args, { webDirectory: fileURLToPath(new URL('../../../dist/', import.meta.url)) })
   } else if (command === 'bench') {
-    await (await import("@omnicog/core/runtime/org-cli")).runOrgCli(['suite', ...args])
+    await (await import("../runtime/org-cli.js")).runOrgCli(['suite', ...args])
   } else if (command === 'runtime') {
     await (await import("@omnicog/core/daemon/collective-cli")).runCollectiveCli(args)
   } else if (command === 'board') {

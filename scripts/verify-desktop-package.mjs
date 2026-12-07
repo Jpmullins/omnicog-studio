@@ -6,7 +6,7 @@ import { verifyConversationConnections } from './verify-conversation-connections
 import { verifyConcurrentActivity } from './verify-concurrent-activity.mjs'
 import { verifyAssistantWork } from './verify-assistant-work.mjs'
 import { verifyInstitutionRecovery } from './verify-institution-recovery.mjs'
-import { verifyInstitutionAudit } from "@omnicog/core/runtime/institution-audit"
+import { verifyInstitutionAudit } from "../build/src/runtime/institution-audit.js"
 import { verifyOrganizationScale } from './verify-organization-scale.mjs'
 import { verifyAdaptiveConfiguration } from './verify-adaptive-configuration.mjs'
 import { characterAssetIds } from "@omnicog/worlds/shared/character-assets"
@@ -25,9 +25,9 @@ import { promisify } from 'node:util'
 import { gunzipSync } from 'node:zlib'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
-import { openReorganizationCheckpoint } from "@omnicog/core/bench/live-reorganization-trial"
-import { contentHash } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
+import { openReorganizationCheckpoint } from "../build/src/bench/live-reorganization-trial.js"
+import { contentHash } from "../build/src/kernel/canonical.js"
+import { zeroUsage } from "../build/src/kernel/spec.js"
 import { makeMemorySentinelPlans } from '../research/experiments/ibtracs-memory-sentinel/corpus.mjs'
 
 const mac = process.platform === 'darwin'

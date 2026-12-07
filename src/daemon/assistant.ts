@@ -1,19 +1,19 @@
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../kernel/canonical.js"
 import { sourcesSchema, sourceCountLimit } from '../shared/protocol.js'
 import type { SwarmSource } from '../shared/protocol.js'
-import type { CodingRepository } from "@omnicog/core/shared/coding"
+import type { CodingRepository } from "../shared/coding.js"
 import type { AssistantWorkQueue } from './assistant-work.js'
 import type { CollectiveAuthoring } from './collective-authoring.js'
 import { constructionMessage } from '../shared/construction-receipt.js'
 import type { ConstructionReceipt } from '../shared/construction-receipt.js'
-import { institutionModelIssue } from "@omnicog/core/shared/institution-models"
+import { institutionModelIssue } from "../shared/institution-models.js"
 import { z } from 'zod'
 import { randomUUID } from 'node:crypto'
 import { assistantAction, assistantCommand, assistantReply, assistantSession, assistantPreferences, assistantOutputSchema } from '../shared/assistant.js'
 import type { AssistantAction, AssistantPreferences, AssistantCommand, AssistantMemory, AssistantProject, AssistantResult, AssistantSession, AssistantSummary } from '../shared/assistant.js'
 import type { InstitutionAnalysisReport } from '../shared/institution-report.js'
 import type { Store } from './store.js'
-import { modelJson } from "@omnicog/core/daemon/providers"
+import { modelJson } from "./providers.js"
 import type { EntityChanges } from '../shared/society.js'
 import type { WorldEvolutionCommand, WorldEvolutionResult } from "../shared/world-evolution.js"
 

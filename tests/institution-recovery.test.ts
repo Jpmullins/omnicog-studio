@@ -5,10 +5,10 @@ import { Store } from '../src/daemon/store.js'
 import { PersonalAssistant } from '../src/daemon/assistant.js'
 import { Societies } from '../src/daemon/society.js'
 import { societySchema } from '../src/shared/society.js'
-import { zeroUsage } from "@omnicog/core/kernel/spec"
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { verifyInstitutionAudit } from "@omnicog/core/runtime/institution-audit"
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
+import { zeroUsage } from "../src/kernel/spec.js"
+import { hashJson } from "../src/kernel/canonical.js"
+import { verifyInstitutionAudit } from "../src/runtime/institution-audit.js"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
 
 const source = 'value\n42', checks = [{ id: 'total', kind: 'csv-integer-total', column: 'value', expected: '42' }]
 const budget = { inputTokens: 10000, outputTokens: 10000, inferenceCalls: 12, toolCalls: 4, costMicros: 0 }

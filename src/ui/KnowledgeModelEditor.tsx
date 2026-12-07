@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { analyzeKnowledge, epistemicFormula } from "@omnicog/core/shared/institution-analysis"
-import type { EpistemicFormula, EpistemicModel } from "@omnicog/core/shared/institution-analysis"
+import { analyzeKnowledge, epistemicFormula } from "../shared/institution-analysis.js"
+import type { EpistemicFormula, EpistemicModel } from "../shared/institution-analysis.js"
 
 const example: EpistemicModel = { worlds: [{ id: 'supported', facts: ['claim-supported'] }, { id: 'unsupported', facts: [] }], relations: { reviewer: [['supported', 'supported'], ['supported', 'unsupported'], ['unsupported', 'unsupported']] }, actual: 'supported', query: { op: 'knows', agent: 'reviewer', value: { op: 'atom', name: 'claim-supported' } } }
 const ids = (text: string) => [...new Set(text.split(',').map(item => item.trim()).filter(Boolean))]

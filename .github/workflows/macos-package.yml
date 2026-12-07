@@ -67,7 +67,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: ${{ vars.OMNICOG_WORLDS_REPOSITORY || 'Jpmullins/omnicog-worlds' }}
-          ref: ${{ vars.OMNICOG_WORLDS_REF || 'codex/worlds-extraction' }}
+          ref: ${{ vars.OMNICOG_WORLDS_REF || 'main' }}
           token: ${{ secrets.OMNICOG_DEPENDENCY_READ_TOKEN || github.token }}
           persist-credentials: false
           path: omnicog-worlds

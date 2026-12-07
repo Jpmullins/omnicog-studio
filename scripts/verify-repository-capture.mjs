@@ -1,4 +1,4 @@
-import { verifyInstitutionAudit } from "@omnicog/core/runtime/institution-audit"
+import { verifyInstitutionAudit } from "../build/src/runtime/institution-audit.js"
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'

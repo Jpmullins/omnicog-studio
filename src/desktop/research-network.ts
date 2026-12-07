@@ -1,5 +1,5 @@
-import { researchUrl, signedInResearchOrigin } from "@omnicog/core/shared/research"
-import type { ResearchConfig, ResearchSubmission } from "@omnicog/core/shared/research"
+import { researchUrl, signedInResearchOrigin } from "../shared/research.js"
+import type { ResearchConfig, ResearchSubmission } from "../shared/research.js"
 import { readResearchResource, requestResearchResource, researchContentType } from './research-fetch.js'
 import { assertResearchSession } from './research-session.js'
 import type { ResearchSession } from './research-session.js'

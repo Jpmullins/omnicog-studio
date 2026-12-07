@@ -5,7 +5,7 @@ import { Store } from '../src/daemon/store.js'
 import { Engine } from '../src/daemon/engine.js'
 import { makeTeam } from '../src/daemon/swarm.js'
 import type { Run } from '../src/shared/protocol.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../src/kernel/canonical.js"
 
 function fixture(): Run {
   const definition = makeTeam('Produce a checked report', { name: 'Factory', briefing: 'Review evidence', workers: Array.from({ length: 5 }, (_, i) => ({ agent: 'Pair ' + i, title: 'Worker ' + i, brief: 'Check the supplied source.' })), deliverable: { title: 'Report', brief: 'Assemble the checked findings.', wordLimit: 500 } }, 'mesh')

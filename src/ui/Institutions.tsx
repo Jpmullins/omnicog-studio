@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Plus, Radio, ShieldCheck } from 'lucide-react'
-import type { InstitutionControlCommand, InstitutionPermission, InstitutionRun, InstitutionRunPage } from "@omnicog/core/shared/institution-control"
-import { observationAt } from "@omnicog/core/shared/observation"
-import type { Observation } from "@omnicog/core/shared/observation"
+import type { InstitutionControlCommand, InstitutionPermission, InstitutionRun, InstitutionRunPage } from "../shared/institution-control.js"
+import { observationAt } from "../shared/observation.js"
+import type { Observation } from "../shared/observation.js"
 import type { DesktopBridge } from '../shared/protocol.js'
 import { Institution } from './Institution.js'
 import { Modal } from "@omnicog/worlds/ui/Modal"

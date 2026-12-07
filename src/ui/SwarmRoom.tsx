@@ -5,21 +5,21 @@ import {
   Globe2, MessageSquare, Network, Plus, Radio, Send, Settings2, ShieldCheck, Sparkles, Users, WandSparkles,
 } from 'lucide-react'
 import type { Command, Provider, Result, Run, SwarmPlan, SwarmSource, TaskDefinition } from '../shared/protocol.js'
-import type { SelectedRepository } from "@omnicog/core/shared/coding"
-import { codingIntentSchema, codingRuntimeNames, supportsCodingProvider } from "@omnicog/core/shared/coding"
-import type { RemoteExecution, WorkerStatus } from "@omnicog/core/shared/workers"
-import { swarmRoutingSchema, swarmTeamLimits, swarmTopologies } from "@omnicog/core/shared/topology"
-import type { SwarmPlanningProgress, SwarmTopology } from "@omnicog/core/shared/topology"
-import type { ResearchConfig } from "@omnicog/core/shared/research"
-import { researchUrl } from "@omnicog/core/shared/research"
-import { csvInputSchema, datasetLimits, readDataset } from "@omnicog/core/shared/dataset"
-import type { CsvInput } from "@omnicog/core/shared/dataset"
+import type { SelectedRepository } from "../shared/coding.js"
+import { codingIntentSchema, codingRuntimeNames, supportsCodingProvider } from "../shared/coding.js"
+import type { RemoteExecution, WorkerStatus } from "../shared/workers.js"
+import { swarmRoutingSchema, swarmTeamLimits, swarmTopologies } from "../shared/topology.js"
+import type { SwarmPlanningProgress, SwarmTopology } from "../shared/topology.js"
+import type { ResearchConfig } from "../shared/research.js"
+import { researchUrl } from "../shared/research.js"
+import { csvInputSchema, datasetLimits, readDataset } from "../shared/dataset.js"
+import type { CsvInput } from "../shared/dataset.js"
 import { ResearchSettings, researchLinks } from './Research.js'
 import { Modal } from "@omnicog/worlds/ui/Modal"
 import { ExecutionSettings } from './ExecutionSettings.js'
 import { AssignmentModelSettings } from './AssignmentModelSettings.js'
-import { assignmentProvider, assignmentWorkers, laneRoute } from "@omnicog/core/shared/assignment-models"
-import type { AssignmentModels, LaneModel } from "@omnicog/core/shared/assignment-models"
+import { assignmentProvider, assignmentWorkers, laneRoute } from "../shared/assignment-models.js"
+import type { AssignmentModels, LaneModel } from "../shared/assignment-models.js"
 import { Status } from './Swarm.js'
 import { SwarmPlanReview } from './SwarmPlanReview.js'
 import { useMcpApps } from './McpApps.js'

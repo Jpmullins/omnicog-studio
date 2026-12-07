@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { analyzeSafety, defaultSafetyGame } from "@omnicog/core/shared/safety-game"
-import type { SafetyGame } from "@omnicog/core/shared/safety-game"
+import { analyzeSafety, defaultSafetyGame } from "../shared/safety-game.js"
+import type { SafetyGame } from "../shared/safety-game.js"
 
 export function SafetyGameEditor({ value, gate, change }: { value?: SafetyGame; gate: boolean; change: (value: SafetyGame | undefined, gate: boolean) => void }) {
   const [editing, setEditing] = useState('')

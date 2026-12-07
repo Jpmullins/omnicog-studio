@@ -16,8 +16,8 @@ import { call } from '../src/daemon/transport.js'
 import type { AgUiConnection } from '../src/shared/ag-ui.js'
 import { definitionSchema } from '../src/shared/protocol.js'
 import type { Result, Run, Snapshot } from '../src/shared/protocol.js'
-import { exampleWorkspace } from "@omnicog/core/shared/workspace"
-import type { Workspace } from "@omnicog/core/shared/workspace"
+import { exampleWorkspace } from "../src/shared/workspace.js"
+import type { Workspace } from "../src/shared/workspace.js"
 
 function inspectSurface(agent: HttpAgent) {
   const activity = agent.messages.findLast(message => message.role === 'activity')

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "published-browser-handoff",
+      "kind": "handoff-study",
+      "input": "plan.json",
+      "report": "run.json",
+      "checkpoint": "progress.sqlite"
+    }
+  ]
+}

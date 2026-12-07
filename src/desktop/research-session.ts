@@ -1,6 +1,6 @@
 import type { Cookie } from 'electron'
-import { researchUrl, ResearchSessionEnded } from "@omnicog/core/shared/research"
-import type { ResearchConfig } from "@omnicog/core/shared/research"
+import { researchUrl, ResearchSessionEnded } from "../shared/research.js"
+import type { ResearchConfig } from "../shared/research.js"
 
 type ResearchCookie = Pick<Cookie, 'name' | 'value' | 'domain' | 'hostOnly' | 'path' | 'secure' | 'expirationDate'>
 

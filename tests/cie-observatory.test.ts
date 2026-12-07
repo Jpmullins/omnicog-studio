@@ -4,11 +4,11 @@ import test from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { WorkbenchSession } from '../src/desktop/workbench-session.js'
-import { makeRecord, parseRecord, readJournalLines } from "@omnicog/core/kernel/journal"
-import { projectOrganization } from "@omnicog/core/runtime/org-observation"
-import { observationAt } from "@omnicog/core/shared/observation"
-import type { Observation } from "@omnicog/core/shared/observation"
-import { readSwarmRecording } from "@omnicog/core/shared/recording"
+import { makeRecord, parseRecord, readJournalLines } from "../src/kernel/journal.js"
+import { projectOrganization } from "../src/runtime/org-observation.js"
+import { observationAt } from "../src/shared/observation.js"
+import type { Observation } from "../src/shared/observation.js"
+import { readSwarmRecording } from "../src/shared/recording.js"
 import { Institution } from '../src/ui/Institution.js'
 
 const followup = readFileSync(new URL('../../tests/fixtures-cie-followup.jsonl', import.meta.url), 'utf8')

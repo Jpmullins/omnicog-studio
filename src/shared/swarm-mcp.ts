@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { swarmToolArguments } from "@omnicog/core/shared/mcp-apps"
+import { swarmToolArguments } from "./mcp-apps.js"
 import { sourceSchema, taskSchema } from './protocol.js'
 
 export const swarmMcpRequest = z.strictObject({

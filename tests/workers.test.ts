@@ -4,12 +4,12 @@ import { createServer } from 'node:http'
 import { setTimeout as sleep } from 'node:timers/promises'
 import test from 'node:test'
 import type { Command, Definition, Provider } from '../src/shared/protocol.js'
-import { agentsAt, observeRun } from "@omnicog/core/shared/observation"
-import { readWorkerPairingCode, workerPairingCode } from "@omnicog/core/shared/workers"
-import { serveA2aWorker } from "@omnicog/core/daemon/a2a-worker"
+import { agentsAt, observeRun } from "../src/shared/observation.js"
+import { readWorkerPairingCode, workerPairingCode } from "../src/shared/workers.js"
+import { serveA2aWorker } from "../src/daemon/a2a-worker.js"
 import { Engine } from '../src/daemon/engine.js'
 import { Store } from '../src/daemon/store.js'
-import { connectMeteredRoute, orgRouteSchema } from "@omnicog/core/runtime/org-models"
+import { connectMeteredRoute, orgRouteSchema } from "../src/runtime/org-models.js"
 
 async function until(check: () => boolean | Promise<boolean>, description: string) {
   const deadline = Date.now() + 5000

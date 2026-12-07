@@ -8,7 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import test from 'node:test'
 import { serve } from '../src/daemon/server.js'
 import { call } from '../src/daemon/transport.js'
-import type { SelectedRepository } from "@omnicog/core/shared/coding"
+import type { SelectedRepository } from "../src/shared/coding.js"
 import type { Result, Snapshot } from '../src/shared/protocol.js'
 
 const fixtureCli = `#!${process.execPath}

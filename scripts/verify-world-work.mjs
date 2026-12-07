@@ -5,8 +5,8 @@ import { execFile } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { contentHash } from "@omnicog/core/kernel/canonical"
-import { replayJournal } from "@omnicog/core/kernel/journal"
+import { contentHash } from "../build/src/kernel/canonical.js"
+import { replayJournal } from "../build/src/kernel/journal.js"
 import { sitePresetIds, sitePresets } from "@omnicog/worlds/shared/luma-site-presets"
 import { arcadeFacadeIds, facadeSlots, forumFacadeIds, marketFacadeIds } from "@omnicog/worlds/shared/luma-architecture-kit"
 import { siteLayoutBounds } from "@omnicog/worlds/ui/luma-site-layout"

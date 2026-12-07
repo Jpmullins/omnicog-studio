@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { researchResultSchema, ResearchSessionEnded } from "@omnicog/core/shared/research"
-import type { ResearchPage, ResearchReader } from "@omnicog/core/shared/research"
+import { researchResultSchema, ResearchSessionEnded } from "../shared/research.js"
+import type { ResearchPage, ResearchReader } from "../shared/research.js"
 
 export function desktopResearch(): ResearchReader | undefined {
   if (!process.send) return undefined

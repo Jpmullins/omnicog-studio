@@ -1,0 +1,3921 @@
+{
+  "version": 1,
+  "corpus": {
+    "version": 2,
+    "revision": "fe0710b86100a1039dd03fe0227fcbe244964ebd",
+    "runs": {
+      "chrome": "6307612141027328",
+      "firefox": "5085481143107584",
+      "safari": "6280358627377152"
+    },
+    "calibration": [
+      {
+        "id": "css-tables-0077d08a6cf8",
+        "target": {
+          "path": "/css/css-tables/parsing/table-layout-invalid.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                2,
+                2
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                2,
+                2
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                2,
+                2
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-tables/height-distribution/percentage-sizing-of-table-cell-children-004.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-tables/tentative/column-widths.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  33,
+                  33
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  33,
+                  33
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  32,
+                  33
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-tables-01d7112c1634",
+        "target": {
+          "path": "/css/css-tables/table-collapsed-row-or-column-crash.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-tables/absolute-tables-007.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-tables/absolute-tables-height-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  11,
+                  11
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  10,
+                  11
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  11,
+                  11
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-tables-00ac7995dec7",
+        "target": {
+          "path": "/css/css-tables/col_removal.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-tables/width-distribution/computing-column-measure-0.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  4,
+                  4
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  4,
+                  4
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  4,
+                  4
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-tables/html5-table-formatting-2.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  12,
+                  12
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  12,
+                  12
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  9,
+                  12
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-tables-00c970e01d6d",
+        "target": {
+          "path": "/css/css-tables/tentative/paint/background-image-row-collapsed.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-tables/width-distribution/td-with-subpixel-padding-vertical-rl.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-tables/table-as-item-cell-percentage-004.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-tables-0b60a1d1127c",
+        "target": {
+          "path": "/css/css-tables/table-continuation-border-model-crash-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-tables/absolute-tables-007.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-tables/table-min-max-width-intrinsic-contribution-border-padding.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  5,
+                  5
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  5,
+                  5
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  0,
+                  5
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-tables-2c6d04e21d3c",
+        "target": {
+          "path": "/css/css-tables/collapsed-border-fragmentation-001-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-tables/html-display-table.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-tables/fixed-layout-excess-width-distribution-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-multicol-00257a68ea8a",
+        "target": {
+          "path": "/css/css-multicol/getclientrects-001.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                10,
+                10
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                10,
+                10
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                10,
+                10
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-multicol/spanner-fragmentation-005.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-multicol/column-break-ink-overflow-after-spanner-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-multicol-0059d4fe86c9",
+        "target": {
+          "path": "/css/css-multicol/crashtests/balance-break-inside-avoid-on-root.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-multicol/balance-extremely-tall-monolithic-content-crash.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-multicol/getclientrects-003.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  13,
+                  13
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  13,
+                  13
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  3,
+                  13
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-multicol-0240ed8a9418",
+        "target": {
+          "path": "/css/css-multicol/animation/column-count-interpolation.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                198,
+                198
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                194,
+                198
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                198,
+                198
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-multicol/column-height-026.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-multicol/multicol-width-005.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-multicol-041273ecea91",
+        "target": {
+          "path": "/css/css-multicol/multicol-under-vertical-rl-scroll.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-multicol/change-fragmentainer-size-003.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-multicol/baseline-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-multicol-800cf42eeb48",
+        "target": {
+          "path": "/css/css-multicol/auto-fill-auto-size-001-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-multicol/remove-spanner-beside-spanner-in-inline-crash.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-multicol/max-height-stretch-relayout.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-multicol-bea40b00a10b",
+        "target": {
+          "path": "/css/css-multicol/auto-fill-auto-size-002-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-multicol/crashtests/text-box-trim-end-and-widows.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-multicol/column-height-021.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      }
+    ],
+    "holdout": [
+      {
+        "id": "css2-003e4c29107b",
+        "target": {
+          "path": "/css/CSS2/floats/hit-test-floats-004.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/CSS2/positioning/absolute-non-replaced-height-013.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/CSS2/floats/new-fc-beside-float-with-margin-rtl.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css2-00474d21b91b",
+        "target": {
+          "path": "/css/CSS2/floats/float-no-interpolation.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                66,
+                66
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                66,
+                66
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                66,
+                66
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/CSS2/borders/discrete-no-interpolation.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  168,
+                  168
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  168,
+                  168
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  168,
+                  168
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/CSS2/normal-flow/block-in-inline-margin-before-relayout.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  2,
+                  2
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  2,
+                  2
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  1,
+                  2
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css2-000579b9708b",
+        "target": {
+          "path": "/css/CSS2/normal-flow/max-height-separates-margin.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/CSS2/box-display/block-in-inline-large-margin-bottom.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/CSS2/abspos/remove-block-between-inline-and-abspos.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css2-005447af5925",
+        "target": {
+          "path": "/css/CSS2/normal-flow/nested-inline-boxes-around-block-in-inline-001.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                4,
+                4
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                4,
+                4
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                0,
+                4
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/CSS2/normal-flow/block-in-inline-align-last-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/CSS2/normal-flow/block-in-inline-float-in-layer-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css2-0ed986f58454",
+        "target": {
+          "path": "/css/CSS2/pagination/block-page-break-inside-avoid-7-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/CSS2/borders/ridge-default.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/CSS2/floats/floats-wrap-bfc-with-margin-001a.tentative.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css2-19c5b766f300",
+        "target": {
+          "path": "/css/CSS2/pagination/float-page-break-inside-avoid-1-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/CSS2/visufx/overflow-propagation-001c.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/CSS2/pagination/float-page-break-inside-avoid-5-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-flexbox-000f8604575a",
+        "target": {
+          "path": "/css/css-flexbox/flex-aspect-ratio-img-row-014.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-flexbox/table-as-item-narrow-content.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-flexbox/gap-collapse.html",
+            "browsers": {
+              "chrome": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-flexbox-0036fb673a2e",
+        "target": {
+          "path": "/css/css-flexbox/grid-flex-item-004.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-flexbox/flexbox-single-line-clamp-2.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-flexbox/parsing/flex-basis-stretch-function.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  3,
+                  17
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  3,
+                  17
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  3,
+                  17
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-flexbox-01a128f2c808",
+        "target": {
+          "path": "/css/css-flexbox/flex-container-min-content-001.html",
+          "browsers": {
+            "chrome": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-flexbox/flexbox-justify-content-vert-001b.xhtml",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-flexbox/abspos/flex-abspos-staticpos-align-self-006.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  24,
+                  24
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  24,
+                  24
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  22,
+                  24
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-flexbox-01df7dc2feee",
+        "target": {
+          "path": "/css/css-flexbox/webkit-box-vertical-writing-mode.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-basis-0percent.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-flexbox/flex-aspect-ratio-img-column-008.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-flexbox-63d9ff0a79b2",
+        "target": {
+          "path": "/css/css-flexbox/inline-flexbox-vertical-rl-image-flexitem-crash-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-flexbox/order/order-with-row-reverse.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-flexbox/flex-base-size-ignores-min-max-width-002.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  4,
+                  4
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  4,
+                  4
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  2,
+                  4
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-flexbox-8f5c2c28d4ef",
+        "target": {
+          "path": "/css/css-flexbox/break-nested-float-in-flex-item-001-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-flexbox/gap-012.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-flexbox/flex-item-max-height-min-content.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-break-00a363115fd8",
+        "target": {
+          "path": "/css/css-break/float-012.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-break/block-in-inline-008.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-break/table/table-cell-expansion-009.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-break-014f5b869618",
+        "target": {
+          "path": "/css/css-break/break-at-end-container-edge-005.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-break/flexbox/flex-fragmented-with-float-descendant-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-break/grid/grid-item-fragmentation-005.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-break-00007a4a4de8",
+        "target": {
+          "path": "/css/css-break/float-017.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-break/flexbox/single-line-row-flex-fragmentation-050.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-break/table/repeated-section/abspos.tentative.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-break-00b283f1dc2b",
+        "target": {
+          "path": "/css/css-break/table/table-cell-expansion-005.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-break/flexbox/small-definite-flex-line-crash.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-break/grid/subgrid/subgrid-item-fragmentation-004.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-break-00554a14d478",
+        "target": {
+          "path": "/css/css-break/ink-overflow-001-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-break/firefox-bug-1903652-crash.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-break/flexbox/multi-line-row-flex-fragmentation-022.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-break-01357ddc4bb8",
+        "target": {
+          "path": "/css/css-break/table/table-fragmentation-001c-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-break/grid/grid-lanes/column-grid-lanes-oof-fragmentation-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-break/flexbox/single-line-column-flex-fragmentation-042.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-inline-00ee676e58a7",
+        "target": {
+          "path": "/css/css-inline/model/phantom-line-boxes-002.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-inline/text-box-trim/text-box-trim-float-clear-br-003.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-inline/baseline-shift/baseline-shift-sub-super.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  0,
+                  2
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  2,
+                  2
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  0,
+                  2
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-inline-01ed8ff7780e",
+        "target": {
+          "path": "/css/css-inline/text-box-trim/text-box-trim-float-clear-br-001.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-inline/parsing/vertical-align-invalid.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  9,
+                  9
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  9,
+                  9
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  9,
+                  9
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-inline/baseline-shift/baseline-shift-length-percentage-svg.html",
+            "browsers": {
+              "chrome": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-inline-00252b895d24",
+        "target": {
+          "path": "/css/css-inline/initial-letter/initial-letter-sunk-initial-vrl.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-inline/initial-letter/crashtests/initial-letter-in-float-container-query-crash.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-inline/baseline-source/baseline-source-last-textarea-002.tentative.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  4,
+                  12
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  12,
+                  12
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  6,
+                  12
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-inline-021606631c54",
+        "target": {
+          "path": "/css/css-inline/initial-letter/initial-letter-raised-sunken-caps-sunken.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "F",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-inline/parsing/vertical-align-invalid.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  9,
+                  9
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  9,
+                  9
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  9,
+                  9
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-inline/initial-letter/initial-letter-block-position-margins-vlr.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-inline-452c82890327",
+        "target": {
+          "path": "/css/css-inline/text-box-trim/not-at-page-edges-003-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-inline/text-box-trim/text-box-trim-scroll-container-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-inline/initial-letter/initial-letter-with-tab-rtl.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-inline-4c52ebabea3a",
+        "target": {
+          "path": "/css/css-inline/text-box-trim/not-at-page-edges-001-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-inline/inline-block-last-baseline-skips-non-contributing-block-in-inline.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-inline/text-box-trim/text-box-trim-line-clamp-auto-block-in-inline-001.html",
+            "browsers": {
+              "chrome": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-page-01aa671dca0d",
+        "target": {
+          "path": "/css/css-page/crashtests/match-media-listener-relayout-contained-inline-subtree-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-page/crashtests/root-element-remove-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-page/parsing/page-computed.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  6,
+                  6
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  6,
+                  6
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  0,
+                  6
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-page-08a36be8243d",
+        "target": {
+          "path": "/css/css-page/crashtests/match-media-listener-relayout-inside-fixed-size-overflow-hidden-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-page/crashtests/negative-margin-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-page/page-background-004-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-page-018ed0298aae",
+        "target": {
+          "path": "/css/css-page/cssom/margin-001.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                4,
+                4
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                2,
+                4
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                1,
+                4
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-page/parsing/page-valid.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  3,
+                  3
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  3,
+                  3
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  3,
+                  3
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-page/margin-boxes/overconstrained-001-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-page-02010dccd46d",
+        "target": {
+          "path": "/css/css-page/cssom/margin-002.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                2,
+                2
+              ]
+            },
+            "firefox": {
+              "s": "E",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "E",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-page/crashtests/root-element-remove-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-page/margin-boxes/dimensions-005-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-page-05cddea79c4f",
+        "target": {
+          "path": "/css/css-page/monolithic-overflow-015-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-page/parsing/page-invalid.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  5,
+                  5
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  5,
+                  5
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  5,
+                  5
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-page/margin-boxes/content-009-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-page-06c9ba8246eb",
+        "target": {
+          "path": "/css/css-page/page-name-002-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-page/page-rule-declarations-002.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  7,
+                  7
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  7,
+                  7
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  7,
+                  7
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-page/tentative/safe-printable-inset-003-print.html",
+            "browsers": {
+              "chrome": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "F",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-cascade-05dc76470fb7",
+        "target": {
+          "path": "/css/css-cascade/scope-name-defining-rules.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                4,
+                4
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                4,
+                4
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                4,
+                4
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-cascade/scope-focus.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  4,
+                  4
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  4,
+                  4
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  4,
+                  4
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-cascade/scope-inner-pseudo-scope-crash.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "E",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-cascade-05e39fa36cd1",
+        "target": {
+          "path": "/css/css-cascade/all-prop-unset-visited.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "safari": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-cascade/at-scope-relative-syntax.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  8,
+                  8
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  8,
+                  8
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  8,
+                  8
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-cascade/revert-val-008.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  0,
+                  1
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-cascade-0dad0586574c",
+        "target": {
+          "path": "/css/css-cascade/revert-val-010.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                0,
+                1
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-cascade/revert-layer-002.html",
+            "browsers": {
+              "chrome": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "firefox": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              },
+              "safari": {
+                "s": "P",
+                "c": [
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-cascade/scope-invalidation.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  31,
+                  31
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  31,
+                  31
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  29,
+                  31
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-cascade-26ad24e6e20f",
+        "target": {
+          "path": "/css/css-cascade/scope-deep.html",
+          "browsers": {
+            "chrome": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            },
+            "firefox": {
+              "s": "O",
+              "c": [
+                0,
+                1
+              ]
+            },
+            "safari": {
+              "s": "O",
+              "c": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-cascade/scope-implicit-remove-sheet.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  2,
+                  2
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  2,
+                  2
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  2,
+                  2
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-cascade/layer-cssom-insert-after-style.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  6,
+                  12
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  12,
+                  12
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  10,
+                  12
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "id": "css-cascade-3df9434a8d37",
+        "target": {
+          "path": "/css/css-cascade/scope-implicit-004-print.xhtml",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-cascade/all-prop-initial-xml.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  482,
+                  482
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  395,
+                  395
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  421,
+                  421
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-cascade/import-conditions.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  29,
+                  29
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  29,
+                  29
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  26,
+                  29
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "complete"
+      },
+      {
+        "id": "css-cascade-73e98766134b",
+        "target": {
+          "path": "/css/css-cascade/scope-implicit-003-print.html",
+          "browsers": {
+            "chrome": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            },
+            "firefox": {
+              "s": "P",
+              "c": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "neighbors": [
+          {
+            "path": "/css/css-cascade/scope-rule-attr-with-colons.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "path": "/css/css-cascade/revert-val-006.html",
+            "browsers": {
+              "chrome": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              },
+              "firefox": {
+                "s": "O",
+                "c": [
+                  0,
+                  1
+                ]
+              },
+              "safari": {
+                "s": "O",
+                "c": [
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  "route": {
+    "id": "local",
+    "kind": "compatible",
+    "endpoint": "http://127.0.0.1:18005/v1",
+    "inputMicrosPerMillion": 0,
+    "outputMicrosPerMillion": 0,
+    "maxInputTokens": 8192,
+    "maxOutputTokens": 768,
+    "timeoutMs": 120000,
+    "temperature": 0,
+    "thinking": "disabled",
+    "structuredReports": "json-schema"
+  },
+  "model": {
+    "id": "qwen3.8-27b",
+    "revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a"
+  },
+  "budget": {
+    "inputTokens": 1966080,
+    "outputTokens": 184320,
+    "costMicros": 0,
+    "inferenceCalls": 240,
+    "toolCalls": 0
+  },
+  "concurrency": 2,
+  "analysisSeed": 20261204,
+  "confidenceResamples": 10000
+}

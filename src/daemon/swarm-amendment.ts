@@ -1,8 +1,8 @@
 import { definitionSchema, swarmAmendment } from '../shared/protocol.js'
 import type { Run, SwarmAmendment, TaskDefinition } from '../shared/protocol.js'
-import { swarmTeamLimits } from "@omnicog/core/shared/topology"
+import { swarmTeamLimits } from "../shared/topology.js"
 import { queueRetry, downstreamTasks } from './task-attempts.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../kernel/canonical.js"
 
 /** Prepare the entire revision without mutating persisted state or starting any work. */
 export function prepareSwarmAmendment(original: Run, input: SwarmAmendment) {

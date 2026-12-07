@@ -4,7 +4,7 @@ import { access, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:
 import { homedir } from 'node:os'
 import { basename, delimiter, isAbsolute, join } from 'node:path'
 import { promisify } from 'node:util'
-import type { CodingPatch, CodingRepository, CodingRuntimeChoice, SelectedRepository } from "@omnicog/core/shared/coding"
+import type { CodingPatch, CodingRepository, CodingRuntimeChoice, SelectedRepository } from "../shared/coding.js"
 import type { Run, TaskDefinition } from '../shared/protocol.js'
 import { runClaude } from './claude-coding.js'
 import { probeCodingContainer, runCheckoutCheck, runContainedCoding, validateContainedModel } from './coding-container.js'
@@ -13,7 +13,7 @@ import { hasManagedOpenCode, managedOpenCode, openCodeVersion } from './opencode
 import { runOpenCode } from './opencode-coding.js'
 import { MissingCodingReport, runCodingProcess } from './coding-process.js'
 import type { RuntimeEvent, RuntimeResult } from './coding-process.js'
-import { generate, generateResponseObject, modelJson } from "@omnicog/core/daemon/providers"
+import { generate, generateResponseObject, modelJson } from "./providers.js"
 import { verificationResult, workerResponse } from './swarm.js'
 
 const exec = promisify(execFile)

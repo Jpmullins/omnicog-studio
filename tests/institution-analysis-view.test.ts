@@ -3,10 +3,10 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import test from 'node:test'
 import { InstitutionAnalysis } from '../src/ui/InstitutionAnalysis.js'
-import { inspectAdaptiveCharter } from "@omnicog/core/runtime/adaptive-review"
-import { savedAdaptiveReview } from "@omnicog/core/shared/adaptive-charter"
+import { inspectAdaptiveCharter } from "../src/runtime/adaptive-review.js"
+import { savedAdaptiveReview } from "../src/shared/adaptive-charter.js"
 import { adaptiveFixture } from './helpers/adaptive-fixture.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../src/kernel/canonical.js"
 
 function report() {
   const fixture = adaptiveFixture(), adaptive = inspectAdaptiveCharter({ initial: fixture.initial, input: fixture.input, nodeId: 'lab', name: 'Calibration lab', revision: 4 }).review

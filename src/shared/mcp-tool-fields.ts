@@ -1,4 +1,4 @@
-import type { AppTool } from "@omnicog/core/shared/mcp-apps"
+import type { AppTool } from "./mcp-apps.js"
 
 type Scalar = string | number | boolean
 type FieldBase = { name: string; label: string; description?: string; required: boolean }

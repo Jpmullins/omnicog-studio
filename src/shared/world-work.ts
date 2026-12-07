@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { identifier } from "@omnicog/core/kernel/spec"
+import { identifier } from "../kernel/spec.js"
 
 export const studioBrief = z.strictObject({
   title: z.string().trim().min(3).max(100),

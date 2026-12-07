@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Wrench } from 'lucide-react'
-import type { ObservedAgent } from "@omnicog/core/shared/observation"
+import type { ObservedAgent } from "../shared/observation.js"
 import type { McpReceipt } from '../shared/protocol.js'
 
 const statusName: Record<McpReceipt['status'], string> = {

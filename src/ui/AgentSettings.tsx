@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Command, Provider, Result, Run, TaskDefinition } from '../shared/protocol.js'
-import type { WorkerStatus } from "@omnicog/core/shared/workers"
-import { codingRuntimeNames } from "@omnicog/core/shared/coding"
+import type { WorkerStatus } from "../shared/workers.js"
+import { codingRuntimeNames } from "../shared/coding.js"
 import { Modal } from "@omnicog/worlds/ui/Modal"
 
 export function AgentSettings({ run, task, providers, workers, command, close }: {

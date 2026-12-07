@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { Store } from '../../src/daemon/store.js'
 import { Societies } from '../../src/daemon/society.js'
 import { societySchema } from '../../src/shared/society.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
+import { hashJson } from "../../src/kernel/canonical.js"
+import { zeroUsage } from "../../src/kernel/spec.js"
+import type { ModelRouter } from "../../src/runtime/org-runner.js"
 export async function makeAuditDocument(authors = 23) {
   const store = new Store(':memory:');store.saveProvider({ id: 'fixture', kind: 'compatible', name: 'Fixture', model: 'fixture', baseUrl: 'http://127.0.0.1:1' })
   const models: ModelRouter = (role, input) => ({ requestHash: hashJson({ role, input }), limit: { ...zeroUsage, inferenceCalls: 1, inputTokens: 100, outputTokens: 100 }, execute: async () => ({ complete: true,

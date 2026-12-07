@@ -9,8 +9,8 @@ import { fetchResearchPage, permittedResearchAddress } from '../src/desktop/rese
 import { interactiveResearchNetwork } from '../src/desktop/research-network.js'
 import { researchCookieHeader } from '../src/desktop/research-session.js'
 import type { ResearchSession } from '../src/desktop/research-session.js'
-import { researchConfigSchema, ResearchSessionEnded } from "@omnicog/core/shared/research"
-import type { ResearchControl, ResearchStep } from "@omnicog/core/shared/research"
+import { researchConfigSchema, ResearchSessionEnded } from "../src/shared/research.js"
+import type { ResearchControl, ResearchStep } from "../src/shared/research.js"
 
 test('Research retrieval permits explicit loopback previews and checks every redirect against the site grant', async () => {
   assert.equal(permittedResearchAddress('169.254.169.254', false), false)

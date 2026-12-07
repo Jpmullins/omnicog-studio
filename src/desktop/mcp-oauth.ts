@@ -3,7 +3,7 @@ import { auth } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { OAuthClientProvider, OAuthDiscoveryState } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { OAuthClientInformationMixed, OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js'
 import { z } from 'zod'
-import { linearMcpEndpoint } from "@omnicog/core/shared/mcp-apps"
+import { linearMcpEndpoint } from "../shared/mcp-apps.js"
 import { oauthCallback } from './oauth.js'
 
 const loopback = (url: URL) => ['localhost', '[::1]'].includes(url.hostname) || /^127(?:\.\d{1,3}){3}$/.test(url.hostname)

@@ -1,8 +1,8 @@
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { orgSpecSchema } from "@omnicog/core/kernel/spec"
+import { hashJson } from "../../src/kernel/canonical.js"
+import { orgSpecSchema } from "../../src/kernel/spec.js"
 import { compileSociety, societySchema } from '../../src/shared/society.js'
-import { orgCompilationSchema } from "@omnicog/core/runtime/org-compiler"
-import { reorganizationEvidenceProfile, reorganizationInputSchema } from "@omnicog/core/runtime/org-reorganization"
+import { orgCompilationSchema } from "../../src/runtime/org-compiler.js"
+import { reorganizationEvidenceProfile, reorganizationInputSchema } from "../../src/runtime/org-reorganization.js"
 
 /** Supplied counts below are explicitly synthetic test data, not experiments. */
 export function adaptiveFixture(providerId = 'local', candidates = 1, longInstructions = false, model = 'fixture-model') {

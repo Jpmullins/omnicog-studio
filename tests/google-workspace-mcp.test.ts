@@ -8,8 +8,8 @@ import { text } from 'node:stream/consumers'
 import test from 'node:test'
 import { McpApps } from '../src/desktop/mcp-apps.js'
 import { McpConnectionStore } from '../src/desktop/mcp-connections.js'
-import { googleWorkspaceEndpoints } from "@omnicog/core/shared/mcp-apps"
-import type { GoogleWorkspaceService } from "@omnicog/core/shared/mcp-apps"
+import { googleWorkspaceEndpoints } from "../src/shared/mcp-apps.js"
+import type { GoogleWorkspaceService } from "../src/shared/mcp-apps.js"
 
 const protocol = '2026-07-28'
 const scope = 'https://www.googleapis.com/auth/drive.readonly'

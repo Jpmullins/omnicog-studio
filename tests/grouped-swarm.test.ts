@@ -9,7 +9,7 @@ import { Store } from '../src/daemon/store.js'
 import { addToTeam, post, workerRecipients } from '../src/daemon/swarm.js'
 import { commandSchema, definitionSchema, workflowLimits } from '../src/shared/protocol.js'
 import type { Definition, Run } from '../src/shared/protocol.js'
-import { swarmTeamLimits } from "@omnicog/core/shared/topology"
+import { swarmTeamLimits } from "../src/shared/topology.js"
 
 function outsidePlan(count: number) {
   return {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { DesktopBridge } from '../shared/protocol.js'
-import { auditReviewLimit } from "@omnicog/core/shared/audit-review"
-import type { AuditSummary, AuditDetail } from "@omnicog/core/shared/audit-review"
+import { auditReviewLimit } from "../shared/audit-review.js"
+import type { AuditSummary, AuditDetail } from "../shared/audit-review.js"
 import { Modal } from "@omnicog/worlds/ui/Modal"
 export type AuditRequest = { key: string; name: string; text?: string }
 const label = (value: string) => ({ approved: 'Approved', rejected: 'Rejected', inconclusive: 'Inconclusive', complete: 'Complete', 'not-started': 'Not started', 'awaiting-adjudication': 'Awaiting a human ruling', running: 'In progress', paused: 'Paused', canceled: 'Canceled', blocked: 'Needs attention', interrupted: 'Interrupted', 'budget-breached': 'Budget exceeded' })[value] ?? value

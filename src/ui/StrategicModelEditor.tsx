@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { analyzeGame } from "@omnicog/core/shared/institution-analysis"
-import type { FiniteGame } from "@omnicog/core/shared/institution-analysis"
+import { analyzeGame } from "../shared/institution-analysis.js"
+import type { FiniteGame } from "../shared/institution-analysis.js"
 
 const example: FiniteGame = { players: ['team', 'partner'], strategies: [['collaborate', 'withhold'], ['collaborate', 'withhold']], payoffs: [[[3, 3], [0, 5]], [[5, 0], [1, 1]]] }
 export function StrategicModelEditor({ value, change }: { value?: FiniteGame; change: (value: FiniteGame | undefined) => void }) {

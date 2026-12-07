@@ -7,8 +7,8 @@ import test from 'node:test'
 import { serve } from '../src/daemon/server.js'
 import { call } from '../src/daemon/transport.js'
 import type { Result, Snapshot } from '../src/shared/protocol.js'
-import { exampleWorkspace, workspaceSchema } from "@omnicog/core/shared/workspace"
-import { observationAt, observeRun } from "@omnicog/core/shared/observation"
+import { exampleWorkspace, workspaceSchema } from "../src/shared/workspace.js"
+import { observationAt, observeRun } from "../src/shared/observation.js"
 import { sample } from '../src/shared/templates.js'
 import { portableWorkspace } from '../src/daemon/ag-ui-view.js'
 import { renderDeliverableMarkdown } from '../src/ui/deliverable-markdown.js'

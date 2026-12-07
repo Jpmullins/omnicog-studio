@@ -1,9 +1,9 @@
 import { z } from 'zod'
 import { definitionSchema, workflowLimits } from '../shared/protocol.js'
 import type { Run, TaskDefinition } from '../shared/protocol.js'
-import { codingIntentSchema } from "@omnicog/core/shared/coding"
-import { swarmRoutingSchema, swarmTeamLimits, swarmTopologies, swarmTopologySchema } from "@omnicog/core/shared/topology"
-import type { SwarmTopology } from "@omnicog/core/shared/topology"
+import { codingIntentSchema } from "../shared/coding.js"
+import { swarmRoutingSchema, swarmTeamLimits, swarmTopologies, swarmTopologySchema } from "../shared/topology.js"
+import type { SwarmTopology } from "../shared/topology.js"
 import { groupReviewId, isGroupReview, isSectionReview, sectionReview, sectionReviews } from './grouped-swarm.js'
 import { addDeliverable, deliverablePlan } from './swarm-deliverable.js'
 

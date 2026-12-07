@@ -11,9 +11,9 @@ import { completeCodexResponses } from '../src/daemon/codex-responses.js'
 import { normalizeCodingReport } from '../src/daemon/coding.js'
 import { openCodeConfig, openCodeEventReader } from '../src/daemon/opencode-coding.js'
 import type { RuntimeEvent, RuntimeResult } from '../src/daemon/coding-process.js'
-import { contentHash } from "@omnicog/core/kernel/canonical"
-import { createRelayMeter } from "@omnicog/core/runtime/relay-meter"
-import type { CodingInference } from "@omnicog/core/shared/coding"
+import { contentHash } from "../src/kernel/canonical.js"
+import { createRelayMeter } from "../src/runtime/relay-meter.js"
+import type { CodingInference } from "../src/shared/coding.js"
 
 test('Coding relays scope requests to one authenticated model and preserve streamed data', async () => {
   const received: { path?: string; auth?: string; body: Record<string, unknown> }[] = []

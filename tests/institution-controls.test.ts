@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { institutionControls } from '../src/shared/institution-controls.js'
 import { compileSociety, societySchema, applySocietyOperations } from '../src/shared/society.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../src/kernel/canonical.js"
 import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
 const providers = [{ id: 'local', kind: 'compatible', model: 'fixture' }]

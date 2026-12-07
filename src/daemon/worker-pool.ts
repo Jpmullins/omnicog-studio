@@ -1,7 +1,7 @@
 import type { Client } from '@a2a-js/sdk/client'
-import type { ExecutorReceipt, WorkerConfig, WorkerProfile, WorkerStatus } from "@omnicog/core/shared/workers"
-import { workerAddress, workerToken } from "@omnicog/core/shared/workers"
-import { connectA2aWorker, dispatchA2aWorker } from "@omnicog/core/daemon/a2a-client"
+import type { ExecutorReceipt, WorkerConfig, WorkerProfile, WorkerStatus } from "../shared/workers.js"
+import { workerAddress, workerToken } from "../shared/workers.js"
+import { connectA2aWorker, dispatchA2aWorker } from "./a2a-client.js"
 import type { Store } from './store.js'
 
 type ReadyWorker = { profile: WorkerProfile; client: Client; active: number; lastAssigned: number; error?: string }

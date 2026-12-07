@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { Command, Result, Run } from '../shared/protocol.js'
-import { verifiedDeliverable } from "@omnicog/core/shared/deliverable"
+import { verifiedDeliverable } from "../shared/deliverable.js"
 import { renderDeliverableMarkdown } from './deliverable-markdown.js'
 import type { WorkSummary } from '../shared/assistant-work.js'
 const stateNames: Record<string, string> = { creating: 'Waiting to configure', constructing: 'Configuring', dispatching: 'Checking admission', executing: 'Executing', paused: 'Paused', blocked: 'Needs attention', interrupted: 'Paused after restart', complete: 'Finished executing', canceled: 'Canceled' }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Activity, ArrowRight, Check, ChevronDown, CirclePause, Clock3, Download, FileText, GitBranch, Network, Pause, Play, Radio, RotateCcw, Search, ShieldCheck, SkipForward, Users } from 'lucide-react'
 import type { Run, TaskDefinition } from '../shared/protocol.js'
-import { verifiedDeliverable } from "@omnicog/core/shared/deliverable"
+import { verifiedDeliverable } from "../shared/deliverable.js"
 import { download } from './Editor.js'
 
 const colors = ['violet', 'cyan', 'green', 'amber']

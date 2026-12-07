@@ -9,9 +9,9 @@ import { WorldWork } from '../src/daemon/world-work.js'
 import { Worlds } from '../src/daemon/world.js'
 import { Societies } from '../src/daemon/society.js'
 import { Store } from '../src/daemon/store.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
+import { hashJson } from "../src/kernel/canonical.js"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
+import { zeroUsage } from "../src/kernel/spec.js"
 
 test('A governed commission journals both courier routes with their project endpoints', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'omnicog-courier-'))

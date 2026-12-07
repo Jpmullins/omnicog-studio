@@ -6,7 +6,7 @@ import {
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { Crosshair, Focus } from 'lucide-react'
-import type { ObservedAgent, ObservedMessage, ObservedState } from "@omnicog/core/shared/observation"
+import type { ObservedAgent, ObservedMessage, ObservedState } from "../shared/observation.js"
 import { AgentStage } from './AgentStage.js'
 import { fitSwarmCamera, laneFootprintScale, layoutSwarmMap, sameRosterLayout } from './swarm-map-layout.js'
 import type { Lane } from './swarm-map-layout.js'

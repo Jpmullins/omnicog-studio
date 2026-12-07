@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { session, WebContentsView } from 'electron'
-import { researchPageSchema } from "@omnicog/core/shared/research"
-import type { ResearchConfig, ResearchControl, ResearchStep, ResearchSubmission } from "@omnicog/core/shared/research"
+import { researchPageSchema } from "../shared/research.js"
+import type { ResearchConfig, ResearchControl, ResearchStep, ResearchSubmission } from "../shared/research.js"
 import { interactiveResearchNetwork } from './research-network.js'
 import type { FormReview } from './research-network.js'
 import type { ResearchSession } from './research-session.js'

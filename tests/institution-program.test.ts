@@ -4,12 +4,12 @@ import { Store } from '../src/daemon/store.js'
 import { PersonalAssistant } from '../src/daemon/assistant.js'
 import { Societies } from '../src/daemon/society.js'
 import { societySchema } from '../src/shared/society.js'
-import { institutionProgram } from "@omnicog/core/shared/institution-program"
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
-import { checkInitialResources } from "@omnicog/core/runtime/org-readiness"
-import { modelRouter } from "@omnicog/core/runtime/org-models"
+import { institutionProgram } from "../src/shared/institution-program.js"
+import { hashJson } from "../src/kernel/canonical.js"
+import { zeroUsage } from "../src/kernel/spec.js"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
+import { checkInitialResources } from "../src/runtime/org-readiness.js"
+import { modelRouter } from "../src/runtime/org-models.js"
 
 const allocation = { inputTokens: 10000, outputTokens: 10000, costMicros: 0, inferenceCalls: 8, toolCalls: 2 }
 function graph(share: 'none' | 'decision' | 'reports' = 'reports') {

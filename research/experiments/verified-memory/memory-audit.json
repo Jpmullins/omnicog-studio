@@ -1,0 +1,76 @@
+[
+  {
+    "organization": "csv-reproduction",
+    "sequence": 1,
+    "at": 1796258562735,
+    "previous": null,
+    "event": "claim.remembered",
+    "detail": {
+      "conflicts": [],
+      "fact": {
+        "artifact": {
+          "ref": "measurements.csv",
+          "sha256": "bc2ca99a882b105b6fba5d77683a93e395c35111f5dda6b861953570cb520f9c"
+        },
+        "column": "value",
+        "evidenceId": "independent-total",
+        "id": "d62225712cdf07d1d129c6391ad026fc896c187b179f57e1a2742a627e5c449f",
+        "journalHead": "9e2e81dfe49df0f863409aacfc6d081c3c1521aa8561d557ff2bda61678ec4dd",
+        "organization": "csv-reproduction",
+        "predicate": "csv-integer-total",
+        "recordedAt": 1796258562735,
+        "sourceHash": "faf2dd4a0bd00f305256c69512d66b3ab67c46fbccd93c18a5e64f0f538b1798",
+        "subject": "reported-total",
+        "value": "42"
+      },
+      "status": "current"
+    },
+    "hash": "9b15377e230b766849ea4b3fb119832d86893db2686dc04d1fb464b5228a9f99"
+  },
+  {
+    "organization": "csv-reproduction",
+    "sequence": 2,
+    "at": 1796258578406,
+    "previous": "9b15377e230b766849ea4b3fb119832d86893db2686dc04d1fb464b5228a9f99",
+    "event": "claim.remembered",
+    "detail": {
+      "conflicts": [
+        "d62225712cdf07d1d129c6391ad026fc896c187b179f57e1a2742a627e5c449f"
+      ],
+      "fact": {
+        "artifact": {
+          "ref": "measurements-v2.csv",
+          "sha256": "8d15c91be307f61c3dfa2381fa85a1810db6892be27d6dedc373771b10eb60b8"
+        },
+        "column": "value",
+        "evidenceId": "independent-total",
+        "id": "60ac25766aff1489732a03b356198d49ad5372dfedde067b456099f1713d462f",
+        "journalHead": "6bcec2bb6e0b60bf96e78d2ec3a9bce044d58a2be440f8a3b7eec04995d06293",
+        "organization": "csv-reproduction",
+        "predicate": "csv-integer-total",
+        "recordedAt": 1796258578406,
+        "sourceHash": "95bd3222b3dcd0047202a18f897b48490d8a63dd1b7336fa62e206cbaccb3b11",
+        "subject": "reported-total",
+        "value": "43"
+      },
+      "status": "contested"
+    },
+    "hash": "3c30dae58d4b5e7642a7668556fdd39259036e3717585de0d1d22a76c10aa4aa"
+  },
+  {
+    "organization": "csv-reproduction",
+    "sequence": 3,
+    "at": 1796258657650,
+    "previous": "3c30dae58d4b5e7642a7668556fdd39259036e3717585de0d1d22a76c10aa4aa",
+    "event": "claim.adjudicated",
+    "detail": {
+      "id": "60ac25766aff1489732a03b356198d49ad5372dfedde067b456099f1713d462f",
+      "reason": "The second measurement is the one adopted for the updated reporting period.",
+      "subject": "reported-total",
+      "superseded": [
+        "d62225712cdf07d1d129c6391ad026fc896c187b179f57e1a2742a627e5c449f"
+      ]
+    },
+    "hash": "6aa304f00eb35e2b9a286e0ef961a1dd9dde47333bae7fa30bf3844bfbdf6ca1"
+  }
+]

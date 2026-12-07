@@ -1,9 +1,9 @@
 import { generatedDistrictObjects } from "@omnicog/worlds/shared/generated-design"
 import type { GeneratedScene } from "@omnicog/worlds/shared/generated-scene"
-import { hashJson } from "@omnicog/core/kernel/canonical"
+import { hashJson } from "../kernel/canonical.js"
 import { ancestry, descendants, effectivePolicy, initialSociety, societySchema } from '../shared/society.js'
 import type { Society } from '../shared/society.js'
-import { verifiedDeliverable } from "@omnicog/core/shared/deliverable"
+import { verifiedDeliverable } from "../shared/deliverable.js"
 import { worldCommand, worldProject } from '../shared/world.js'
 import { instantiateWorldScene } from '../shared/world-scene-file.js'
 import { createAlderCanopy, createAlderRun, createArcadeDistrict, createEstuary, createForum, createLanternCourt, createLivingCampus, createMarketQuarter, createMeridianDeck, createOrchard, createPebbleCourt, createRainGarden, createSaltglassReach, createSurveyCampus, createSurveyRange, createSkyGarden, createTideFerry, createTrailhead, createTransitGarden, createWaterfront, createWindwardStation } from '../shared/survey-campus.js'

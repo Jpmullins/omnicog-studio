@@ -7,12 +7,12 @@ import { RunAgentInputSchema } from '@ag-ui/core/schemas'
 import { EventEncoder } from '@ag-ui/encoder'
 import { z } from 'zod'
 import type { AgUiCommand, AgUiConnection, AgUiGrant } from '../shared/ag-ui.js'
-import { observeRun } from "@omnicog/core/shared/observation"
-import { assignmentProvider } from "@omnicog/core/shared/assignment-models"
-import { verifiedDeliverable } from "@omnicog/core/shared/deliverable"
+import { observeRun } from "../shared/observation.js"
+import { assignmentProvider } from "../shared/assignment-models.js"
+import { verifiedDeliverable } from "../shared/deliverable.js"
 import type { Run } from '../shared/protocol.js'
-import { swarmTeamSizeSchema, swarmTopologySchema } from "@omnicog/core/shared/topology"
-import type { Workspace } from "@omnicog/core/shared/workspace"
+import { swarmTeamSizeSchema, swarmTopologySchema } from "../shared/topology.js"
+import type { Workspace } from "../shared/workspace.js"
 import { portableWorkspace, swarmSurface } from './ag-ui-view.js'
 import type { Engine } from './engine.js'
 import type { Store } from './store.js'

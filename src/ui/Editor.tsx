@@ -3,10 +3,10 @@ import type { FormEvent } from 'react'
 import { ArrowRight, Braces, Download, FilePlus2, GitBranch, Network, Plus, RotateCcw, Save, Sparkles, Trash2, Upload, X } from 'lucide-react'
 import { definitionSchema, workflowLimits } from '../shared/protocol.js'
 import type { Command, Definition, Provider, Result, Run, TaskDefinition } from '../shared/protocol.js'
-import type { RemoteExecution, WorkerStatus } from "@omnicog/core/shared/workers"
+import type { RemoteExecution, WorkerStatus } from "../shared/workers.js"
 import { starterTemplates } from '../shared/templates.js'
-import { datasetRecord } from "@omnicog/core/shared/dataset"
-import { keepsDependentAttempts, verifiedDeliverable } from "@omnicog/core/shared/deliverable"
+import { datasetRecord } from "../shared/dataset.js"
+import { keepsDependentAttempts, verifiedDeliverable } from "../shared/deliverable.js"
 import { readSource } from './sources.js'
 
 import { AgentSettings } from './AgentSettings.js'

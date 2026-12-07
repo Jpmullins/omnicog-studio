@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { digest, identifier } from "@omnicog/core/kernel/spec"
+import { digest, identifier } from "../kernel/spec.js"
 import { constructionReceipt } from './construction-receipt.js'
 
 export const workLaunch = z.discriminatedUnion('kind', [

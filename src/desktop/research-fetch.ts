@@ -3,8 +3,8 @@ import { request as httpRequest } from 'node:http'
 import type { IncomingHttpHeaders, IncomingMessage } from 'node:http'
 import { request as httpsRequest } from 'node:https'
 import { BlockList, isIP } from 'node:net'
-import { researchUrl } from "@omnicog/core/shared/research"
-import type { ResearchConfig } from "@omnicog/core/shared/research"
+import { researchUrl } from "../shared/research.js"
+import type { ResearchConfig } from "../shared/research.js"
 import { assertResearchSession } from './research-session.js'
 import type { ResearchSession } from './research-session.js'
 

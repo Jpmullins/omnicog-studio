@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { canonicalJson } from "@omnicog/core/kernel/canonical"
+import { canonicalJson } from "../kernel/canonical.js"
 import { generatedObjectLimit } from "@omnicog/worlds/shared/generated-design"
 import { generatedDesignEntry,generatedDesignRegistry,referencedGeneratedObject,resolveGeneratedObject } from "@omnicog/worlds/shared/generated-design-library"
 import type { GeneratedDesignEntry } from "@omnicog/worlds/shared/generated-design-library"

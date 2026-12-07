@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { BookOpen, ChevronRight, Globe2 } from 'lucide-react'
-import { researchActionLabel, researchConfigSchema, researchUrl } from "@omnicog/core/shared/research"
-import type { ResearchConfig, ResearchRun } from "@omnicog/core/shared/research"
+import { researchActionLabel, researchConfigSchema, researchUrl } from "../shared/research.js"
+import type { ResearchConfig, ResearchRun } from "../shared/research.js"
 import { Modal } from './Editor.js'
 
 export function researchLinks(text: string): ResearchConfig | undefined {

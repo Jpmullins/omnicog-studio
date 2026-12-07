@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { observationAt, withThreadMessages } from "@omnicog/core/shared/observation"
-import type { Observation } from "@omnicog/core/shared/observation"
+import { observationAt, withThreadMessages } from "../src/shared/observation.js"
+import type { Observation } from "../src/shared/observation.js"
 import { activityVolume, replayActivity } from '../src/shared/replay-activity.js'
 
 const epoch = Date.parse('2026-11-30T12:00:00Z')

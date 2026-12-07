@@ -4,7 +4,7 @@ import { globalAgent } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { listProviderModels } from "@omnicog/core/daemon/providers"
+import { listProviderModels } from "../src/daemon/providers.js"
 import { serve } from '../src/daemon/server.js'
 import { call } from '../src/daemon/transport.js'
 import { providerCatalogKeySchema, providerRouteSchema, savedProviderCommandSchema } from '../src/shared/protocol.js'

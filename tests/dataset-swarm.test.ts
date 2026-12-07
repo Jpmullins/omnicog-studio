@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { setTimeout as sleep } from 'node:timers/promises'
 import test from 'node:test'
-import { datasetLimits, readDataset } from "@omnicog/core/shared/dataset"
+import { datasetLimits, readDataset } from "../src/shared/dataset.js"
 import { commandSchema } from '../src/shared/protocol.js'
 import { datasetTeam } from '../src/daemon/dataset-swarm.js'
 import { Engine } from '../src/daemon/engine.js'

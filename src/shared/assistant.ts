@@ -1,10 +1,10 @@
-import { repositoryEvidencePaths } from "@omnicog/core/shared/repository-evidence"
+import { repositoryEvidencePaths } from "./repository-evidence.js"
 import type { WorkSummary } from './assistant-work.js'
 import { constructionReceipt } from './construction-receipt.js'
 import { institutionAnalysisReport } from './institution-report.js'
 import { z } from 'zod'
-import { repositorySchema } from "@omnicog/core/shared/coding"
-import { identifier } from "@omnicog/core/kernel/spec"
+import { repositorySchema } from "./coding.js"
+import { identifier } from "../kernel/spec.js"
 import { taskSchema, sourcesSchema, swarmAmendment } from './protocol.js'
 import { entityChanges } from './society.js'
 import { worldEvolutionSettings } from "./world-evolution.js"

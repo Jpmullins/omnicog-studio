@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
-import type { McpDraftInput, McpDraftOrigin, McpDraftStatus, McpSwarmDraft } from "@omnicog/core/shared/mcp-swarm"
+import type { McpDraftInput, McpDraftOrigin, McpDraftStatus, McpSwarmDraft } from "../shared/mcp-swarm.js"
 import type { Definition, Provider, Run, RunStatus, Snapshot } from '../shared/protocol.js'
 import { sample, starterTemplates } from '../shared/templates.js'
-import type { SwarmSetup } from "@omnicog/core/shared/swarm-setup"
-import type { Workspace } from "@omnicog/core/shared/workspace"
-import type { WorkerProfile } from "@omnicog/core/shared/workers"
+import type { SwarmSetup } from "../shared/swarm-setup.js"
+import type { Workspace } from "../shared/workspace.js"
+import type { WorkerProfile } from "../shared/workers.js"
 
 export class Store {
   readonly db: DatabaseSync

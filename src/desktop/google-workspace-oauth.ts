@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { googleWorkspaceClient, googleWorkspaceEndpoints } from "@omnicog/core/shared/mcp-apps"
+import { googleWorkspaceClient, googleWorkspaceEndpoints } from "../shared/mcp-apps.js"
 import { McpSignInRequired } from './mcp-oauth.js'
 import { authorize } from './oauth.js'
 import { McpTokenSession } from './mcp-token-session.js'

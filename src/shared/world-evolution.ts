@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { identifier } from '@omnicog/core/kernel/spec'
+import { identifier } from '../kernel/spec.js'
 
 export const worldLaws = z.strictObject({
   capacity: z.number().int().min(0).max(100_000),
@@ -11,7 +11,7 @@ export const worldLaws = z.strictObject({
   monitorSeconds: z.number().int().min(5).max(86400),
 })
 export type WorldLaws = z.infer<typeof worldLaws>
-import { resourceParticipation } from '@omnicog/core/shared/resource-participation'
+import { resourceParticipation } from './resource-participation.js'
 export { resourceParticipation }
 export const worldEvolutionSettings = z.strictObject({ laws: worldLaws.partial().extend({
   resourceName: worldLaws.shape.resourceName.unwrap().nullable().optional(),

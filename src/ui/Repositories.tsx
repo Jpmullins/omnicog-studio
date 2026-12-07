@@ -8,7 +8,7 @@ import { GitHubDraft } from './GitHubDraft.js'
 import { GitHubIssueReview } from './GitHubIssueReview.js'
 
 export function Repositories({ desktop, reviewInSwarm, useIssueInSwarm, useRepository, selecting = false, target = 'swarm' }: {
-  target?: 'swarm' | 'assistant'; useRepository?: (repository: import("@omnicog/core/shared/coding").SelectedRepository) => void; selecting?: boolean;
+  target?: 'swarm' | 'assistant'; useRepository?: (repository: import("../shared/coding.js").SelectedRepository) => void; selecting?: boolean;
   desktop?: DesktopBridge; reviewInSwarm: (source: SwarmSource) => void; useIssueInSwarm: (source: SwarmSource) => string | void
 }) {
   const [data, setData] = useState<GitResult>({})

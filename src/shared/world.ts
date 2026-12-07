@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { digest, identifier } from "@omnicog/core/kernel/spec"
+import { digest, identifier } from "../kernel/spec.js"
 import type { SocietyNode, SocietyExecution, institutionPolicy } from './society.js'
-import type { Usage } from "@omnicog/core/kernel/spec"
+import type { Usage } from "../kernel/spec.js"
 import type { WorldCommission } from './world-work.js'
 
 import { designBrief } from "@omnicog/worlds/shared/generated-design"

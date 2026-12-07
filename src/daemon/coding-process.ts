@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
-import type { CodingEvent } from "@omnicog/core/shared/coding"
+import type { CodingEvent } from "../shared/coding.js"
 
 export type RuntimeEvent = Omit<CodingEvent, 'attempt' | 'at'>
 export type RuntimeResult = { answer: string; commands: number; complete: boolean; failure?: string }

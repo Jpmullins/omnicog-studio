@@ -1,8 +1,8 @@
 import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Cable, ExternalLink, FileText, Play, Plug, Puzzle, Trash2, Wrench, X } from 'lucide-react'
-import { appCommandSchema, googleWorkspaceClient, linearMcpEndpoint, slackCallbackPort, slackClientId, slackMcpEndpoint } from "@omnicog/core/shared/mcp-apps"
-import type { AppArguments, AppCommand, AppResult, AppServer, AppTool, AppView, McpCapture } from "@omnicog/core/shared/mcp-apps"
+import { appCommandSchema, googleWorkspaceClient, linearMcpEndpoint, slackCallbackPort, slackClientId, slackMcpEndpoint } from "../shared/mcp-apps.js"
+import type { AppArguments, AppCommand, AppResult, AppServer, AppTool, AppView, McpCapture } from "../shared/mcp-apps.js"
 import type { DesktopBridge, McpSwarmSource, SwarmSource } from '../shared/protocol.js'
 import { Modal } from './Editor.js'
 import { ToolArguments } from './McpToolArguments.js'

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowRight, Plug, Radio } from 'lucide-react'
-import { observationAt, withThreadMessages } from "@omnicog/core/shared/observation"
-import type { ObserverCommand, ObserverResult } from "@omnicog/core/shared/observation"
+import { observationAt, withThreadMessages } from "../shared/observation.js"
+import type { ObserverCommand, ObserverResult } from "../shared/observation.js"
 import type { Command, DesktopBridge, Provider, Result } from '../shared/protocol.js'
-import type { SavedWorkspace } from "@omnicog/core/shared/workspace"
+import type { SavedWorkspace } from "../shared/workspace.js"
 import type { LiveWorkbenchView } from '../shared/workbench-session.js'
 import { Modal } from './Editor.js'
 import { Observe } from './Observe.js'

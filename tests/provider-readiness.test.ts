@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { checkProviderAccess } from "@omnicog/core/daemon/providers"
+import { checkProviderAccess } from "../src/daemon/providers.js"
 import { serve } from '../src/daemon/server.js'
 import { call } from '../src/daemon/transport.js'
 import type { Provider, Snapshot } from '../src/shared/protocol.js'

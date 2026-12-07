@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client'
 import { App } from '@modelcontextprotocol/ext-apps'
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { Maximize, Minimize, RefreshCw } from 'lucide-react'
-import { swarmAppData, swarmAppRefresh } from "@omnicog/core/shared/mcp-swarm"
-import type { SwarmViewData, SwarmViewUpdate } from "@omnicog/core/shared/mcp-swarm"
-import { observationAt } from "@omnicog/core/shared/observation"
-import { workspaceSchema } from "@omnicog/core/shared/workspace"
+import { swarmAppData, swarmAppRefresh } from "../shared/mcp-swarm.js"
+import type { SwarmViewData, SwarmViewUpdate } from "../shared/mcp-swarm.js"
+import { observationAt } from "../shared/observation.js"
+import { workspaceSchema } from "../shared/workspace.js"
 import { Observe } from '../ui/Observe.js'
 import { WorkspaceSurface } from '../ui/WorkspaceSurface.js'
 import '../ui/styles.css'

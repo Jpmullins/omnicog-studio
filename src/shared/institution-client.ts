@@ -1,5 +1,5 @@
-import { institutionControlCommand, institutionRunPageSchema, institutionRunSchema } from "@omnicog/core/shared/institution-control"
-import type { InstitutionControlReply } from "@omnicog/core/shared/institution-control"
+import { institutionControlCommand, institutionRunPageSchema, institutionRunSchema } from "./institution-control.js"
+import type { InstitutionControlReply } from "./institution-control.js"
 
 class ControlError extends Error {
   constructor(readonly status: number, message: string) { super(message) }
@@ -98,7 +98,7 @@ export class InstitutionControl {
         if (!run.head || run.head === command.knownHead) return { run }
         try {
           const archive = await this.request(connection, path + '/events?head=' + run.head, undefined, true)
-          const { projectOrganizationJournal } = await import("@omnicog/core/runtime/org-observation")
+          const { projectOrganizationJournal } = await import("../runtime/org-observation.js")
           const observation = projectOrganizationJournal(archive as string, run.head)
           if (observation.id !== run.id) throw new Error('The journal belongs to a different run.')
           return { run, observation: { ...observation, live: run.status === 'running' } }

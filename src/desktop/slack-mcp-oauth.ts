@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { slackCallbackPort, slackClientId, slackMcpEndpoint } from "@omnicog/core/shared/mcp-apps"
+import { slackCallbackPort, slackClientId, slackMcpEndpoint } from "../shared/mcp-apps.js"
 import { McpSignInRequired } from './mcp-oauth.js'
 import { authorize } from './oauth.js'
 import { McpTokenSession } from './mcp-token-session.js'

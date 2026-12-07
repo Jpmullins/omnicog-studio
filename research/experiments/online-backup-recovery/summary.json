@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "manifestSha256": "9c864ae2ff9486aa62516a8ae5b02fbe082add9d6b0966359c657787928bbde3",
+  "backupMs": 219,
+  "captured": {
+    "head": "21f2b7daf7755a2d05bb4fb1c2e1b60b5756c9e69c6c6329868670049e0d9698",
+    "sequence": 3,
+    "status": "running"
+  },
+  "restoredJobStatus": "paused",
+  "resumed": {
+    "head": "5089a1a5663d28ae66c80accd67f123c9c0bc16f4ca44e77e05d54f7e41905bb",
+    "sequence": 12,
+    "decision": {
+      "verdict": "approved",
+      "reason": "quorum",
+      "approvals": 2,
+      "families": 1,
+      "evidence": [
+        "independent-total"
+      ]
+    },
+    "spent": {
+      "inputTokens": 9615,
+      "outputTokens": 1252,
+      "costMicros": 0,
+      "inferenceCalls": 4,
+      "toolCalls": 1
+    }
+  },
+  "interruptedReservation": "7ac69cef-f9aa-4685-b0de-6323cb0cc69c",
+  "reservedUsageCharged": {
+    "costMicros": 0,
+    "inferenceCalls": 1,
+    "inputTokens": 8192,
+    "outputTokens": 1024,
+    "toolCalls": 0
+  }
+}

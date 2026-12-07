@@ -1,4 +1,4 @@
-import { AuditDocument } from "@omnicog/core/runtime/audit-document"
+import { AuditDocument } from "../src/runtime/audit-document.js"
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { mkdtemp, writeFile, rm } from 'node:fs/promises'
@@ -9,11 +9,11 @@ import { promisify } from 'node:util'
 import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
 import { societySchema } from '../src/shared/society.js'
-import { verifyInstitutionAudit } from "@omnicog/core/runtime/institution-audit"
-import { contentHash, hashJson } from "@omnicog/core/kernel/canonical"
-import { makeRecord } from "@omnicog/core/kernel/journal"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
+import { verifyInstitutionAudit } from "../src/runtime/institution-audit.js"
+import { contentHash, hashJson } from "../src/kernel/canonical.js"
+import { makeRecord } from "../src/kernel/journal.js"
+import { zeroUsage } from "../src/kernel/spec.js"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
 
 const requestId = '00000000-0000-4000-8000-000000000077'
 function fixture() {

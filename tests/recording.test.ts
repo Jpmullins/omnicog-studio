@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { observationAt, observationBounds, observeRun } from "@omnicog/core/shared/observation"
-import { readSwarmRecording, swarmRecording } from "@omnicog/core/shared/recording"
+import { observationAt, observationBounds, observeRun } from "../src/shared/observation.js"
+import { readSwarmRecording, swarmRecording } from "../src/shared/recording.js"
 import { sample } from '../src/shared/templates.js'
 
 test('An exported run opens as a passive recording with its board, receipts and publication time', () => {

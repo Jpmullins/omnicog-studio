@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { savedAdaptiveReview } from "@omnicog/core/shared/adaptive-charter"
+import { savedAdaptiveReview } from "../shared/adaptive-charter.js"
 import type { InstitutionAnalysisReport } from '../shared/institution-report.js'
 
 /** Saved application results, independent of the language model's accompanying prose. */

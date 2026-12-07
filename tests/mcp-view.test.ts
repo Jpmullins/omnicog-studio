@@ -10,10 +10,10 @@ import { fileURLToPath } from 'node:url'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { serve } from '../src/daemon/server.js'
-import { swarmAppData, swarmAppRefresh, swarmAppUri } from "@omnicog/core/shared/mcp-swarm"
-import type { SwarmViewUpdate } from "@omnicog/core/shared/mcp-swarm"
+import { swarmAppData, swarmAppRefresh, swarmAppUri } from "../src/shared/mcp-swarm.js"
+import type { SwarmViewUpdate } from "../src/shared/mcp-swarm.js"
 import { sample } from '../src/shared/templates.js'
-import { exampleWorkspace } from "@omnicog/core/shared/workspace"
+import { exampleWorkspace } from "../src/shared/workspace.js"
 
 test('Closing MCP stdin releases the host process', async () => {
   const entry = new URL('../src/daemon/mcp.js', import.meta.url)

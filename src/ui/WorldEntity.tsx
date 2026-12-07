@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Check, MessageSquare, Settings2 } from 'lucide-react'
 import { ancestry, descendants, effectivePolicy } from '../shared/society.js'
 import type { EntityChanges, Society, SocietyNode } from '../shared/society.js'
-import { institutionModelIssue } from "@omnicog/core/shared/institution-models"
+import { institutionModelIssue } from "../shared/institution-models.js"
 import type { Provider } from '../shared/protocol.js'
 
 export type WorldFocus = { id: string; name: string; focusId: string; focusName: string }

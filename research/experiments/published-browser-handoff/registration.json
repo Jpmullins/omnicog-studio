@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "sourceFrame": "aligned stable Web Platform Tests runs from 2026-11-30",
+  "selectionSeed": "omnicog-wpt-handoff-2026-12-03-v1",
+  "verifiedComparisonPlanSha256": "4e71185da0a637259cec7825f2ef87e04f66a98d9e15ae63a81503fdc9be3ce8",
+  "expectedFamilies": 8,
+  "calibrationFamilies": 2,
+  "sources": [
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.88",
+      "system": "linux",
+      "runId": "6307612141027328",
+      "runStart": "2026-11-30T08:10:39.215Z",
+      "revision": "fe0710b86100a1039dd03fe0227fcbe244964ebd",
+      "url": "https://storage.googleapis.com/wptd/fe0710b86100a1039dd03fe0227fcbe244964ebd/chrome-158.0.8127.88-linux-22.04-83f2ee238d-summary_v2.json.gz",
+      "archive": "chrome.json.gz",
+      "sha256": "d15a495aa8e78f830a3b901c5612177546f985e6fa6c084bc7950e6f06a52792"
+    },
+    {
+      "browser": "firefox",
+      "version": "161.0",
+      "system": "linux",
+      "runId": "5085481143107584",
+      "runStart": "2026-11-30T11:26:59.096Z",
+      "revision": "fe0710b86100a1039dd03fe0227fcbe244964ebd",
+      "url": "https://storage.googleapis.com/wptd/fe0710b86100a1039dd03fe0227fcbe244964ebd/firefox-161.0-linux-22.04-2ecac715fe-summary_v2.json.gz",
+      "archive": "firefox.json.gz",
+      "sha256": "d80c58b3dbe7a702e548d408a8856bf13b2e70d729cf76536b3578ae84a9b7bb"
+    },
+    {
+      "browser": "safari",
+      "version": "27.2 (22625.2.8.11.9)",
+      "system": "mac",
+      "runId": "6280358627377152",
+      "runStart": "2026-11-30T11:16:17.081Z",
+      "revision": "fe0710b86100a1039dd03fe0227fcbe244964ebd",
+      "url": "https://storage.googleapis.com/wptd/fe0710b86100a1039dd03fe0227fcbe244964ebd/safari-27.2__22625.2.8.11.9_-mac-27.2-e804248f64-summary_v2.json.gz",
+      "archive": "safari.json.gz",
+      "sha256": "7529ddd12dd58a9bd2fcd4fbf1b62eccc35ed063c256b3c3cd0685c2a4c07ff5"
+    }
+  ],
+  "modelRevision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+  "route": "http://127.0.0.1:18005/v1"
+}

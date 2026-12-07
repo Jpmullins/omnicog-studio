@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
-import { withThreadMessages } from "@omnicog/core/shared/observation"
-import type { DepartedAgent, Observation, ObservedAgent, ObservedChannel, ObservedMessage, ObservedState, ObserverCommand, ObserverResult, StateEvent } from "@omnicog/core/shared/observation"
+import { withThreadMessages } from "../shared/observation.js"
+import type { DepartedAgent, Observation, ObservedAgent, ObservedChannel, ObservedMessage, ObservedState, ObserverCommand, ObserverResult, StateEvent } from "../shared/observation.js"
 
 const roster = z.object({ swarm: z.string(), agents_total: z.number(), workers_total: z.number().optional(),
   pending_prompts: z.number().optional(), cost_usd: z.number().optional(), released: z.unknown().optional(),

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import test from 'node:test'
 import { LiveObserver } from '../src/desktop/observer.js'
-import { agentsAt, observationAt, observeRun, researchAt } from "@omnicog/core/shared/observation"
-import type { ResearchRun } from "@omnicog/core/shared/research"
-import { readSwarmRecording, swarmRecording } from "@omnicog/core/shared/recording"
+import { agentsAt, observationAt, observeRun, researchAt } from "../src/shared/observation.js"
+import type { ResearchRun } from "../src/shared/research.js"
+import { readSwarmRecording, swarmRecording } from "../src/shared/recording.js"
 import { sample } from '../src/shared/templates.js'
 import { Store } from '../src/daemon/store.js'
 

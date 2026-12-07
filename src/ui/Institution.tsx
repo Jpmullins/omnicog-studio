@@ -1,7 +1,7 @@
 import { useId, useMemo } from 'react'
 import { Archive, BookOpen, ShieldCheck, Workflow } from 'lucide-react'
-import type { Observation } from "@omnicog/core/shared/observation"
-import type { InstitutionObservation } from "@omnicog/core/shared/institution-observation"
+import type { Observation } from "../shared/observation.js"
+import type { InstitutionObservation } from "../shared/institution-observation.js"
 import type { ReplayPosition } from './ReplayTransport.js'
 
 const number = new Intl.NumberFormat()

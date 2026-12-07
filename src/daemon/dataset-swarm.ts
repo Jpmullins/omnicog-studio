@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { datasetLimits, datasetRecord } from "@omnicog/core/shared/dataset"
-import type { Dataset, DatasetRun } from "@omnicog/core/shared/dataset"
+import { datasetLimits, datasetRecord } from "../shared/dataset.js"
+import type { Dataset, DatasetRun } from "../shared/dataset.js"
 import { definitionSchema } from '../shared/protocol.js'
 import type { TaskDefinition } from '../shared/protocol.js'
 

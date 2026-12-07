@@ -1,4 +1,4 @@
-import { resourceParticipation } from '@omnicog/core/shared/resource-participation'
+import { resourceParticipation } from './resource-participation.js'
 import { storedCharacterAssetIds, skinToneIds } from "@omnicog/worlds/shared/character-assets"
 import { storedPlaceAssetIds } from "@omnicog/worlds/shared/place-assets"
 import { architectureModuleIds, isModularFacade, maxFacadeColumns, maxFacadeLevels, maxFacadeReplacements, validFacadeModules } from "@omnicog/worlds/shared/luma-architecture-kit"
@@ -12,17 +12,17 @@ import { applyArtifactDisplayAction,applyArtifactInputs,artifactDisplayAction,ar
 import { motionLinkIssues,motionObjectKey,worldMotionConnections,worldMotionLinks } from "@omnicog/worlds/shared/world-motion"
 import { campusWeatherModes } from "@omnicog/worlds/shared/luma-weather"
 import { campusLightingModes } from "@omnicog/worlds/shared/luma-lighting"
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { institutionProgram, workflowConfiguration, workflowSequenceConfiguration } from "@omnicog/core/shared/institution-program"
-import type { AdaptiveCharterReview } from "@omnicog/core/shared/adaptive-charter"
-import type { ProgramSummary } from "@omnicog/core/shared/institution-program"
+import { hashJson } from "../kernel/canonical.js"
+import { institutionProgram, workflowConfiguration, workflowSequenceConfiguration } from "./institution-program.js"
+import type { AdaptiveCharterReview } from "./adaptive-charter.js"
+import type { ProgramSummary } from "./institution-program.js"
 import { z } from 'zod'
-import { analyzeKnowledge } from "@omnicog/core/shared/institution-analysis"
-import { digest, identifier, usageSchema, usageKeys } from "@omnicog/core/kernel/spec"
+import { analyzeKnowledge } from "./institution-analysis.js"
+import { digest, identifier, usageSchema, usageKeys } from "../kernel/spec.js"
 
-import type { OrgSpec } from "@omnicog/core/kernel/spec"
-import { ancestry, descendants, effectiveBudget, institutionalGraphSchema, institutionalNode, institutionPolicy, societyLink, verifySocietySafety } from '@omnicog/core/shared/institutional-graph'
-export { ancestry, descendants, compileSociety, defaultInstitutionPolicy, effectiveBudget, effectivePolicy, institutionPolicy, societyLink, verifySocietySafety } from '@omnicog/core/shared/institutional-graph'
+import type { OrgSpec } from "../kernel/spec.js"
+import { ancestry, descendants, effectiveBudget, institutionalGraphSchema, institutionalNode, institutionPolicy, societyLink, verifySocietySafety } from './institutional-graph.js'
+export { ancestry, descendants, compileSociety, defaultInstitutionPolicy, effectiveBudget, effectivePolicy, institutionPolicy, societyLink, verifySocietySafety } from './institutional-graph.js'
 
 export const roomStyles = ['studio', 'library', 'meeting', 'office', 'lounge', ...lumaRoomStyles] as const
 export const roomFurnishing = z.strictObject({

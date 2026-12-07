@@ -1,8 +1,8 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import type { Tool } from '@modelcontextprotocol/client'
 import { z } from 'zod'
-import type { AppArguments, GoogleWorkspaceService } from "@omnicog/core/shared/mcp-apps"
-import { googleWorkspaceEndpoints } from "@omnicog/core/shared/mcp-apps"
+import type { AppArguments, GoogleWorkspaceService } from "../shared/mcp-apps.js"
+import { googleWorkspaceEndpoints } from "../shared/mcp-apps.js"
 import type { GoogleWorkspaceOAuth } from './google-workspace-oauth.js'
 
 const protocolVersion = '2026-07-28'

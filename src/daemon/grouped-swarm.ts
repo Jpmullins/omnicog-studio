@@ -1,9 +1,9 @@
 import { z } from 'zod'
 import { definitionSchema } from '../shared/protocol.js'
 import type { Run, TaskDefinition } from '../shared/protocol.js'
-import { swarmTeamLimits, swarmTopologies, swarmTopologySchema } from "@omnicog/core/shared/topology"
-import type { SwarmPlanningProgress, SwarmTopology } from "@omnicog/core/shared/topology"
-import { modelJson } from "@omnicog/core/daemon/providers"
+import { swarmTeamLimits, swarmTopologies, swarmTopologySchema } from "../shared/topology.js"
+import type { SwarmPlanningProgress, SwarmTopology } from "../shared/topology.js"
+import { modelJson } from "./providers.js"
 import { addDeliverable, deliverablePlan, deliverablePlanningInstruction } from './swarm-deliverable.js'
 
 const text = (max: number) => z.string().trim().min(1).max(max)

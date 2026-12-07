@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowDownToLine, Diff, GitBranch, GitCommitHorizontal, Terminal } from 'lucide-react'
 import type { Command, DesktopBridge, Result, Run } from '../shared/protocol.js'
 import type { SwarmBranch } from '../shared/git.js'
-import { codingRuntimeNames } from "@omnicog/core/shared/coding"
+import { codingRuntimeNames } from "../shared/coding.js"
 import { download } from './Editor.js'
 import { Status } from './Swarm.js'
 import { Modal } from "@omnicog/worlds/ui/Modal"

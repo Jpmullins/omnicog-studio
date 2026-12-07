@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { workspaceFileId, workspaceFiles, workspacePayload } from '../src/shared/google-workspace-files.js'
-import type { AppResult } from "@omnicog/core/shared/mcp-apps"
+import type { AppResult } from "../src/shared/mcp-apps.js"
 
 const result = (value: Record<string, unknown>): AppResult => ({ tool: { content: [], structuredContent: value } })
 test('Google file results handle structured and JSON-text responses, pagination, and inaccessible entries', () => {

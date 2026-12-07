@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Camera, Globe2, KeyRound, Plus, RotateCw, Square, X } from 'lucide-react'
 import type { BrowserCommand, BrowserState, DesktopBridge } from '../shared/protocol.js'
-import { signedInResearchOrigin } from "@omnicog/core/shared/research"
+import { signedInResearchOrigin } from "../shared/research.js"
 
 export function BrowserPane({ desktop, obscured, onClose, onResearch, attach }: {
   desktop?: DesktopBridge; obscured?: boolean; onClose: () => void;

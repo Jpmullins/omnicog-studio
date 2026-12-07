@@ -2,8 +2,8 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowRight, Pencil, Trash2, UsersRound } from 'lucide-react'
 import type { Command, Provider, Result } from '../shared/protocol.js'
-import type { SwarmSetup } from "@omnicog/core/shared/swarm-setup"
-import { swarmTopologies } from "@omnicog/core/shared/topology"
+import type { SwarmSetup } from "../shared/swarm-setup.js"
+import { swarmTopologies } from "../shared/topology.js"
 import { Modal } from "@omnicog/worlds/ui/Modal"
 
 export type SetupAction = { type: 'save'; runId: string; name: string } | { type: 'rename' | 'remove'; setup: SwarmSetup }

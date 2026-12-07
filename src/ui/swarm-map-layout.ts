@@ -1,5 +1,5 @@
 import { Vector3 } from 'three'
-import type { ObservedAgent } from "@omnicog/core/shared/observation"
+import type { ObservedAgent } from "../shared/observation.js"
 
 const laneColors = ['#70e0c0', '#88b8ff', '#c7a4f2', '#f9ac81', '#e3df98', '#f39fa8', '#82d9f1', '#a9dcc0']
 const immersiveColors = ['#69e8bd', '#f5ad70', '#9e9af8', '#78bdff', ...laneColors]

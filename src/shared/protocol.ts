@@ -1,20 +1,20 @@
-import type { AuditReviewCommand, AuditReviewReply } from "@omnicog/core/shared/audit-review"
+import type { AuditReviewCommand, AuditReviewReply } from "./audit-review.js"
 import type { SocietyCommand, SocietyResult } from './society.js'
 import type { AssistantCommand, AssistantResult } from './assistant.js'
 import type { GitCommand, GitResult } from './git.js'
 import type { ChatgptCommand, ChatgptResult } from './chatgpt-plan.js'
 import type { WorkbenchCommand, WorkbenchReply } from './workbench-session.js'
-import type { InstitutionControlCommand, InstitutionControlReply } from "@omnicog/core/shared/institution-control"
-import type { ObserverCommand, ObserverResult } from "@omnicog/core/shared/observation"
-import type { AppCommand, AppResult, AppServer } from "@omnicog/core/shared/mcp-apps"
+import type { InstitutionControlCommand, InstitutionControlReply } from "./institution-control.js"
+import type { ObserverCommand, ObserverResult } from "./observation.js"
+import type { AppCommand, AppResult, AppServer } from "./mcp-apps.js"
 import type { AgUiCommand, AgUiConnection } from './ag-ui.js'
-import type { McpShareCommand, McpShareConnection, SwarmViewGrant } from "@omnicog/core/shared/mcp-swarm"
-import type { SshWorkerCommand } from "@omnicog/core/shared/workers"
-import type { SelectedRepository } from "@omnicog/core/shared/coding"
-import type { Command, Provider, ProviderModel, ProviderRoute, Result, SavedProviderCommand, SavedProviderResult, Snapshot, SshModelEndpoint } from '@omnicog/core/shared/protocol'
-import type { WorkerConfig } from "@omnicog/core/shared/workers"
+import type { McpShareCommand, McpShareConnection, SwarmViewGrant } from "./mcp-swarm.js"
+import type { SshWorkerCommand } from "./workers.js"
+import type { SelectedRepository } from "./coding.js"
+import type { Command, Provider, ProviderModel, ProviderRoute, Result, SavedProviderCommand, SavedProviderResult, Snapshot, SshModelEndpoint } from './core-protocol.js'
+import type { WorkerConfig } from "./workers.js"
 
-export * from '@omnicog/core/shared/protocol'
+export * from './core-protocol.js'
 
 export type BrowserTab = { id: string; url: string; title: string; loading: boolean; error?: string }
 export type BrowserCommand =

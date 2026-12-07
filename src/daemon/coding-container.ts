@@ -10,15 +10,15 @@ import { pipeline } from 'node:stream/promises'
 import type { ReadableStream } from 'node:stream/web'
 import { promisify } from 'node:util'
 import { z } from 'zod'
-import { contentHash } from "@omnicog/core/kernel/canonical"
-import { createRelayMeter } from "@omnicog/core/runtime/relay-meter"
+import { contentHash } from "../kernel/canonical.js"
+import { createRelayMeter } from "../runtime/relay-meter.js"
 import type { Provider } from '../shared/protocol.js'
-import type { CodingCheckOutput, CodingInference } from "@omnicog/core/shared/coding"
-import { codingRuntimeNames, supportsCodingProvider } from "@omnicog/core/shared/coding"
+import type { CodingCheckOutput, CodingInference } from "../shared/coding.js"
+import { codingRuntimeNames, supportsCodingProvider } from "../shared/coding.js"
 import type { RuntimeEvent, RuntimeResult } from './coding-process.js'
 import { runCodingProcess } from './coding-process.js'
 import { completeCodexResponses } from './codex-responses.js'
-import { providerUrl, validateKey } from "@omnicog/core/daemon/providers"
+import { providerUrl, validateKey } from "./providers.js"
 
 const exec = promisify(execFile)
 const image = 'node:24-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623'

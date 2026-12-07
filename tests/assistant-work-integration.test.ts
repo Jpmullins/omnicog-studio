@@ -7,10 +7,10 @@ import { AssistantWorkQueue } from '../src/daemon/assistant-work.js'
 import { societyWorkArchitecture } from '../src/daemon/society-work.js'
 import { PersonalAssistant } from '../src/daemon/assistant.js'
 import { initialSociety } from '../src/shared/society.js'
-import { hashJson } from "@omnicog/core/kernel/canonical"
-import { zeroUsage } from "@omnicog/core/kernel/spec"
-import { verifyInstitutionAudit } from "@omnicog/core/runtime/institution-audit"
-import type { ModelRouter } from "@omnicog/core/runtime/org-runner"
+import { hashJson } from "../src/kernel/canonical.js"
+import { zeroUsage } from "../src/kernel/spec.js"
+import { verifyInstitutionAudit } from "../src/runtime/institution-audit.js"
+import type { ModelRouter } from "../src/runtime/org-runner.js"
 
 const source = 'value\n42'
 const budget = { inputTokens: 20000, outputTokens: 10000, inferenceCalls: 16, toolCalls: 4, costMicros: 0 }

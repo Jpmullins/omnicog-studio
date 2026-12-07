@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { session, WebContentsView } from 'electron'
-import { researchPageSchema, researchRequestSchema, researchUrl, ResearchSessionEnded } from "@omnicog/core/shared/research"
-import type { ResearchConfig, ResearchInteraction, ResearchPage } from "@omnicog/core/shared/research"
+import { researchPageSchema, researchRequestSchema, researchUrl, ResearchSessionEnded } from "../shared/research.js"
+import type { ResearchConfig, ResearchInteraction, ResearchPage } from "../shared/research.js"
 import { fetchResearchPage } from './research-fetch.js'
 import { InteractiveResearch } from './research-interactive.js'
 import type { FormReview } from './research-network.js'

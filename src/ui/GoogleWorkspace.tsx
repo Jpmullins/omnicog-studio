@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ExternalLink, FileSpreadsheet, FileText, Folder, RefreshCw, Search } from 'lucide-react'
-import type { AppServer, AppArguments, AppResult } from "@omnicog/core/shared/mcp-apps"
+import type { AppServer, AppArguments, AppResult } from "../shared/mcp-apps.js"
 import type { McpSwarmSource } from '../shared/protocol.js'
 import { workspaceFileId, workspaceFileKind, workspaceFiles, workspacePayload } from '../shared/google-workspace-files.js'
 import type { WorkspaceFile } from '../shared/google-workspace-files.js'

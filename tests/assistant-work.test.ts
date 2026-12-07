@@ -6,7 +6,7 @@ import { AssistantWorkQueue } from '../src/daemon/assistant-work.js'
 import type { WorkArchitecture } from '../src/daemon/assistant-work.js'
 import type { WorkExecution } from '../src/shared/assistant-work.js'
 import type { ConstructionReceipt } from '../src/shared/construction-receipt.js'
-import { hashJson, contentHash } from "@omnicog/core/kernel/canonical"
+import { hashJson, contentHash } from "../src/kernel/canonical.js"
 
 function fixture() {
   const store = new Store(':memory:'), builds = new Map<string, ConstructionReceipt>(), executions = new Map<string, WorkExecution>(), launches: { id: string; revision: number; source: string }[] = [], controls: string[] = []

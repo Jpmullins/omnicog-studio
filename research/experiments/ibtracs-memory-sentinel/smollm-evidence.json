@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "sourceCommit": "526973c095a97d7346b397d7647bc5a8d1ac7f5f",
+  "configHash": "91f423bbc2b8e5942cd483f8a38db045a8727d760fdbeaed5311b1f230c1b8b0",
+  "reportHash": "7f92abafb29d061052ed3710ea42d5e39a4c894826b334b536e89630ccb38e68",
+  "manifestHash": "4377ff7c59e7a73ec83f20ff831b61dc49bb2eec3e620ff87bb5f18760712035",
+  "planSha256": "081fc447d7306020e03d3639544297b3f6c7e16402e8055129cde510434166e5",
+  "rawSha256": "8cfa575bcbb4d5a47ef01f978a2f82a6f6bfd39454d5268a8257a9c75dc54d5a",
+  "archiveSha256": "e6f08a1f3cee429bc454219c761e2243fd1f506d27f08dae0c90f365f54be743",
+  "providerModels": {
+    "data": [
+      {
+        "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    ]
+  },
+  "inferenceCalls": 1728,
+  "measuredCalls": 1274,
+  "unusableCalls": 454,
+  "failureCounts": {
+    "unclassified": 454
+  }
+}
