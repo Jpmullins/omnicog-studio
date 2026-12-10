@@ -33,7 +33,7 @@ test('Reviewed rosters wait for approval and execute only the approved edits', {
       name: 'Evidence team', briefing: 'Two independent reports and a review.',
       workers: [{ agent: 'Scout', title: 'Scout', brief: 'Original assignment.', lane: 'First' },
         { agent: 'Analyst', title: 'Check context', brief: 'Second assignment.', lane: null, codingIntent: null }],
-    } : prompt.startsWith('Plan an Merocosm swarm for a CSV') ? {
+    } : prompt.startsWith('Plan a Merocosm swarm for a CSV') ? {
       name: 'Catalog', briefing: 'One assignment per row.', workerTitle: 'Extract code', rowBrief: 'Return the row code.',
       batchBrief: 'Check row codes.', finalBrief: 'Check coverage.',
     } : prompt.includes('You are a verifier') ? { passed: true, report: 'Verified evidence.' }

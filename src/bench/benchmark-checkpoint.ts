@@ -28,7 +28,7 @@ export function inspectBenchmarkCheckpoint(path: string) {
   try {
     database.exec('PRAGMA busy_timeout = 5000; BEGIN')
     const id = database.prepare('PRAGMA application_id').get()?.application_id
-    if (id !== applicationId) throw new Error('The file is not an Merocosm benchmark checkpoint.')
+    if (id !== applicationId) throw new Error('The file is not a Merocosm benchmark checkpoint.')
     const header = database.prepare('SELECT protocol, kind, plan_hash, budget_breach FROM memory_checkpoint').get()
     if (header?.protocol !== protocol) throw new Error('The checkpoint protocol is unsupported.')
     const calls = database.prepare('SELECT count(*) AS reserved, count(receipt) AS settled FROM memory_calls').get()!
@@ -63,7 +63,7 @@ export class BenchmarkCheckpoint<Reservation, Receipt> {
       this.database.exec('PRAGMA busy_timeout = 5000')
       // Identify the file before changing its journal mode or schema.
       const attached = this.database.prepare('PRAGMA application_id').get()?.application_id
-      if (!empty && attached !== applicationId) throw new Error(`The file is not an Merocosm ${label} checkpoint.`)
+      if (!empty && attached !== applicationId) throw new Error(`The file is not a Merocosm ${label} checkpoint.`)
       this.database.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL')
       sqliteWrite(this.database, () => {
         const id = this.database.prepare('PRAGMA application_id').get()?.application_id
@@ -84,7 +84,7 @@ export class BenchmarkCheckpoint<Reservation, Receipt> {
           `)
           this.database.prepare('INSERT INTO memory_checkpoint (protocol, kind, plan_hash) VALUES (?, ?, ?)')
             .run(protocol, kind, planHash)
-        } else if (id !== applicationId) throw new Error(`The file is not an Merocosm ${label} checkpoint.`)
+        } else if (id !== applicationId) throw new Error(`The file is not a Merocosm ${label} checkpoint.`)
         const header = this.database.prepare('SELECT protocol, kind, plan_hash FROM memory_checkpoint').get()
         if (header?.protocol !== protocol || header.kind !== kind || header.plan_hash !== planHash) {
           throw new Error(`The checkpoint belongs to a different ${label} plan or protocol.`)

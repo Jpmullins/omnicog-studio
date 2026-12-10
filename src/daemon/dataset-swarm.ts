@@ -16,7 +16,7 @@ export const datasetPlanSchema = z.strictObject({
 
 export function datasetPlanPrompt(objective: string, dataset: Dataset) {
   return [
-    'Plan an Merocosm swarm for a CSV. Each worker receives exactly one data row. Workers have text inference only.',
+    'Plan a Merocosm swarm for a CSV. Each worker receives exactly one data row. Workers have text inference only.',
     'Each batch verifier sees its assigned worker reports and their original rows. Batches follow CSV row order and may contain several roster groups.',
     'The final verifier checks coverage and reported discrepancies using the batch reviews. The checks against individual CSV rows happen in the batch reviews.',
     'Merocosm delivers the individual worker reports in a row export in source order. Keep the final verifier focused on coverage and supported conclusions from the batch reviews.',

@@ -2470,7 +2470,7 @@ export async function verifyGeneratedWorld({ evaluate,cdp,waitFor,evidence }) {
   await outdoorKit()
   await importFile(join(evidence,'generated-district.json'))
   await waitFor('a full raw world snapshot is rejected by the portable file importer',()=>evaluate(
-    `document.querySelector('.site-kit-editor [role=alert]')?.textContent.includes('Choose an Merocosm world artifact or world object')`))
+    `document.querySelector('.site-kit-editor [role=alert]')?.textContent.includes('Choose a Merocosm world artifact or world object')`))
   await importFile(panelFile)
   await placeImported('Celadon information stand',-2,0,1)
   const [stand] = (await evaluate(readAnnex)).nodes[0].appearance.sites[0].generated

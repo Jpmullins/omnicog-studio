@@ -51,7 +51,7 @@ export function WorkflowAuditReader({ desktop, initial, consumed, close }: { des
     <div className="audit-reader">
       <div className="audit-reader-open"><button type="button" className="quiet" disabled={!api.current} onClick={() => fileInput.current?.click()}>Open an audit file</button><input ref={fileInput} hidden type="file" aria-label="Open workflow audit file" accept=".json,application/json" disabled={!api.current} onChange={event => {
         const file = event.currentTarget.files?.[0];event.currentTarget.value = ''
-        if (file) void openDocument(file.name, async () => { if (!file.size || file.size > auditReviewLimit) throw new Error('Choose an Merocosm workflow audit up to 64 MiB.');return file.text() })
+        if (file) void openDocument(file.name, async () => { if (!file.size || file.size > auditReviewLimit) throw new Error('Choose a Merocosm workflow audit up to 64 MiB.');return file.text() })
       }} /><span>{name}</span></div>
       <p className="muted">Read-only, on this Mac. Opening an audit does not import its organization, contact a model, or run agents.</p>
       <p role="status">{loading ? 'Verifying this snapshot… You can close this window to cancel.' : summary ? `Record checks passed. ${summary.units.length} workflow steps available to review.` : ''}</p>

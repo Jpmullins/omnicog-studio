@@ -81,7 +81,7 @@ export function readWorldScene(source:string):WorldSceneBlueprint {
     return scene
   } catch (cause) {
     if (!(cause instanceof z.ZodError)) throw cause
-    if (cause.issues.some(issue=>issue.path[0]==='format')) throw new Error('Choose an Merocosm world scene export.')
+    if (cause.issues.some(issue=>issue.path[0]==='format')) throw new Error('Choose a Merocosm world scene export.')
     const issue = cause.issues[0]
     const path = issue?.path.join('.')
     throw new Error(path ? `${path} — ${issue.message}` : issue?.message ?? 'Review the scene file.')

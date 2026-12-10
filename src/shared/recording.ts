@@ -81,7 +81,7 @@ export function readSwarmRecording(input: string): SwarmRecording {
   catch { throw new Error('This file does not contain valid JSON.') }
 
   if (document && typeof document === 'object' && 'format' in document) {
-    if (document.format !== 'merocosm.swarm-recording') throw new Error('Choose an Merocosm recording or a previously exported run.')
+    if (document.format !== 'merocosm.swarm-recording') throw new Error('Choose a Merocosm recording or a previously exported run.')
     if (!('version' in document) || document.version !== 1) throw new Error('This Merocosm recording uses an unsupported version.')
     const parsed = recordingSchema.safeParse(document)
     if (parsed.success) return parsed.data
