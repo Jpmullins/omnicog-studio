@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 export async function verifyConversationConnections({ evaluate, cdp, waitFor, evidence, modelRequests, noWebGL }) {
   const before = modelRequests()
-  const previous = await evaluate(`localStorage.getItem('omnicog-assistant-chat')`)
+  const previous = await evaluate(`localStorage.getItem('merocosm-assistant-chat')`)
   assert(previous)
   const text = 'Unsent connected-source review', source = 'Captured notes for this conversation only.'
   // Use the native setter so React receives a real controlled input change.
@@ -13,12 +13,12 @@ export async function verifyConversationConnections({ evaluate, cdp, waitFor, ev
   await evaluate(`(() => { const form = document.querySelector('dialog[open] textarea[name="text"]').form;form.elements.name.value = 'Connected draft notes';form.elements.text.value = ${JSON.stringify(source)};form.requestSubmit() })()`)
   await waitFor('the source attached to the current draft', () => evaluate(`document.querySelector('.assistant-composer')?.textContent.includes('Connected draft notes')`))
   await evaluate(`[...document.querySelectorAll('.assistant-sidebar button')].find(button => button.textContent.trim() === 'New conversation').click()`)
-  await waitFor('the new conversation without the previous source', () => evaluate(`localStorage.getItem('omnicog-assistant-chat') !== ${JSON.stringify(previous)} && !document.querySelector('.assistant-composer')?.textContent.includes('Connected draft notes')`))
-  const fresh = await evaluate(`window.omnicog.assistant({ type: 'read', id: localStorage.getItem('omnicog-assistant-chat') })`)
+  await waitFor('the new conversation without the previous source', () => evaluate(`localStorage.getItem('merocosm-assistant-chat') !== ${JSON.stringify(previous)} && !document.querySelector('.assistant-composer')?.textContent.includes('Connected draft notes')`))
+  const fresh = await evaluate(`window.merocosm.assistant({ type: 'read', id: localStorage.getItem('merocosm-assistant-chat') })`)
   assert.equal(fresh.session.draftSources, undefined)
-  await evaluate(`(async () => { const previous = (await window.omnicog.assistant({type:'read', id:${JSON.stringify(previous)}})).session;[...document.querySelectorAll('.assistant-sidebar .assistant-session')].find(button => button.textContent === previous.title).click() })()`)
+  await evaluate(`(async () => { const previous = (await window.merocosm.assistant({type:'read', id:${JSON.stringify(previous)}})).session;[...document.querySelectorAll('.assistant-sidebar .assistant-session')].find(button => button.textContent === previous.title).click() })()`)
   await waitFor('the original draft source and message restored', () => evaluate(`document.querySelector('.assistant-composer')?.textContent.includes('Connected draft notes') && document.querySelector('.assistant-composer textarea')?.value === ${JSON.stringify(text)}`))
-  const saved = await evaluate(`window.omnicog.assistant({ type: 'read', id: ${JSON.stringify(previous)} })`)
+  const saved = await evaluate(`window.merocosm.assistant({ type: 'read', id: ${JSON.stringify(previous)} })`)
   assert.equal(saved.session.draftSources[0].text, source)
   const mapStats = description => waitFor(description, () => evaluate(`(() => {
     const stats = document.querySelector('.organization-map')?.dataset.renderStats

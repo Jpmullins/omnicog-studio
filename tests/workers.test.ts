@@ -29,10 +29,10 @@ test('Pairing codes carry the exact endpoint and token and reject unsafe destina
   assert.equal(readWorkerPairingCode('\n' + forwarded + ' ')?.url.port, '7420')
   assert.equal(readWorkerPairingCode(forwarded.replace(':v1:', ':v2:')), undefined)
   assert.equal(readWorkerPairingCode(forwarded + '.other'), undefined)
-  assert.equal(readWorkerPairingCode('omnicog-worker:v1:' + 'x'.repeat(4096)), undefined)
+  assert.equal(readWorkerPairingCode('merocosm-worker:v1:' + 'x'.repeat(4096)), undefined)
   for (const url of ['http://worker.example.test:7420', 'https://user@worker.example.test', 'https://worker.example.test?secret=query']) {
     const payload = Buffer.from(JSON.stringify({ url, token })).toString('base64url')
-    assert.equal(readWorkerPairingCode('omnicog-worker:v1:' + payload), undefined)
+    assert.equal(readWorkerPairingCode('merocosm-worker:v1:' + payload), undefined)
     assert.throws(() => workerPairingCode(url, token))
   }
   assert.throws(() => workerPairingCode('http://127.0.0.1', 'short'))
@@ -70,9 +70,9 @@ test('A metered organization route pins the model and carries accounting and can
     kind: 'compatible', id: 'fixture', name: 'Fixture', model: 'remote-fixture', baseUrl: 'http://127.0.0.1:' + addr.port + '/v1',
   } })
   t.after(async () => { await worker.close(); fixture.closeAllConnections(); fixture.close() })
-  const route = orgRouteSchema.parse({ id: 'remote', kind: 'a2a', endpoint: worker.url, credentialEnv: 'OMNICOG_CIE_WORKER_TEST',
+  const route = orgRouteSchema.parse({ id: 'remote', kind: 'a2a', endpoint: worker.url, credentialEnv: 'MEROCOSM_CIE_WORKER_TEST',
     maxInputTokens: 4096, maxOutputTokens: 128, inputMicrosPerMillion: 1_000_000, outputMicrosPerMillion: 2_000_000, temperature: 0 })
-  const credentials = { OMNICOG_CIE_WORKER_TEST: token }
+  const credentials = { MEROCOSM_CIE_WORKER_TEST: token }
   const connect = connectMeteredRoute(route, 'remote-fixture', credentials)
   const system = 'Analyze the pinned evidence.'
   const call = connect(system, ' Compare the totals. ')

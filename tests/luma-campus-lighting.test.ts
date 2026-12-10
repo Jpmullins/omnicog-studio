@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { DirectionalLight, Fog, HemisphereLight, Scene } from 'three'
-import { advanceCampusLighting, campusShadowFrame, makeCampusLighting } from "@omnicog/worlds/ui/luma-campus-lighting"
+import { advanceCampusLighting, campusShadowFrame, makeCampusLighting } from "@merocosm/worlds/ui/luma-campus-lighting"
 
 test('Lighting blends around the clock and reduced motion holds automatic movement', () => {
   const first = advanceCampusLighting(0, 'golden-hour', .1, false)

@@ -28,7 +28,7 @@ test('Closing MCP stdin releases the host process', async () => {
 })
 
 test('The MCP App refreshes a shared run without disclosing another run or putting board data in model content', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-mcp-observation-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-mcp-observation-'))
   const daemon = await serve(directory)
   const client = new Client({ name: 'swarm-view-test', version: '1.0.0' }, {
     capabilities: { extensions: { 'io.modelcontextprotocol/ui': { mimeTypes: ['text/html;profile=mcp-app'] } } },
@@ -45,7 +45,7 @@ test('The MCP App refreshes a shared run without disclosing another run or putti
 
     await client.connect(new StdioClientTransport({
       command: process.execPath, args: [fileURLToPath(new URL('../src/daemon/cli.js', import.meta.url)), 'mcp'],
-      env: { OMNICOG_DATA_DIR: directory, OMNICOG_MCP_RUNS: run.id, OMNICOG_MCP_VIEW: workspaceId },
+      env: { MEROCOSM_DATA_DIR: directory, MEROCOSM_MCP_RUNS: run.id, MEROCOSM_MCP_VIEW: workspaceId },
     }))
     const tools = (await client.listTools()).tools
     assert.equal(tools.find(tool => tool.name === 'observe_swarm')?._meta?.['ui/resourceUri'], swarmAppUri)

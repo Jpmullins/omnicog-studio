@@ -12,11 +12,11 @@ import { CollectiveRuntime } from '../sdk/typescript/dist/collective.js'
 const evidence = JSON.parse(await readFile(process.argv[2], 'utf8'))
 const authored = evidence.authored ?? evidence.updated
 const base = process.argv[3] ? JSON.parse(await readFile(process.argv[3], 'utf8')).authored : undefined
-const directory = await mkdtemp(join(tmpdir(), 'omnicog-world-replay-'))
+const directory = await mkdtemp(join(tmpdir(), 'merocosm-world-replay-'))
 const token = randomBytes(32).toString('hex')
-const server = spawn(process.env.OMNICOG_RUNTIME_BIN ?? './platform/target/debug/omnicog-runtime',
+const server = spawn(process.env.MEROCOSM_RUNTIME_BIN ?? './platform/target/debug/merocosm-runtime',
   ['--database', join(directory, 'independent.sqlite'), '--listen', '127.0.0.1:0'],
-  { env: { ...process.env, OMNICOG_RUNTIME_TOKEN: token }, stdio: ['ignore', 'pipe', 'inherit'] })
+  { env: { ...process.env, MEROCOSM_RUNTIME_TOKEN: token }, stdio: ['ignore', 'pipe', 'inherit'] })
 const closed = once(server, 'close')
 const lines = createInterface({ input: server.stdout })
 const exec = promisify(execFile)
@@ -27,9 +27,9 @@ try {
   const url = 'http://' + address
   const runtime = new CollectiveRuntime(url, token)
   await assert.rejects(runtime.manifest(authored.digest), { status: 404 })
-  const packagePath = join(directory, 'export.omnicog-collective.json')
+  const packagePath = join(directory, 'export.merocosm-collective.json')
   await writeFile(packagePath, JSON.stringify(authored.source))
-  const env = { ...process.env, OMNICOG_RUNTIME_TOKEN: token, OMNICOG_RUNTIME_URL: url }
+  const env = { ...process.env, MEROCOSM_RUNTIME_TOKEN: token, MEROCOSM_RUNTIME_URL: url }
   const command = async (...args) => JSON.parse((await exec(process.execPath, ['build/src/daemon/cli.js', 'runtime',
     ...args], { env, timeout: 60_000 })).stdout)
   const cli = (operation, ...args) => command(operation, packagePath, ...args)
@@ -37,7 +37,7 @@ try {
   let ancestry
   let replayOracles
   if (base) {
-    const basePath = join(directory, 'base.omnicog-collective.json')
+    const basePath = join(directory, 'base.merocosm-collective.json')
     await writeFile(basePath, JSON.stringify(base.source))
     ancestry = await command('validate-package-revision', basePath, packagePath)
     assert.deepEqual(ancestry, { baseDigest: base.digest, digest: authored.digest })

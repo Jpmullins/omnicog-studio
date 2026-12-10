@@ -129,7 +129,7 @@ export function McpAppsPage({ connector }: { connector?: McpConnector }) {
     </header>
     {error && !connecting && <p className="callout warning" role="alert">{error}</p>}
     {!savedGoogle && <button className="quiet" disabled={!send || busy} onClick={() => startRegisteredConnector('google')}>Connect Google Workspace</button>}
-    {!servers.length && <div className="live-empty panel"><span className="provider-symbol"><Puzzle size={21} /></span><h2>{send ? 'Bring your context into Omnicog' : 'Open Omnicog desktop'}</h2>
+    {!servers.length && <div className="live-empty panel"><span className="provider-symbol"><Puzzle size={21} /></span><h2>{send ? 'Bring your context into Merocosm' : 'Open Merocosm desktop'}</h2>
       <p>{send ? 'Connect Google Drive to find files and attach them to your next task.' : 'App connections are available in the desktop app.'}</p></div>}
     {servers.map(server => {
       const offline = server.status === 'disconnected' || server.status === 'connecting'

@@ -15,7 +15,7 @@ import { commandSchema, providerCatalogKeySchema, providerRouteSchema, providerS
 import { Engine } from './engine.js'
 import { PersonalAssistant } from './assistant.js'
 import { CollectiveAuthoring } from './collective-authoring.js'
-import { CollectiveRuntime } from "@omnicog/core/sdk/collective"
+import { CollectiveRuntime } from "@merocosm/core/sdk/collective"
 import { assistantCommand } from '../shared/assistant.js'
 import { worldCommand } from '../shared/world.js'
 import { worldSceneFileByteLimit } from '../shared/world-scene-file.js'
@@ -58,14 +58,14 @@ async function read(request: IncomingMessage, maximum: number = workflowLimits.b
 
 export async function serve(directory: string, research?: ResearchReader, mcp?: SwarmMcpReader, gameVerifier?: GameVerifier) {
   mkdirSync(directory, { recursive: true, mode: 0o700 })
-  const socketPath = join(directory, 'omnicog.sock')
+  const socketPath = join(directory, 'merocosm.sock')
   if (existsSync(socketPath)) {
     if (!lstatSync(socketPath).isSocket()) throw new Error('The daemon socket path is occupied.')
     const running = await call('/health', undefined, socketPath).then(() => true, failure => {
       if (failure.code !== 'ECONNREFUSED' && failure.code !== 'ENOENT') throw failure
       return false
     })
-    if (running) throw new Error('Omnicog is already running.')
+    if (running) throw new Error('Merocosm is already running.')
     if (existsSync(socketPath)) unlinkSync(socketPath)
   }
   const store = new Store(join(directory, 'state.sqlite'))
@@ -79,8 +79,8 @@ export async function serve(directory: string, research?: ResearchReader, mcp?: 
   const worldWork = new WorldWork(store, worlds, societies, directory,
     (provider, prompt, schema, signal) => engine.worldWorkReply(provider, prompt, schema, signal), gameVerifier)
   const work = new AssistantWorkQueue(store, societyWorkArchitecture(societies))
-  const runtimeToken = process.env.OMNICOG_RUNTIME_TOKEN
-  const runtimeUrl = process.env.OMNICOG_RUNTIME_URL ?? 'http://127.0.0.1:7648'
+  const runtimeToken = process.env.MEROCOSM_RUNTIME_TOKEN
+  const runtimeUrl = process.env.MEROCOSM_RUNTIME_URL ?? 'http://127.0.0.1:7648'
   const collectives = runtimeToken && new CollectiveAuthoring(store, new CollectiveRuntime(runtimeUrl, runtimeToken),
     token => new CollectiveRuntime(runtimeUrl, token), runtimeToken,
     (id, prompt, signal, schema) => engine.assistantReply(id, prompt, signal, schema))
@@ -159,7 +159,7 @@ export async function serve(directory: string, research?: ResearchReader, mcp?: 
           const components = workspace.messages[1].updateComponents.components
           workspace.messages[1].updateComponents.components = components.map((component): Workspace['messages'][1]['updateComponents']['components'][number] => {
             if (component.component === 'McpApp') {
-              return { id: component.id, component: 'Text', text: 'Open ' + (component.title ?? 'this MCP App') + ' in Omnicog.' }
+              return { id: component.id, component: 'Text', text: 'Open ' + (component.title ?? 'this MCP App') + ' in Merocosm.' }
             }
             if (component.component === 'AgentRoster') return { ...component, action: undefined }
             return component
@@ -282,7 +282,7 @@ export async function serve(directory: string, research?: ResearchReader, mcp?: 
         engine.dropTunnel(id)
         return result(200, {})
       }
-      return result(404, { error: 'Unknown Omnicog endpoint.' })
+      return result(404, { error: 'Unknown Merocosm endpoint.' })
     } catch (cause) {
       const error = cause instanceof z.ZodError ? cause.issues.map(issue => issue.message).join(' ')
         : cause instanceof Error ? cause.message : 'The operation failed.'

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PerspectiveCamera, Vector3 } from 'three'
-import { formationCameraFrame } from "@omnicog/worlds/ui/luma-formation-camera"
+import { formationCameraFrame } from "@merocosm/worlds/ui/luma-formation-camera"
 
 const formation = Array.from({ length: 24 }, (_, slot) => ({
   x: 300 + (slot % 6) * 2.74, y: 40 + Math.floor(slot / 6) * 1.56,

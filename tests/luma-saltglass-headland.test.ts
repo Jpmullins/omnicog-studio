@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import published from "@omnicog/worlds/shared/luma-published-assets.json" with { type: 'json' }
+import published from "@merocosm/worlds/shared/luma-published-assets.json" with { type: 'json' }
 import { createSaltglassReach } from '../src/shared/survey-campus.js'
-import { sitePropBounds, siteWalkwayBounds, siteWaterCuts } from "@omnicog/worlds/ui/luma-site-layout"
-import { campusLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { createCampusSurvey, planCampusSurvey, surveySites } from "@omnicog/worlds/ui/luma-campus-survey"
-import { samplingTargets } from "@omnicog/worlds/ui/luma-survey-samples"
+import { sitePropBounds, siteWalkwayBounds, siteWaterCuts } from "@merocosm/worlds/ui/luma-site-layout"
+import { campusLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { createCampusSurvey, planCampusSurvey, surveySites } from "@merocosm/worlds/ui/luma-campus-survey"
+import { samplingTargets } from "@merocosm/worlds/ui/luma-survey-samples"
 
 const landforms = ['luma/saltglass-chalk-headland', 'luma/saltglass-marram-dune'] as const
 

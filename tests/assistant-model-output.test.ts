@@ -5,7 +5,7 @@ import { localGrammarSchema } from '../src/daemon/model-output-schema.js'
 import { Store } from '../src/daemon/store.js'
 import { Engine } from '../src/daemon/engine.js'
 import { collectiveDeploymentDraftGrammar, collectiveRoleDraftGrammar } from '../src/shared/collective-authoring.js'
-import type { Manifest } from "@omnicog/core/sdk/collective"
+import type { Manifest } from "@merocosm/core/sdk/collective"
 
 test('Local grammar projection retains structural validation and literal propertyNames data', () => {
   const schema = z.record(z.string().regex(/^[a-z]+$/), z.object({ count: z.number().int().max(3) }))

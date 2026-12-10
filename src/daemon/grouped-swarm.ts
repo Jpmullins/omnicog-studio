@@ -90,7 +90,7 @@ async function refineGroupScopes(objective: string, groups: GroupScope[], infer:
     await Promise.all(requests.slice(offset, offset + planningParallelism).map(async ({ start, groups: batch }) => {
       const [label, scope, criteria] = batch[0].scope
       const focus = await draft(infer, [
-        'Give each assigned group in one section of a large Omnicog swarm a distinct focus.',
+        'Give each assigned group in one section of a large Merocosm swarm a distinct focus.',
         'Return only a JSON array with one entry per assigned group. Each entry is [group number, short title, concrete scope sentence].',
         'Use the supplied group numbers exactly once. Include the assigned slots or their particular inputs in each scope. Give each group a focus suitable for its own small roster.',
         'Section: ' + label + '. ' + scope,
@@ -122,7 +122,7 @@ export async function planGroupedSwarm(objective: string, count: number, selecte
   }))
   const outlineSchema = selected ? outline.extend({ topology: z.unknown().optional().transform(() => selected) }) : outline
   const plan = await draft(infer, [
-    'Plan a large text-only Omnicog swarm. Design genuinely distinct assignments for the requested objective. Agents have model inference and messages, with no browser or code execution.',
+    'Plan a large text-only Merocosm swarm. Design genuinely distinct assignments for the requested objective. Agents have model inference and messages, with no browser or code execution.',
     `Return a compact JSON object with name, briefing, ${selected ? '' : 'topology, '}finalBrief, and exactly ${sectionCount} sections. Each section is an array [label, assignment scope, review criteria].`,
     'Keep each section scope and review criterion to one sentence. Phrase the criteria so a group reviewer can apply them to its assigned subset of the section. Use one sentence each for briefing and finalBrief and distinct, short section labels.',
     'The runtime divides each section into its assigned small groups and recruits each group separately. A pipeline final verifier receives the cumulative last handoff.',
@@ -155,7 +155,7 @@ export async function planGroupedSwarm(objective: string, count: number, selecte
     const groupDrafts = await Promise.all(groupScopes.slice(offset, offset + planningParallelism).map(async ({ range: { first, last }, scope: [label, brief], focus }, index) => {
       const position = offset + index
       const planned = await draft(infer, [
-        'Recruit named agents for one group in a text-only Omnicog swarm.',
+        'Recruit named agents for one group in a text-only Merocosm swarm.',
         `Return JSON with label (short group title) and workers (exactly ${last - first + 1} arrays [slot, name, brief]). Slot is an integer. Use a short name and one sentence per brief.`,
         `Use slots ${first} through ${last} exactly once. Give each worker a distinct concrete assignment and its required deliverable.`,
         'Use the allocated slot when the objective gives each slot a particular input. Repeat the needed input and constraints in the brief.',

@@ -41,7 +41,7 @@ function fixtureView(revise: boolean): Workspace {
 }
 
 test('The official AG-UI client streams a swarm, answers a worker interrupt, and renders a valid A2UI activity', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-ag-ui-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-ag-ui-'))
   const daemon = await serve(directory)
   const prompts: string[] = []
   const thinkingModes: unknown[] = []
@@ -95,49 +95,49 @@ test('The official AG-UI client streams a swarm, answers a worker interrupt, and
       onEvent: ({ event }: { event: BaseEvent }) => { EventSchemas.parse(event); events.push(event) },
       onRunFinishedEvent: (terminal: { outcome: string; interrupts?: Interrupt[] }) => { pending = terminal.interrupts?.[0]; outcomes.push(terminal.outcome) },
     }
-    const forward = { omnicog: { a2ui: true, topology: 'lanes', teamSize: 1 } }
+    const forward = { merocosm: { a2ui: true, topology: 'lanes', teamSize: 1 } }
     await agent.runAgent({ runId: 'first', context: [{ description: 'Scope', value: 'Published sources only.' }],
-      forwardedProps: { omnicog: { ...forward.omnicog, view: 'Put open questions beside the post count.' } } }, capture)
+      forwardedProps: { merocosm: { ...forward.merocosm, view: 'Put open questions beside the post count.' } } }, capture)
     assert.ok(pending)
     assert.deepEqual(outcomes, ['interrupt'])
     assert.equal(pending.reason, 'worker_input_required')
-    assert.equal(agent.state.omnicog.status, 'paused')
-    assert.equal(agent.state.omnicog.topology, 'lanes')
-    assert.equal(agent.state.omnicog.members.find((member: { id: string }) => member.id === 'agent-1').status, 'waiting')
+    assert.equal(agent.state.merocosm.status, 'paused')
+    assert.equal(agent.state.merocosm.topology, 'lanes')
+    assert.equal(agent.state.merocosm.members.find((member: { id: string }) => member.id === 'agent-1').status, 'waiting')
     assert.match(prompts[0], /Put open questions beside the post count/)
     assert.match(prompts[1], /Published sources only/)
     assert.match(prompts[1], /workers \(exactly 1 objects/)
     assert.match(prompts[2], /Your agent ID is agent-1\. Your name is Researcher\./)
     assert.ok(agent.messages.some(message => message.role === 'assistant' && message.content === 'Researcher is starting.'))
-    const localId = agent.state.omnicog.id
+    const localId = agent.state.merocosm.id
     const count = prompts.length
     const duplicate = await fetch(connection.url, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify({ runId: 'first', threadId: 'fixture-thread', messages: [] }) })
     assert.equal(duplicate.status, 409)
     assert.equal(prompts.length, count)
     const workerInterrupt = pending
-    const waitingBoardTotal = agent.state.omnicog.messageCount
+    const waitingBoardTotal = agent.state.merocosm.messageCount
     const waiting = inspectSurface(agent)
     assert.equal(waiting.componentsModel.get('root')?.type, 'Row')
     assert.equal(waiting.componentsModel.get('PanelZboardZlist')?.type, 'List')
     assert.equal(waiting.dataModel.get('/counts/messages'), String(waitingBoardTotal))
     assert.match(JSON.stringify(waiting.dataModel.get('/panels/board/rows')), /Please confirm the source/)
-    assert.equal(agent.state.omnicog.id, localId)
-    assert.equal(agent.state.omnicog.status, 'paused')
+    assert.equal(agent.state.merocosm.id, localId)
+    assert.equal(agent.state.merocosm.status, 'paused')
 
     await agent.runAgent({ runId: 'resume', forwardedProps: forward,
       resume: [{ interruptId: workerInterrupt.id, status: 'resolved', payload: { recipient: 'agent-1', message: 'Confirmed source: the project README.' } }],
     }, capture)
     assert.deepEqual(outcomes, ['interrupt', 'success'])
-    assert.equal(agent.state.omnicog.id, localId)
-    assert.equal(agent.state.omnicog.status, 'complete')
-    assert.equal(agent.state.omnicog.members.find((member: { id: string }) => member.id === 'verifier').model, 'fixture')
+    assert.equal(agent.state.merocosm.id, localId)
+    assert.equal(agent.state.merocosm.status, 'complete')
+    assert.equal(agent.state.merocosm.members.find((member: { id: string }) => member.id === 'verifier').model, 'fixture')
     assert.ok(agent.messages.some(message => message.role === 'assistant' && String(message.content).includes('The report matches the source.')))
     assert.ok(events.some(event => event.type === 'STATE_DELTA'))
     const completed = inspectSurface(agent)
     assert.equal(completed.dataModel.get('/swarm/status'), 'complete')
     assert.equal(completed.componentsModel.get('root')?.type, 'Row')
-    assert.ok(agent.state.omnicog.messageCount > waitingBoardTotal)
-    assert.equal(completed.dataModel.get('/counts/messages'), String(agent.state.omnicog.messageCount))
+    assert.ok(agent.state.merocosm.messageCount > waitingBoardTotal)
+    assert.equal(completed.dataModel.get('/counts/messages'), String(agent.state.merocosm.messageCount))
     assert.match(JSON.stringify(completed.dataModel.get('/panels/board/rows')), /Reviewed the confirmed source/)
     assert.equal((await rpc<Snapshot>('/snapshot')).runs.find(run => run.id === localId)?.status, 'complete')
 
@@ -168,9 +168,9 @@ test('The official AG-UI client streams a swarm, answers a worker interrupt, and
     assert.ok(continuingId, 'the real daemon should continue the run after the subscriber leaves')
     const beforeMonitor = prompts.length
     const reconnected = new HttpAgent({ url: connection.url, headers, threadId: 'left-thread' })
-    await reconnected.runAgent({ forwardedProps: { omnicog: { observe: true } } })
-    assert.equal(reconnected.state.omnicog.id, continuingId)
-    assert.equal(reconnected.state.omnicog.status, 'paused')
+    await reconnected.runAgent({ forwardedProps: { merocosm: { observe: true } } })
+    assert.equal(reconnected.state.merocosm.id, continuingId)
+    assert.equal(reconnected.state.merocosm.status, 'paused')
     assert.equal(prompts.length, beforeMonitor)
 
     await rpc('/ag-ui-connection', { type: 'stop' })
@@ -181,8 +181,8 @@ test('The official AG-UI client streams a swarm, answers a worker interrupt, and
     assert.equal((await fetch(spectator.url, { headers })).status, 401)
     const observer = new HttpAgent({ url: spectator.url, headers: { authorization: 'Bearer ' + spectator.token }, initialMessages: [{ id: 'other', role: 'user', content: 'Start a different swarm.' }] })
     await observer.runAgent()
-    assert.equal(observer.state.omnicog.id, localId)
-    assert.equal(observer.state.omnicog.status, 'complete')
+    assert.equal(observer.state.merocosm.id, localId)
+    assert.equal(observer.state.merocosm.status, 'complete')
     assert.equal(inspectSurface(observer).componentsModel.get('root')?.type, 'Row')
     const denied = await fetch(spectator.url, {
       method: 'POST', headers: { authorization: 'Bearer ' + spectator.token, 'content-type': 'application/json' },
@@ -190,8 +190,8 @@ test('The official AG-UI client streams a swarm, answers a worker interrupt, and
     })
     assert.equal(denied.status, 403)
     const stateOnly = new HttpAgent({ url: spectator.url, headers: { authorization: 'Bearer ' + spectator.token } })
-    await stateOnly.runAgent({ forwardedProps: { omnicog: { a2ui: false } } })
-    assert.equal(stateOnly.state.omnicog.id, localId)
+    await stateOnly.runAgent({ forwardedProps: { merocosm: { a2ui: false } } })
+    assert.equal(stateOnly.state.merocosm.id, localId)
     assert.ok(stateOnly.messages.every(message => message.role !== 'activity'))
     assert.equal(prompts.length, beforeMonitor)
     assert.deepEqual(thinkingModes, Array(prompts.length).fill(false))
@@ -223,7 +223,7 @@ test('The official AG-UI client streams a swarm, answers a worker interrupt, and
 })
 
 test('Large AG-UI streams update one member and roll the board window with JSON Patch', { timeout: 10_000 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-ag-ui-scale-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-ag-ui-scale-'))
   const daemon = await serve(directory)
   const workers = Array.from({ length: 1000 }, (_, index) => ({
     id: 'worker-' + (index + 1), title: 'Worker ' + (index + 1), role: 'worker', brief: 'Check the assigned row.', dependsOn: [],
@@ -264,7 +264,7 @@ test('Large AG-UI streams update one member and roll the board window with JSON 
     run.status = 'complete'
     daemon.store.saveRun(run)
     await following
-    const state = agent.state.omnicog
+    const state = agent.state.merocosm
     assert.equal(state.status, 'complete')
     assert.equal(state.members[497].id, 'worker-498')
     assert.equal(state.members[497].status, 'complete')
@@ -272,7 +272,7 @@ test('Large AG-UI streams update one member and roll the board window with JSON 
     assert.deepEqual(state.board.map((post: { id: number }) => post.id), Array.from({ length: 50 }, (_, index) => index + 2))
     const first = deltas[0] as { op: string; path: string }[]
     assert.deepEqual(first.map(({ op, path }) => [op, path]), [
-      ['replace', '/omnicog/messageCount'], ['replace', '/omnicog/members/497'], ['remove', '/omnicog/board/0'], ['add', '/omnicog/board/-'],
+      ['replace', '/merocosm/messageCount'], ['replace', '/merocosm/members/497'], ['remove', '/merocosm/board/0'], ['add', '/merocosm/board/-'],
     ])
     assert.ok(JSON.stringify(first).length < 1000)
   } finally {

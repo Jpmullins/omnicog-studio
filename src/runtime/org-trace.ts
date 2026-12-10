@@ -43,13 +43,13 @@ export function exportInstitutionTrace(records: readonly JournalRecord[], expect
           'gen_ai.usage.output_tokens': measured ? usage.outputTokens : undefined,
           'gen_ai.usage.cache_read.input_tokens': measured ? receipt.cachedTokens : undefined,
           'gen_ai.usage.reasoning.output_tokens': measured ? receipt.reasoningTokens : undefined,
-          'omnicog.model.route': receipt.provider, 'omnicog.role': role, 'omnicog.receipt.accounting': accounting,
-          'omnicog.receipt.unavailability': result.kind === 'failure' ? result.unavailable : undefined,
-          'omnicog.receipt.failure': receipt.failure?.kind,
+          'merocosm.model.route': receipt.provider, 'merocosm.role': role, 'merocosm.receipt.accounting': accounting,
+          'merocosm.receipt.unavailability': result.kind === 'failure' ? result.unavailable : undefined,
+          'merocosm.receipt.failure': receipt.failure?.kind,
           'http.response.status_code': receipt.failure?.kind === 'provider-http' ? receipt.failure.status : undefined,
-          'omnicog.receipt.request_hash': receipt.requestHash, 'omnicog.receipt.response_hash': receipt.responseHash,
-          'omnicog.provider.request_id': receipt.providerRequestId, 'omnicog.cost_micros': usage.costMicros,
-          'omnicog.executor.instance': receipt.executor?.instanceId, 'omnicog.executor.task': receipt.executor?.taskId,
+          'merocosm.receipt.request_hash': receipt.requestHash, 'merocosm.receipt.response_hash': receipt.responseHash,
+          'merocosm.provider.request_id': receipt.providerRequestId, 'merocosm.cost_micros': usage.costMicros,
+          'merocosm.executor.instance': receipt.executor?.instanceId, 'merocosm.executor.task': receipt.executor?.taskId,
         }),
         status: { code: result.kind === 'failure' ? 2 : result.kind === 'report' ? 1 : 0 },
       })
@@ -58,12 +58,12 @@ export function exportInstitutionTrace(records: readonly JournalRecord[], expect
     } else if (event.type === 'phase.closed' || event.type === 'input.checked' || event.type === 'docket.resolved' || event.type === 'run.steered'
       || event.type === 'viability.paused'
       || event.type === 'run.paused' || event.type === 'run.canceled' || event.type === 'run.resumed' || event.type === 'fork.configured') {
-      events.push({ name: 'omnicog.' + event.type, timeUnixNano: nanos(record.at), attributes: attributes({
-        'omnicog.journal.sequence': record.sequence,
-        'omnicog.phase': event.type === 'phase.closed' || event.type === 'run.steered' || event.type === 'viability.paused' ? event.phase : undefined,
-        'omnicog.viability.signals': event.type === 'viability.paused' ? event.signals.map(signal => signal.kind).join(',') : undefined,
-        'omnicog.reorganization.rule': event.type === 'phase.closed' ? event.reorganization : undefined,
-        'omnicog.check.finding': event.type === 'input.checked' ? event.receipt.finding : undefined,
+      events.push({ name: 'merocosm.' + event.type, timeUnixNano: nanos(record.at), attributes: attributes({
+        'merocosm.journal.sequence': record.sequence,
+        'merocosm.phase': event.type === 'phase.closed' || event.type === 'run.steered' || event.type === 'viability.paused' ? event.phase : undefined,
+        'merocosm.viability.signals': event.type === 'viability.paused' ? event.signals.map(signal => signal.kind).join(',') : undefined,
+        'merocosm.reorganization.rule': event.type === 'phase.closed' ? event.reorganization : undefined,
+        'merocosm.check.finding': event.type === 'input.checked' ? event.receipt.finding : undefined,
       }) })
     }
   }
@@ -71,16 +71,16 @@ export function exportInstitutionTrace(records: readonly JournalRecord[], expect
     traceId, spanId, name: 'institution.run', kind: 1, startTimeUnixNano: nanos(first.at), endTimeUnixNano: nanos(head.at),
     status: { code: state.status === 'budget-breached' ? 2 : state.status === 'complete' ? 1 : 0 },
     attributes: attributes({
-      'omnicog.run.id': head.run, 'omnicog.organization.id': state.spec.id, 'omnicog.run.status': state.status,
-      'omnicog.run.verdict': state.decision?.verdict, 'omnicog.journal.head': head.hash, 'omnicog.artifact.sha256': state.artifact.sha256,
-      'omnicog.run.degraded_quorum': state.decision?.degradedQuorum ? true : undefined,
-      'omnicog.compilation.plan_hash': state.compilation?.planHash, 'omnicog.compilation.report_hash': state.compilation?.reportHash,
-      'omnicog.compilation.policy_hash': state.compilation?.routing?.policyHash,
-      'omnicog.spend.cost_micros': state.spent.costMicros, 'omnicog.spend.inference_calls': state.spent.inferenceCalls,
-      'omnicog.spend.tool_calls': state.spent.toolCalls,
+      'merocosm.run.id': head.run, 'merocosm.organization.id': state.spec.id, 'merocosm.run.status': state.status,
+      'merocosm.run.verdict': state.decision?.verdict, 'merocosm.journal.head': head.hash, 'merocosm.artifact.sha256': state.artifact.sha256,
+      'merocosm.run.degraded_quorum': state.decision?.degradedQuorum ? true : undefined,
+      'merocosm.compilation.plan_hash': state.compilation?.planHash, 'merocosm.compilation.report_hash': state.compilation?.reportHash,
+      'merocosm.compilation.policy_hash': state.compilation?.routing?.policyHash,
+      'merocosm.spend.cost_micros': state.spent.costMicros, 'merocosm.spend.inference_calls': state.spent.inferenceCalls,
+      'merocosm.spend.tool_calls': state.spent.toolCalls,
     }),
     events,
   }
-  return { resourceSpans: [{ resource: { attributes: attributes({ 'service.name': 'omnicog' }) },
-    scopeSpans: [{ scope: { name: 'omnicog.institution' }, spans: [root, ...spans] }] }] }
+  return { resourceSpans: [{ resource: { attributes: attributes({ 'service.name': 'merocosm' }) },
+    scopeSpans: [{ scope: { name: 'merocosm.institution' }, spans: [root, ...spans] }] }] }
 }

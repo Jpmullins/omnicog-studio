@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import type { SiteProp } from '../src/shared/society.js'
-import { isWalkway, makeWalkwaySnap, walkwayPlacement, walkwayPorts } from "@omnicog/worlds/shared/luma-walkways"
-import type { WalkwayAsset } from "@omnicog/worlds/shared/luma-walkways"
+import { isWalkway, makeWalkwaySnap, walkwayPlacement, walkwayPorts } from "@merocosm/worlds/shared/luma-walkways"
+import type { WalkwayAsset } from "@merocosm/worlds/shared/luma-walkways"
 
 const straight = 'luma/walkway-straight'
 const canopy = 'luma/walkway-canopy'

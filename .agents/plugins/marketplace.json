@@ -1,9 +1,9 @@
 {
-  "name": "omnicog-local",
-  "interface": { "displayName": "Omnicog Local" },
+  "name": "merocosm-local",
+  "interface": { "displayName": "Merocosm Local" },
   "plugins": [
     {
-      "name": "omnicog",
+      "name": "merocosm",
       "source": { "source": "local", "path": "./plugin" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Developer tools"

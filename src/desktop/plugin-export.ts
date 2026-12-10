@@ -3,9 +3,9 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import type { SwarmViewGrant } from "../shared/mcp-swarm.js"
 
-const pluginName = 'omnicog'
-const marketplaceName = 'omnicog-local'
-const marketplaceFolder = 'omnicog-marketplace'
+const pluginName = 'merocosm'
+const marketplaceName = 'merocosm-local'
+const marketplaceFolder = 'merocosm-marketplace'
 const pluginSchema = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
 const mcpSchema = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json'
 
@@ -19,7 +19,7 @@ function launcher(runtime: PluginRuntime) {
     return { script, args: [runtime.executable, runtime.cli, 'mcp'], env: { ELECTRON_RUN_AS_NODE: '1' } }
   }
   if (!runtime.extract) {
-    return { script, args: [runtime.executable, '--ozone-platform=headless', '--disable-gpu', '--omnicog-mcp'], env: { ELECTRON_RUN_AS_NODE: '' } }
+    return { script, args: [runtime.executable, '--ozone-platform=headless', '--disable-gpu', '--merocosm-mcp'], env: { ELECTRON_RUN_AS_NODE: '' } }
   }
   return {
     script: [
@@ -29,7 +29,7 @@ function launcher(runtime: PluginRuntime) {
       'trap \'rm -rf -- "$mcp_tmpdir"\' EXIT',
       '(cd "$mcp_tmpdir" && APPIMAGE_EXTRACT_AND_RUN= "$1" --appimage-extract >/dev/null)',
       'mcp_app="$mcp_tmpdir/squashfs-root"',
-      'ELECTRON_RUN_AS_NODE=1 "$mcp_app/omnicog" "$mcp_app/resources/app.asar/build/src/daemon/cli.js" mcp',
+      'ELECTRON_RUN_AS_NODE=1 "$mcp_app/merocosm" "$mcp_app/resources/app.asar/build/src/daemon/cli.js" mcp',
     ].join('\n') + '\n',
     args: [runtime.executable], env: { ELECTRON_RUN_AS_NODE: '' },
   }
@@ -63,16 +63,16 @@ export async function writeMarketplace(parent: string, options: {
   const command = './launch-mcp.sh'
   const executable = join(plugin, command)
   const identity = { name: pluginName, version: options.version, description: options.grant.acceptDrafts
-    ? 'Draft, observe, and replay shared Omnicog swarms.' : 'Observe and replay shared Omnicog swarms.' }
-  const presentation = { displayName: 'Omnicog', shortDescription: 'Local swarm workspace' }
+    ? 'Draft, observe, and replay shared Merocosm swarms.' : 'Observe and replay shared Merocosm swarms.' }
+  const presentation = { displayName: 'Merocosm', shortDescription: 'Local swarm workspace' }
   const env = {
     ...launch.env,
-    OMNICOG_DATA_DIR: options.dataDirectory,
-    OMNICOG_MCP_RUNS: options.grant.runId && options.grant.runId !== 'sample' ? options.grant.runId : '',
-    OMNICOG_MCP_VIEW: options.grant.workspaceId ?? '',
-    OMNICOG_MCP_DRAFT_SCOPE: options.grant.acceptDrafts ? randomUUID() : '',
-    OMNICOG_MCP_TEMPLATES: '',
-    OMNICOG_MCP_PROVIDER: '',
+    MEROCOSM_DATA_DIR: options.dataDirectory,
+    MEROCOSM_MCP_RUNS: options.grant.runId && options.grant.runId !== 'sample' ? options.grant.runId : '',
+    MEROCOSM_MCP_VIEW: options.grant.workspaceId ?? '',
+    MEROCOSM_MCP_DRAFT_SCOPE: options.grant.acceptDrafts ? randomUUID() : '',
+    MEROCOSM_MCP_TEMPLATES: '',
+    MEROCOSM_MCP_PROVIDER: '',
   }
   const server = { type: 'stdio', command, args: launch.args, env }
   const json = (file: string, data: unknown) => writeFile(file, JSON.stringify(data, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
@@ -81,13 +81,13 @@ export async function writeMarketplace(parent: string, options: {
     await Promise.all([
       writeFile(executable, launch.script, { mode: 0o700, flag: 'wx' }),
       json(join(plugin, 'plugin.json'), { $schema: pluginSchema, ...identity, license: 'Apache-2.0', extensions: { 'com.openai': { interface: presentation } } }),
-      json(join(plugin, 'mcp.json'), { $schema: mcpSchema, mcpServers: { omnicog: server } }),
+      json(join(plugin, 'mcp.json'), { $schema: mcpSchema, mcpServers: { merocosm: server } }),
       json(join(compatibility, 'plugin.json'), { ...identity, interface: presentation, mcpServers: './.mcp.json' }),
-      json(join(plugin, '.mcp.json'), { mcpServers: { omnicog: { ...server, command: executable } } }),
+      json(join(plugin, '.mcp.json'), { mcpServers: { merocosm: { ...server, command: executable } } }),
     ])
     await json(marketplacePath, {
-      name, interface: { displayName: 'Omnicog Local' },
-      plugins: [{ name: pluginName, source: { source: 'local', path: './plugins/omnicog' }, policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' } }],
+      name, interface: { displayName: 'Merocosm Local' },
+      plugins: [{ name: pluginName, source: { source: 'local', path: './plugins/merocosm' }, policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' } }],
     })
     return { directory, marketplacePath }
   } catch (cause) {

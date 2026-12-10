@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Command, Provider, Result, Run, TaskDefinition } from '../shared/protocol.js'
 import type { WorkerStatus } from "../shared/workers.js"
 import { codingRuntimeNames } from "../shared/coding.js"
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 export function AgentSettings({ run, task, providers, workers, command, close }: {
   run: Run; task: TaskDefinition; providers: Provider[]; workers: WorkerStatus[]; command: (value: Command) => Promise<Result>; close: () => void

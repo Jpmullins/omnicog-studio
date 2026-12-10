@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import type { SocietyNode } from '../shared/society.js'
-import { createCampusFreight } from "@omnicog/worlds/ui/luma-campus-freight"
-import type { CampusFreightView, FreightFrame, FreightStage } from "@omnicog/worlds/ui/luma-campus-freight"
-import type { RoverCampus } from "@omnicog/worlds/ui/luma-rover-route"
+import { createCampusFreight } from "@merocosm/worlds/ui/luma-campus-freight"
+import type { CampusFreightView, FreightFrame, FreightStage } from "@merocosm/worlds/ui/luma-campus-freight"
+import type { RoverCampus } from "@merocosm/worlds/ui/luma-rover-route"
 
 type Selection = { scope: string; from?: string; to?: string }
 type Simulation = NonNullable<ReturnType<typeof createCampusFreight>>

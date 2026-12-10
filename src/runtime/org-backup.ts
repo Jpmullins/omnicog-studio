@@ -36,7 +36,7 @@ async function syncDirectory(path: string) {
 
 async function publishDirectory<T>(path: string, prepare: (staging: string) => Promise<T>): Promise<T> {
   const parent = dirname(path)
-  const staging = await mkdtemp(join(parent, '.omnicog-backup-'))
+  const staging = await mkdtemp(join(parent, '.merocosm-backup-'))
   try {
     const result = await prepare(staging)
     await syncDirectory(staging)

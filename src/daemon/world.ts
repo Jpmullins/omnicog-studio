@@ -1,5 +1,5 @@
-import { generatedDistrictObjects } from "@omnicog/worlds/shared/generated-design"
-import type { GeneratedScene } from "@omnicog/worlds/shared/generated-scene"
+import { generatedDistrictObjects } from "@merocosm/worlds/shared/generated-design"
+import type { GeneratedScene } from "@merocosm/worlds/shared/generated-scene"
 import { hashJson } from "../kernel/canonical.js"
 import { ancestry, descendants, effectivePolicy, initialSociety, societySchema } from '../shared/society.js'
 import type { Society } from '../shared/society.js'

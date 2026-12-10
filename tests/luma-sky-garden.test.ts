@@ -3,16 +3,16 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, Mesh, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { advancePedestrianRoute, pedestrianLiftAt, planWalkwayRoutes, samplePedestrianRoute, walkwayLiftPosition } from "@omnicog/worlds/shared/luma-pedestrian-route"
-import skyGarden from "@omnicog/worlds/shared/luma-sky-garden.json" with { type: 'json' }
-import { makeWalkwaySnap } from "@omnicog/worlds/shared/luma-walkways"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { advancePedestrianRoute, pedestrianLiftAt, planWalkwayRoutes, samplePedestrianRoute, walkwayLiftPosition } from "@merocosm/worlds/shared/luma-pedestrian-route"
+import skyGarden from "@merocosm/worlds/shared/luma-sky-garden.json" with { type: 'json' }
+import { makeWalkwaySnap } from "@merocosm/worlds/shared/luma-walkways"
 import { createSkyGarden } from '../src/shared/survey-campus.js'
 import type { SiteLayout } from '../src/shared/society.js'
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
-import { skyLift, skyLiftClip } from "@omnicog/worlds/ui/luma-sky-garden-lift"
-import type { WalkwayPreview } from "@omnicog/worlds/ui/luma-walkway-preview"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
+import { skyLift, skyLiftClip } from "@merocosm/worlds/ui/luma-sky-garden-lift"
+import type { WalkwayPreview } from "@merocosm/worlds/ui/luma-walkway-preview"
 
 test('Sky Garden routes in both directions between saved floors and snaps only to the actual landing', () => {
   const layouts = createSkyGarden('Sky Garden', 'lift-route').nodes[0].appearance!.sites!

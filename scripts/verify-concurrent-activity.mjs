@@ -9,10 +9,10 @@ export async function verifyConcurrentActivity({ evaluate, cdp, waitFor, evidenc
     ...['east', 'west'].flatMap(side => [{ id: side, parentId: 'company', name: side + ' lab', kind: 'team' },
       ...['author', 'reviewer'].map(role => ({ id: side + '-' + role, parentId: side, name: side + ' ' + role, kind: 'agent', agent: { role, providerId: 'package-audit', family: side + '-' + role, maxInputTokens: 12000, maxOutputTokens: 512, instruction: '[concurrent-map] Wait for the supplied source.' } }))])
   ] }
-  await evaluate(`window.omnicog.society({ type: 'create', society: ${JSON.stringify(society)} })`)
-  const runs = await evaluate(`(async () => { const runs = [];for (const target of ['east', 'west']) { const result = await window.omnicog.society({ type: 'launch', id: 'concurrent-activity', revision: 0, target, objective: 'Inspect the source', artifactText: 'value\\n42', checks: [], concurrency: 1, budget: { inputTokens: 50000, outputTokens: 5000, inferenceCalls: 4, toolCalls: 0, costMicros: 0 } });runs.push(result.executions[0].id) }return runs })()`)
+  await evaluate(`window.merocosm.society({ type: 'create', society: ${JSON.stringify(society)} })`)
+  const runs = await evaluate(`(async () => { const runs = [];for (const target of ['east', 'west']) { const result = await window.merocosm.society({ type: 'launch', id: 'concurrent-activity', revision: 0, target, objective: 'Inspect the source', artifactText: 'value\\n42', checks: [], concurrency: 1, budget: { inputTokens: 50000, outputTokens: 5000, inferenceCalls: 4, toolCalls: 0, costMicros: 0 } });runs.push(result.executions[0].id) }return runs })()`)
   try {
-    await waitFor('both actual kernels waiting on independent model requests', () => evaluate(`(async () => { const result = await window.omnicog.society({ type: 'read', id: 'concurrent-activity' });return ${JSON.stringify(runs)}.every(id => result.executions.find(run => run.id === id)?.agents.some(agent => agent.state === 'running')) })()`))
+    await waitFor('both actual kernels waiting on independent model requests', () => evaluate(`(async () => { const result = await window.merocosm.society({ type: 'read', id: 'concurrent-activity' });return ${JSON.stringify(runs)}.every(id => result.executions.find(run => run.id === id)?.agents.some(agent => agent.state === 'running')) })()`))
     await waitFor('the concurrent institution becoming available in the UI', () => evaluate(`(() => { const select = [...document.querySelectorAll('select')].find(select => [...select.options].some(option => option.value === 'concurrent-activity'));if (!select) return false;select.value = 'concurrent-activity';select.dispatchEvent(new Event('change', { bubbles: true }));return true })()`))
     await waitFor('both team statuses in the world place list', () => evaluate(`(() => { const menu = document.querySelector('.organization-places');if (!menu) return false;menu.open = true;return ['east lab', 'west lab'].every(name => [...menu.querySelectorAll('nav button')].some(button => button.textContent.includes(name) && button.textContent.includes('running'))) })()`))
     await writeFile(join(evidence, 'concurrent-team-activity.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
@@ -24,7 +24,7 @@ export async function verifyConcurrentActivity({ evaluate, cdp, waitFor, evidenc
     await writeFile(join(evidence, 'concurrent-agent-activity.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
     assert.equal(modelRequests() - before, 2)
   } finally {
-    for (const runId of runs) await evaluate(`window.omnicog.society({ type: 'control', id: 'concurrent-activity', runId: ${JSON.stringify(runId)}, action: 'pause' })`)
+    for (const runId of runs) await evaluate(`window.merocosm.society({ type: 'control', id: 'concurrent-activity', runId: ${JSON.stringify(runId)}, action: 'pause' })`)
   }
   return { activeKernels: 2, actualAdmissions: true, simulatedHeldModelRequests: 2, parentAndAgentStatuses: true, selectedAgentFollowsCapturedRun: true, modelCalls: modelRequests() - before }
 }

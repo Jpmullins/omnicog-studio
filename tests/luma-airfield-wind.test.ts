@@ -3,16 +3,16 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Matrix4, Mesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
 import { createSurveyRange, createWindwardStation } from '../src/shared/survey-campus.js'
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
-import { airfieldWindAssets, isAirfieldWindAsset } from "@omnicog/worlds/ui/luma-airfield-wind"
-import type { AirfieldWindAsset } from "@omnicog/worlds/ui/luma-airfield-wind"
-import { flightConditions } from "@omnicog/worlds/ui/luma-flight-weather"
-import { flightYardLayout, surveyPadWidth } from "@omnicog/worlds/ui/luma-flight-yard"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
+import { airfieldWindAssets, isAirfieldWindAsset } from "@merocosm/worlds/ui/luma-airfield-wind"
+import type { AirfieldWindAsset } from "@merocosm/worlds/ui/luma-airfield-wind"
+import { flightConditions } from "@merocosm/worlds/ui/luma-flight-weather"
+import { flightYardLayout, surveyPadWidth } from "@merocosm/worlds/ui/luma-flight-yard"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 const windsock = 'luma/airfield-windsock'
 const streamers = 'luma/airfield-streamers'

@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Color, Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { surveyLiveries, surveyLiveryIds } from "@omnicog/worlds/shared/luma-survey-liveries"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { surveyLiveries, surveyLiveryIds } from "@merocosm/worlds/shared/luma-survey-liveries"
 import { createSurveyRange } from '../src/shared/survey-campus.js'
-import { formationMarkerTint, formationTableAsset } from "@omnicog/worlds/ui/luma-formation-table"
-import { parkedSurveyHeight } from "@omnicog/worlds/ui/luma-flight-yard"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { formationMarkerTint, formationTableAsset } from "@merocosm/worlds/ui/luma-formation-table"
+import { parkedSurveyHeight } from "@merocosm/worlds/ui/luma-flight-yard"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 async function loadTable() {
   const data = await readFile('public/luma-assets/' + lumaAssetFiles[formationTableAsset])

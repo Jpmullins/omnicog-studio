@@ -11,9 +11,9 @@ import { readSource } from './sources.js'
 
 import { AgentSettings } from './AgentSettings.js'
 import { ExecutionSettings } from './ExecutionSettings.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
-export { Modal } from "@omnicog/worlds/ui/Modal"
+export { Modal } from "@merocosm/worlds/ui/Modal"
 
 export function download(name: string, content: BlobPart, type: string) {
   const url = URL.createObjectURL(new Blob([content], { type }))
@@ -84,7 +84,7 @@ export function Editor({ initial, run, providers, workers, command, close, onSta
       }
       const definition = definitionSchema.parse(value)
       if (intent === 'export') {
-        download(definition.name + '.omnicog.json', JSON.stringify({ ...definition, sources: [] }, null, 2), 'application/json')
+        download(definition.name + '.merocosm.json', JSON.stringify({ ...definition, sources: [] }, null, 2), 'application/json')
         return
       }
       if (intent === 'template') {
@@ -127,7 +127,7 @@ export function Editor({ initial, run, providers, workers, command, close, onSta
                 if (selected.size > workflowLimits.bytes) throw new Error('The workflow file is too large.')
                 setValue(definitionSchema.parse(JSON.parse(await selected.text())))
                 setError('')
-              } catch { setError('The file does not contain a valid Omnicog workflow.') }
+              } catch { setError('The file does not contain a valid Merocosm workflow.') }
             }
             input.value = ''
           }} />

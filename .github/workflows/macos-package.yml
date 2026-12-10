@@ -50,8 +50,8 @@ jobs:
             arch: x64
             cpu: x86_64
     env:
-      OMNICOG_ARCH: ${{ matrix.arch }}
-      OMNICOG_CPU: ${{ matrix.cpu }}
+      MEROCOSM_ARCH: ${{ matrix.arch }}
+      MEROCOSM_CPU: ${{ matrix.cpu }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -59,18 +59,18 @@ jobs:
           path: studio
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          repository: ${{ vars.OMNICOG_CORE_REPOSITORY || 'Jpmullins/omnicog' }}
-          ref: ${{ vars.OMNICOG_CORE_REF || 'main' }}
-          token: ${{ secrets.OMNICOG_DEPENDENCY_READ_TOKEN || github.token }}
+          repository: ${{ vars.MEROCOSM_CORE_REPOSITORY || 'Jpmullins/merocosm' }}
+          ref: ${{ vars.MEROCOSM_CORE_REF || 'main' }}
+          token: ${{ secrets.MEROCOSM_DEPENDENCY_READ_TOKEN || github.token }}
           persist-credentials: false
-          path: omnicog
+          path: merocosm
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          repository: ${{ vars.OMNICOG_WORLDS_REPOSITORY || 'Jpmullins/omnicog-worlds' }}
-          ref: ${{ vars.OMNICOG_WORLDS_REF || 'main' }}
-          token: ${{ secrets.OMNICOG_DEPENDENCY_READ_TOKEN || github.token }}
+          repository: ${{ vars.MEROCOSM_WORLDS_REPOSITORY || 'Jpmullins/merocosm-worlds' }}
+          ref: ${{ vars.MEROCOSM_WORLDS_REF || 'main' }}
+          token: ${{ secrets.MEROCOSM_DEPENDENCY_READ_TOKEN || github.token }}
           persist-credentials: false
-          path: omnicog-worlds
+          path: merocosm-worlds
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.21.0'
@@ -79,24 +79,24 @@ jobs:
       - run: npm run bootstrap
       - run: npm test
       - name: Build the ad hoc signed ZIP
-        run: npm run package -- --mac zip "--$OMNICOG_ARCH" --config.mac.identity=- --config.mac.notarize=false --publish never
+        run: npm run package -- --mac zip "--$MEROCOSM_ARCH" --config.mac.identity=- --config.mac.notarize=false --publish never
       - name: Verify the extracted app on macOS
         shell: bash
         run: |
-          test "$(uname -m)" = "$OMNICOG_CPU"
+          test "$(uname -m)" = "$MEROCOSM_CPU"
           shopt -s nullglob
-          archives=(release/Omnicog-*-mac.zip)
+          archives=(release/Merocosm-*-mac.zip)
           test "${#archives[@]}" -eq 1
-          ditto -x -k "${archives[0]}" "$RUNNER_TEMP/omnicog-bundle"
-          app="$RUNNER_TEMP/omnicog-bundle/Omnicog.app"
-          test "$(lipo -archs "$app/Contents/MacOS/Omnicog")" = "$OMNICOG_CPU"
+          ditto -x -k "${archives[0]}" "$RUNNER_TEMP/merocosm-bundle"
+          app="$RUNNER_TEMP/merocosm-bundle/Merocosm.app"
+          test "$(lipo -archs "$app/Contents/MacOS/Merocosm")" = "$MEROCOSM_CPU"
           codesign --verify --deep --strict "$app"
           # The hosted Intel VM cannot create WebGL contexts. Exercise the same packaged
           # app workflows through its keyboard-accessible World and agent lists there.
-          if [[ "$OMNICOG_ARCH" == x64 ]]; then
-            node scripts/verify-desktop-package.mjs "$app/Contents/MacOS/Omnicog" release/macos-check --no-webgl
+          if [[ "$MEROCOSM_ARCH" == x64 ]]; then
+            node scripts/verify-desktop-package.mjs "$app/Contents/MacOS/Merocosm" release/macos-check --no-webgl
           else
-            node scripts/verify-desktop-package.mjs "$app/Contents/MacOS/Omnicog" release/macos-check
+            node scripts/verify-desktop-package.mjs "$app/Contents/MacOS/Merocosm" release/macos-check
           fi
       - name: Save verification evidence
         if: always()

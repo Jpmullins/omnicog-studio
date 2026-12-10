@@ -1,6 +1,6 @@
-# Omnicog system map
+# Merocosm system map
 
-Omnicog is a platform for designing, running, and exploring collective intelligence. A world can contain one actor, several overlapping teams, a firm, a federation, or a simulated environment. Its members can keep working across tasks, create relationships, and change how they organize under rules the world owner can inspect and amend.
+Merocosm is a platform for designing, running, and exploring collective intelligence. A world can contain one actor, several overlapping teams, a firm, a federation, or a simulated environment. Its members can keep working across tasks, create relationships, and change how they organize under rules the world owner can inspect and amend.
 
 ## Architecture
 
@@ -103,9 +103,9 @@ Every saved world has **Ground rules**. Enable coordination there and set the na
 
 Choose **Worlds → New world → Live resource world** for a preconfigured example. Two projects and a free specialist start with eight build slots and experience a simulated outage after 12 seconds. The live feed shows allocations, offers, reasons, decisions, and changes in memberships or relationships. The same engine uses the participants and laws saved in an assistant-built world. It currently supports bilateral alliances and temporary specialist appointments.
 
-The daemon saves the next capacity check and runs it with the desktop view closed. A fresh daemon resumes the saved schedule and processes one overdue check after downtime. Paused worlds stay paused after restart. The rule-based path can run in the foreground headless daemon using `node build/src/daemon/server.js` and a dedicated `OMNICOG_DATA_DIR`. A stopped daemon performs no scheduled checks until restarted. Desktop model routes use the desktop connection owners.
+The daemon saves the next capacity check and runs it with the desktop view closed. A fresh daemon resumes the saved schedule and processes one overdue check after downtime. Paused worlds stay paused after restart. The rule-based path can run in the foreground headless daemon using `node build/src/daemon/server.js` and a dedicated `MEROCOSM_DATA_DIR`. A stopped daemon performs no scheduled checks until restarted. Desktop model routes use the desktop connection owners.
 
-The **Ongoing monitor** can watch a named numeric signal. A trusted local process can report observations to `POST /world-evolution` on the owner-only Unix socket, or use `omnicog world-evolution '<json-command>'`. The input schema lives in `src/shared/world-evolution.ts`. Set the watch in the UI first, then send a `signal` command with a fresh stable request UUID, the world ID, the exact watch name, and a numeric value. The next scheduled check records one follow-up request when the signal crosses the configured threshold. Close the request from the live activity panel. This slice provides signal intake and a real saved task request. Direct data feeds, assistant-driven scheduling of arbitrary tasks, and trading actions are outside the slice.
+The **Ongoing monitor** can watch a named numeric signal. A trusted local process can report observations to `POST /world-evolution` on the owner-only Unix socket, or use `merocosm world-evolution '<json-command>'`. The input schema lives in `src/shared/world-evolution.ts`. Set the watch in the UI first, then send a `signal` command with a fresh stable request UUID, the world ID, the exact watch name, and a numeric value. The next scheduled check records one follow-up request when the signal crosses the configured threshold. Close the request from the live activity panel. This slice provides signal intake and a real saved task request. Direct data feeds, assistant-driven scheduling of arbitrary tasks, and trading actions are outside the slice.
 
 ## Proof beyond the slice
 

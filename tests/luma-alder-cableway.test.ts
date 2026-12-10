@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, Mesh, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import form from "@omnicog/worlds/shared/luma-alder-cableway.json" with { type: 'json' }
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import form from "@merocosm/worlds/shared/luma-alder-cableway.json" with { type: 'json' }
 import { createAlderCanopy } from '../src/shared/survey-campus.js'
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { alderCabin, alderCableway, boardingClip, cableGuideAt, cablewayOrigin, cablewaySeconds, sampleCableway } from "@omnicog/worlds/ui/luma-alder-cableway"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { alderCabin, alderCableway, boardingClip, cableGuideAt, cablewayOrigin, cablewaySeconds, sampleCableway } from "@merocosm/worlds/ui/luma-alder-cableway"
 
 async function loadAsset(asset: typeof alderCabin | typeof alderCableway) {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[asset])

@@ -3,16 +3,16 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import tideFerry from "@omnicog/worlds/shared/luma-tide-ferry.json" with { type: 'json' }
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import tideFerry from "@merocosm/worlds/shared/luma-tide-ferry.json" with { type: 'json' }
 import { advancePedestrianRoute, ferryBoardingLimit, pedestrianFerryAt, planWalkwayRoutes,
-  samplePedestrianRoute, walkwayFerryPosition } from "@omnicog/worlds/shared/luma-pedestrian-route"
+  samplePedestrianRoute, walkwayFerryPosition } from "@merocosm/worlds/shared/luma-pedestrian-route"
 import { createTideFerry } from '../src/shared/survey-campus.js'
-import { makeWalkwaySnap } from "@omnicog/worlds/shared/luma-walkways"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { siteMountHeight, siteWaterCuts } from "@omnicog/worlds/ui/luma-site-layout"
-import { tideFerryAsset, tideFerryClip } from "@omnicog/worlds/ui/luma-tide-ferry"
-import type { WalkwayPreview } from "@omnicog/worlds/ui/luma-walkway-preview"
+import { makeWalkwaySnap } from "@merocosm/worlds/shared/luma-walkways"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { siteMountHeight, siteWaterCuts } from "@merocosm/worlds/ui/luma-site-layout"
+import { tideFerryAsset, tideFerryClip } from "@merocosm/worlds/ui/luma-tide-ferry"
+import type { WalkwayPreview } from "@merocosm/worlds/ui/luma-walkway-preview"
 
 const world = createTideFerry('Tide Ferry', 'tide-demo')
 const layouts = world.nodes[0].appearance!.sites!

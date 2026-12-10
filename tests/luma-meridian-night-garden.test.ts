@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, DynamicDrawUsage, Matrix4, PointLight, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
 import { createMeridianDeck } from '../src/shared/survey-campus.js'
-import { moonflowerClip, moonflowerPlanter, mothClip, nightGardenBeds, sampleMothFlight, silkMoth } from "@omnicog/worlds/ui/luma-night-garden"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { siteWalkwayBounds } from "@omnicog/worlds/ui/luma-site-layout"
+import { moonflowerClip, moonflowerPlanter, mothClip, nightGardenBeds, sampleMothFlight, silkMoth } from "@merocosm/worlds/ui/luma-night-garden"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { siteWalkwayBounds } from "@merocosm/worlds/ui/luma-site-layout"
 
 async function load(asset: typeof moonflowerPlanter | typeof silkMoth) {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[asset])

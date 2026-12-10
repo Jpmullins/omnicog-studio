@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState } from 'react'
-import { architectureModules, facadeSlots } from "@omnicog/worlds/shared/luma-architecture-kit"
-import type { ArchitectureModuleId, FacadeModuleReplacement, ModularFacadeId } from "@omnicog/worlds/shared/luma-architecture-kit"
-import { facadeFinishIds, facadeFinishes } from "@omnicog/worlds/shared/luma-facade-finishes"
-import type { FacadeFinish } from "@omnicog/worlds/shared/luma-facade-finishes"
-import { galleryEntries } from "@omnicog/worlds/shared/luma-gallery"
-import { LumaAssetPreview } from "@omnicog/worlds/ui/LumaAssetPreview"
-import { Modal } from "@omnicog/worlds/ui/Modal"
-import { loadModularFacadePreview } from "@omnicog/worlds/ui/organization-place-models"
+import { architectureModules, facadeSlots } from "@merocosm/worlds/shared/luma-architecture-kit"
+import type { ArchitectureModuleId, FacadeModuleReplacement, ModularFacadeId } from "@merocosm/worlds/shared/luma-architecture-kit"
+import { facadeFinishIds, facadeFinishes } from "@merocosm/worlds/shared/luma-facade-finishes"
+import type { FacadeFinish } from "@merocosm/worlds/shared/luma-facade-finishes"
+import { galleryEntries } from "@merocosm/worlds/shared/luma-gallery"
+import { LumaAssetPreview } from "@merocosm/worlds/ui/LumaAssetPreview"
+import { Modal } from "@merocosm/worlds/ui/Modal"
+import { loadModularFacadePreview } from "@merocosm/worlds/ui/organization-place-models"
 
 const defaultModules: readonly FacadeModuleReplacement[] = []
 const matches = (a: FacadeModuleReplacement, b: FacadeModuleReplacement) => a.column === b.column && a.level === b.level

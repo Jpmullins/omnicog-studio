@@ -10,7 +10,7 @@ import type { GameChecks, GameDraft, GameVerifier, WorldCommission, WorldWorkCom
 import type { Store } from './store.js'
 import type { Worlds } from './world.js'
 import type { Societies } from './society.js'
-import type { CharacterAssetId } from "@omnicog/worlds/shared/character-assets"
+import type { CharacterAssetId } from "@merocosm/worlds/shared/character-assets"
 
 const gitExec = promisify(execFile)
 const callsAllowed = 4
@@ -33,7 +33,7 @@ function idFor(id: string, use: string) {
 const xml = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 function reportFor(commit: string, hash: string, checks: GameChecks) {
   const results = checks.map(check => `<testcase classname="ChromiumPlaytest" name="${xml(check.name)}">${check.passed ? '' : '<failure>' + xml(check.detail) + '</failure>'}<system-out>${xml(check.detail)}</system-out></testcase>`).join('\n')
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<testsuites><testsuite name="Omnicog playtest" tests="${checks.length}" failures="${checks.filter(check => !check.passed).length}"><properties><property name="gameCommit" value="${commit}"/><property name="indexSha256" value="${hash}"/></properties>\n${results}\n</testsuite></testsuites>\n`
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<testsuites><testsuite name="Merocosm playtest" tests="${checks.length}" failures="${checks.filter(check => !check.passed).length}"><properties><property name="gameCommit" value="${commit}"/><property name="indexSha256" value="${hash}"/></properties>\n${results}\n</testsuite></testsuites>\n`
 }
 
 function gameHtml(game: GameDraft) {
@@ -66,7 +66,7 @@ export class WorldWork {
     for (const row of active) {
       const work: Commission = JSON.parse(String(row.data))
       work.status = 'interrupted'
-      this.save(work, 'work', 'Omnicog stopped before this commission finished. Continue from the saved checkpoint.')
+      this.save(work, 'work', 'Merocosm stopped before this commission finished. Continue from the saved checkpoint.')
     }
   }
 
@@ -116,7 +116,7 @@ export class WorldWork {
         .map(row => this.publicWork(JSON.parse(String(row.data)))) }
     }
     if (command.type === 'start') {
-      if (this.closing) throw new Error('Omnicog is closing.')
+      if (this.closing) throw new Error('Merocosm is closing.')
       const intent = hashJson(command), existing = this.starting.get(command.id)
       if (existing) {
         if (existing.intent !== intent) throw new Error('This commission ID already names different work.')
@@ -194,7 +194,7 @@ export class WorldWork {
     const previousIntent = db.prepare('SELECT hash FROM world_commission_intents WHERE id = ?').get(command.id)
     if (previousIntent && previousIntent.hash !== intent) throw new Error('This commission ID already names different work.')
     if (db.prepare('SELECT id FROM world_commissions WHERE id = ?').get(command.id)) return this.read(command.id)
-    if (!this.verify) throw new Error('Open Omnicog Desktop to build and verify a playable game.')
+    if (!this.verify) throw new Error('Open Merocosm Desktop to build and verify a playable game.')
     if (this.tasks.size + this.starting.size >= 2) throw new Error('Wait for an active commission to finish.')
     const provider = this.store.snapshot().providers.find(item => item.id === command.providerId)
     if (provider?.kind !== 'compatible' || provider.available === false) throw new Error('Choose an available OpenAI-compatible model for the studio and release review.')
@@ -280,7 +280,7 @@ export class WorldWork {
 
   private async recheck(work: Commission, input: Extract<WorldWorkCommand, { type: 'recheck' }>, signal: AbortSignal) {
     const verify = this.verify
-    if (!verify) throw new Error('Open Omnicog Desktop to run the browser checks.')
+    if (!verify) throw new Error('Open Merocosm Desktop to run the browser checks.')
     const html = await this.git(this.repo(work, 'game'), 'show', input.commit + ':index.html')
     signal.throwIfAborted()
     work.status = 'building'
@@ -332,7 +332,7 @@ export class WorldWork {
 
   private async git(directory: string, ...args: string[]) {
     const { stdout } = await gitExec('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgSign=false',
-      '-c', 'user.name=Omnicog', '-c', 'user.email=studio@omnicog.local', ...args],
+      '-c', 'user.name=Merocosm', '-c', 'user.email=studio@merocosm.local', ...args],
     { cwd: directory, timeout: 8000, maxBuffer: 260000, env: { PATH: process.env.PATH || '/usr/bin:/bin',
       HOME: process.env.HOME, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' } })
     return stdout
@@ -372,7 +372,7 @@ export class WorldWork {
 
   private async build(work: Commission, signal: AbortSignal) {
     work.status = 'building'
-    if (!this.verify) throw new Error('Open Omnicog Desktop to run the playtest.')
+    if (!this.verify) throw new Error('Open Merocosm Desktop to run the playtest.')
     while (work.attempts < attemptsAllowed) {
       signal.throwIfAborted()
       ++work.attempts
@@ -418,7 +418,7 @@ Last candidate feedback, if any: ${JSON.stringify(work.error ?? work.checks ?? n
     if (!work.report || !work.candidate || !work.candidateHash) throw new Error('A passing build and its report are required for release.')
     const existing = work.runId && this.societies.executionReceipt(work.worldId, 'decision', work.runId)
     const graph = this.authority(work)
-    const objective = `Review delivery of ${work.title} to ${work.from.name}. Git commit ${work.candidate}, index.html SHA-256 ${work.candidateHash}. The artifact is generated by Omnicog’s browser verifier. It must record the visible board, win, restart, and loss. Cite ${checkId} when supported. Approve only this tested release.`
+    const objective = `Review delivery of ${work.title} to ${work.from.name}. Git commit ${work.candidate}, index.html SHA-256 ${work.candidateHash}. The artifact is generated by Merocosm’s browser verifier. It must record the visible board, win, restart, and loss. Cite ${checkId} when supported. Approve only this tested release.`
     const checks = [{ id: checkId, kind: 'junit-tests', minimumExecuted: checkCount, maximumFailed: 0 }]
     work.status = 'reviewing'
     work.runId ??= idFor(work.id, 'release')

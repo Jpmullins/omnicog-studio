@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { ExternalLink, GitPullRequest } from 'lucide-react'
 import type { GitHubDraftContext, GitHubDraftInput, GitHubDraftPreview, GitHubDraftReceipt } from '../shared/git.js'
 import type { DesktopBridge } from '../shared/protocol.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 const errorText = (cause: unknown) => (cause as Error).message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '')
 

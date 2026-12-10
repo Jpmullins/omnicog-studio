@@ -317,7 +317,7 @@ export async function generateMetered(provider: Provider, key: string | undefine
     }
   }
   const schemaFormat = input.jsonSchema && (input.jsonSchemaFormat === 'response_format'
-    ? { response_format: { type: 'json_schema', json_schema: { name: 'omnicog_output', schema: input.jsonSchema, strict: true } } }
+    ? { response_format: { type: 'json_schema', json_schema: { name: 'merocosm_output', schema: input.jsonSchema, strict: true } } }
     : { structured_outputs: { json: input.jsonSchema } })
   const result = chatMetered.parse(await send('/chat/completions', {
     model: provider.model, messages: [{ role: 'system', content: input.system }, { role: 'user', content: input.prompt }],
@@ -346,7 +346,7 @@ export async function generateMetered(provider: Provider, key: string | undefine
 
 export async function generateResponseObject(provider: Provider, key: string | undefined, prompt: string, schema: object, signal: AbortSignal): Promise<string> {
   validateKey(provider, key)
-  const format = { type: 'json_schema', name: 'omnicog_coding_report', schema, strict: true }
+  const format = { type: 'json_schema', name: 'merocosm_coding_report', schema, strict: true }
   if (provider.kind === 'openai-plan') {
     if (!key) throw new Error('Reconnect this ChatGPT account in Connections.')
     return planResponse(provider.model, key, prompt, signal, format)

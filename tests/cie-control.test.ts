@@ -42,10 +42,10 @@ const plan = {
 }
 
 test('The institution web app enables same-origin control without exposing the API or other files', async t => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-control-web-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-control-web-'))
   const webDirectory = join(directory, 'dist')
   await mkdir(join(webDirectory, 'assets'), { recursive: true })
-  await writeFile(join(webDirectory, 'index.html'), '<html><head></head><body>Omnicog</body></html>')
+  await writeFile(join(webDirectory, 'index.html'), '<html><head></head><body>Merocosm</body></html>')
   await writeFile(join(webDirectory, 'assets', 'index.js'), 'export {};')
   await writeFile(join(webDirectory, 'other.txt'), 'Private file')
   const routes = controlRoutesSchema.parse([{ id: 'local', kind: 'compatible', endpoint: 'http://127.0.0.1:1/v1',
@@ -60,7 +60,7 @@ test('The institution web app enables same-origin control without exposing the A
 
   const home = await fetch(web.url)
   assert.equal(home.status, 200)
-  assert.match(await home.text(), /name="omnicog-institution-service" content="same-origin"/)
+  assert.match(await home.text(), /name="merocosm-institution-service" content="same-origin"/)
   assert.equal((await fetch(web.url + '/assets/index.js')).status, 200)
   assert.equal((await fetch(web.url + '/other.txt')).status, 401)
   assert.equal((await fetch(web.url + '/v1/runs')).status, 401)
@@ -99,7 +99,7 @@ test('A replacement control plane fences a late inference from its former owner'
   await new Promise<void>(resolve => model.listen(0, '127.0.0.1', resolve))
   const bind = model.address()
   assert.ok(bind && typeof bind !== 'string')
-  const dir = await mkdtemp(join(tmpdir(), 'omnicog-control-takeover-'))
+  const dir = await mkdtemp(join(tmpdir(), 'merocosm-control-takeover-'))
   const settings = { path: join(dir, 'runs.sqlite'), token, port: 0, workers: 1, credentials: {},
     routes: controlRoutesSchema.parse([{ id: 'local', kind: 'compatible', endpoint: 'http://127.0.0.1:' + bind.port + '/v1',
       inputMicrosPerMillion: 0, outputMicrosPerMillion: 0, maxInputTokens: 4096, maxOutputTokens: 256 }]),
@@ -211,7 +211,7 @@ test('Signed cross-run calibration pauses matched admissions and survives a back
   assert.ok(bind && typeof bind !== 'string')
   const routes = controlRoutesSchema.parse([{ id: 'local', kind: 'compatible', endpoint: 'http://127.0.0.1:' + bind.port + '/v1',
     inputMicrosPerMillion: 0, outputMicrosPerMillion: 0, maxInputTokens: 4096, maxOutputTokens: 256 }])
-  const dir = await mkdtemp(join(tmpdir(), 'omnicog-control-calibration-'))
+  const dir = await mkdtemp(join(tmpdir(), 'merocosm-control-calibration-'))
   const auditor = generateKeyPairSync('ed25519')
   const decisionSigner = generateKeyPairSync('ed25519')
   const foreignSigner = generateKeyPairSync('ed25519')
@@ -222,11 +222,11 @@ test('Signed cross-run calibration pauses matched admissions and survives a back
     minimumIncreaseBasisPoints: 1000, onDrift: 'pause' }] })
   const settings = { path: join(dir, 'service.sqlite'), routes, calibration, signer: decisionSigner.privateKey,
     token, port: 0, workers: 1, credentials: {
-      OMNICOG_CIE_OPERATOR_CALIBRATION_READER: 'calibration-reader-credential-for-fixture',
-      OMNICOG_CIE_OPERATOR_CALIBRATION_OTHER: 'different-organization-credential-fixture',
+      MEROCOSM_CIE_OPERATOR_CALIBRATION_READER: 'calibration-reader-credential-for-fixture',
+      MEROCOSM_CIE_OPERATOR_CALIBRATION_OTHER: 'different-organization-credential-fixture',
     }, grants: controlGrantsSchema.parse({ version: 1, operators: [
-      { id: 'local-reader', organization: plan.spec.id, credentialEnv: 'OMNICOG_CIE_OPERATOR_CALIBRATION_READER', permissions: ['read'] },
-      { id: 'other-reader', organization: 'other', credentialEnv: 'OMNICOG_CIE_OPERATOR_CALIBRATION_OTHER', permissions: ['read'] },
+      { id: 'local-reader', organization: plan.spec.id, credentialEnv: 'MEROCOSM_CIE_OPERATOR_CALIBRATION_READER', permissions: ['read'] },
+      { id: 'other-reader', organization: 'other', credentialEnv: 'MEROCOSM_CIE_OPERATOR_CALIBRATION_OTHER', permissions: ['read'] },
     ] }) }
   let service = await startOrganizationControl(settings)
   t.after(async () => { await service.close(); await rm(dir, { recursive: true, force: true }) })
@@ -248,8 +248,8 @@ test('Signed cross-run calibration pauses matched admissions and survives a back
   const path = '/v1/calibration/release-audit'
   const status = await get(path)
   assert.equal(status.state, 'collecting')
-  assert.equal((await call(path, {}, settings.credentials.OMNICOG_CIE_OPERATOR_CALIBRATION_READER)).status, 200)
-  assert.equal((await call(path, {}, settings.credentials.OMNICOG_CIE_OPERATOR_CALIBRATION_OTHER)).status, 404)
+  assert.equal((await call(path, {}, settings.credentials.MEROCOSM_CIE_OPERATOR_CALIBRATION_READER)).status, 200)
+  assert.equal((await call(path, {}, settings.credentials.MEROCOSM_CIE_OPERATOR_CALIBRATION_OTHER)).status, 404)
   const audit = (payload: unknown, key = auditor.privateKey, credential = token) => call(path + '/audits', {
     method: 'POST', body: JSON.stringify(signCalibrationAudit(payload, key)), headers: { 'content-type': 'application/json' },
   }, credential)
@@ -267,7 +267,7 @@ test('Signed cross-run calibration pauses matched admissions and survives a back
   const [first, second, third, fourth, fifth] = payloads
   assert.equal((await audit(first, foreignSigner.privateKey)).status, 409)
   assert.equal((await audit({ ...first, head: '0'.repeat(64) })).status, 409)
-  assert.equal((await audit(first, auditor.privateKey, settings.credentials.OMNICOG_CIE_OPERATOR_CALIBRATION_READER)).status, 403)
+  assert.equal((await audit(first, auditor.privateKey, settings.credentials.MEROCOSM_CIE_OPERATOR_CALIBRATION_READER)).status, 403)
   const registered = await (await audit(first)).json()
   assert.equal(registered.audit.ordinal, 1)
   assert.deepEqual(await (await audit(first)).json(), registered)
@@ -349,13 +349,13 @@ test('An online backup restores the in-flight journal and the queued run’s pin
   assert.ok(bind && typeof bind !== 'string')
   const routes = controlRoutesSchema.parse([{ id: 'local', kind: 'compatible', endpoint: 'http://127.0.0.1:' + bind.port + '/v1',
     inputMicrosPerMillion: 0, outputMicrosPerMillion: 0, maxInputTokens: 4096, maxOutputTokens: 256 }])
-  const dir = await mkdtemp(join(tmpdir(), 'omnicog-control-memory-'))
+  const dir = await mkdtemp(join(tmpdir(), 'merocosm-control-memory-'))
   const memoryPath = join(dir, 'memory.sqlite')
   const submitToken = 'submit-only-token-that-is-long-enough'
   const grants = controlGrantsSchema.parse({ version: 1, operators: [{ id: 'submitter', organization: plan.spec.id,
-    credentialEnv: 'OMNICOG_CIE_OPERATOR_SUBMIT', permissions: ['submit'] }] })
+    credentialEnv: 'MEROCOSM_CIE_OPERATOR_SUBMIT', permissions: ['submit'] }] })
   const settings = { path: join(dir, 'service.sqlite'), memoryPath, routes, grants,
-    credentials: { OMNICOG_CIE_OPERATOR_SUBMIT: submitToken }, token, workers: 1, port: 0 }
+    credentials: { MEROCOSM_CIE_OPERATOR_SUBMIT: submitToken }, token, workers: 1, port: 0 }
   let service = await startOrganizationControl(settings)
   t.after(async () => { await service.close(); await rm(dir, { recursive: true, force: true }) })
   const authorization = 'Bearer ' + token
@@ -497,21 +497,21 @@ test('The control API authenticates, deduplicates, signs decisions, and preserve
   assert.ok(bind && typeof bind !== 'string')
   const routes = controlRoutesSchema.parse([{ id: 'local', kind: 'compatible', endpoint: 'http://127.0.0.1:' + bind.port + '/v1',
     inputMicrosPerMillion: 0, outputMicrosPerMillion: 0, maxInputTokens: 4096, maxOutputTokens: 256 }])
-  const dir = await mkdtemp(join(tmpdir(), 'omnicog-org-service-'))
+  const dir = await mkdtemp(join(tmpdir(), 'merocosm-org-service-'))
   const { privateKey, publicKey } = generateKeyPairSync('ed25519')
   const namedTokens = {
-    OMNICOG_CIE_OPERATOR_VIEWER: 'viewer-token-with-at-least-thirty-two-characters',
-    OMNICOG_CIE_OPERATOR_OTHER: 'other-token-with-at-least-thirty-two-characters',
-    OMNICOG_CIE_OPERATOR_JUDGE: 'judge-token-with-at-least-thirty-two-characters',
+    MEROCOSM_CIE_OPERATOR_VIEWER: 'viewer-token-with-at-least-thirty-two-characters',
+    MEROCOSM_CIE_OPERATOR_OTHER: 'other-token-with-at-least-thirty-two-characters',
+    MEROCOSM_CIE_OPERATOR_JUDGE: 'judge-token-with-at-least-thirty-two-characters',
   }
   const grants = controlGrantsSchema.parse({ version: 1, operators: [
-    { id: 'viewer', organization: 'research', credentialEnv: 'OMNICOG_CIE_OPERATOR_VIEWER', permissions: ['read'] },
-    { id: 'other-operator', organization: 'other', credentialEnv: 'OMNICOG_CIE_OPERATOR_OTHER', permissions: ['read', 'submit', 'operate'] },
-    { id: 'judge', organization: 'research', credentialEnv: 'OMNICOG_CIE_OPERATOR_JUDGE', permissions: ['read', 'rule', 'certify'] },
+    { id: 'viewer', organization: 'research', credentialEnv: 'MEROCOSM_CIE_OPERATOR_VIEWER', permissions: ['read'] },
+    { id: 'other-operator', organization: 'other', credentialEnv: 'MEROCOSM_CIE_OPERATOR_OTHER', permissions: ['read', 'submit', 'operate'] },
+    { id: 'judge', organization: 'research', credentialEnv: 'MEROCOSM_CIE_OPERATOR_JUDGE', permissions: ['read', 'rule', 'certify'] },
   ] })
   const settings = { path: join(dir, 'service.sqlite'), routes, credentials: namedTokens, grants, token, workers: 1, port: 0, signer: privateKey }
   await assert.rejects(startOrganizationControl({ ...settings,
-    credentials: { ...namedTokens, OMNICOG_CIE_OPERATOR_VIEWER: token },
+    credentials: { ...namedTokens, MEROCOSM_CIE_OPERATOR_VIEWER: token },
   }), /distinct credentials/)
   let service = await startOrganizationControl(settings)
   t.after(async () => { await service.close(); await rm(dir, { recursive: true, force: true }) })
@@ -622,15 +622,15 @@ test('The control API authenticates, deduplicates, signs decisions, and preserve
   assert.equal(observationAt(observation, guidedEvent.at - 1).institution?.steering?.length, 0)
   assert.equal(observationAt(observation, guidedEvent.at).institution?.steering?.[0].guidance, steering.guidance)
   const trace = JSON.stringify(exportInstitutionTrace(guidedRecords, resumed.head))
-  assert.match(trace, /omnicog\.run\.steered/)
+  assert.match(trace, /merocosm\.run\.steered/)
   assert.ok(!trace.includes(steering.guidance))
   const recoveryPath = '/v1/runs/' + pause.id + '/recovery?withinMs=60000&head='
-  const recovered = await fetch(service.url + recoveryPath + resumed.head, { headers: named('OMNICOG_CIE_OPERATOR_VIEWER') })
+  const recovered = await fetch(service.url + recoveryPath + resumed.head, { headers: named('MEROCOSM_CIE_OPERATOR_VIEWER') })
   assert.equal(recovered.status, 200)
   const recovery = await recovered.json()
   assert.deepEqual(recovery.counts, { met: 1, missed: 0, pending: 0 })
   assert.equal(recovery.interruptions[0].phase, 'draft')
-  assert.equal((await fetch(service.url + recoveryPath + resumed.head, { headers: named('OMNICOG_CIE_OPERATOR_OTHER') })).status, 404)
+  assert.equal((await fetch(service.url + recoveryPath + resumed.head, { headers: named('MEROCOSM_CIE_OPERATOR_OTHER') })).status, 404)
   assert.equal((await fetch(service.url + recoveryPath + paused.head, { headers: auth })).status, 409)
   const boundary = guidedRecords.find(record => record.event.type === 'phase.closed')!
   const captured = replayJournal(guidedRecords.slice(0, boundary.sequence), boundary.hash).state
@@ -735,9 +735,9 @@ test('The control API authenticates, deduplicates, signs decisions, and preserve
     }
   }
 
-  const viewer = named('OMNICOG_CIE_OPERATOR_VIEWER')
-  const other = named('OMNICOG_CIE_OPERATOR_OTHER')
-  const judge = named('OMNICOG_CIE_OPERATOR_JUDGE')
+  const viewer = named('MEROCOSM_CIE_OPERATOR_VIEWER')
+  const other = named('MEROCOSM_CIE_OPERATOR_OTHER')
+  const judge = named('MEROCOSM_CIE_OPERATOR_JUDGE')
   const endpoint = (path: string, headers: Record<string, string>, options?: RequestInit) => fetch(service.url + path, { ...options, headers })
   assert.equal((await endpoint('/v1/health', viewer)).status, 403)
   assert.equal((await endpoint('/v1/runs/' + id + '/events', viewer)).status, 200)
@@ -762,7 +762,7 @@ test('The control API authenticates, deduplicates, signs decisions, and preserve
   assert.equal(allowedList.next, null)
   const reader = new InstitutionControl()
   t.after(() => reader.disconnect())
-  const connection = await reader.command({ type: 'connect', port: Number(new URL(service.url).port), token: namedTokens.OMNICOG_CIE_OPERATOR_VIEWER })
+  const connection = await reader.command({ type: 'connect', port: Number(new URL(service.url).port), token: namedTokens.MEROCOSM_CIE_OPERATOR_VIEWER })
   assert.equal(connection.page?.operator, 'viewer')
   assert.deepEqual(connection.page?.permissions, ['read'])
   assert.ok(connection.page?.runs.every(run => run.id !== otherRun.id))

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "sourceFrame": "aligned stable Web Platform Tests runs from 2026-11-30",
-  "selectionSeed": "omnicog-wpt-handoff-2026-12-03-v1",
+  "selectionSeed": "merocosm-wpt-handoff-2026-12-03-v1",
   "verifiedComparisonPlanSha256": "4e71185da0a637259cec7825f2ef87e04f66a98d9e15ae63a81503fdc9be3ce8",
   "expectedFamilies": 8,
   "calibrationFamilies": 2,

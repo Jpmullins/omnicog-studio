@@ -5,7 +5,7 @@ import type { SwarmBranch } from '../shared/git.js'
 import { codingRuntimeNames } from "../shared/coding.js"
 import { download } from './Editor.js'
 import { Status } from './Swarm.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 export function CodeChanges({ run, command, git, openRepositories }: {
   run: Run; command: (value: Command) => Promise<Result>; git?: DesktopBridge['git']; openRepositories: () => void;
@@ -90,7 +90,7 @@ export function CodeChanges({ run, command, git, openRepositories }: {
       {state.coding?.events.length ? <ol className="coding-events">{state.coding.events.map((event, index) => <li key={event.at + '-' + index}>
         <time dateTime={event.at}>{new Date(event.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</time>
         {event.kind === 'command' ? <code>{event.text}</code> : <span>{event.text}</span>}
-        {event.exitCode !== undefined && <small className={event.exitCode ? 'failed' : ''}>{event.executor === 'omnicog' && 'Omnicog · '}Exit {event.exitCode}</small>}
+        {event.exitCode !== undefined && <small className={event.exitCode ? 'failed' : ''}>{event.executor === 'merocosm' && 'Merocosm · '}Exit {event.exitCode}</small>}
         {event.output && (event.output.stdout || event.output.stderr) && <details className="coding-command-output">
           <summary>Command output</summary>
           {event.output.truncated && <small>Showing up to the last 6,000 characters from each stream.</small>}

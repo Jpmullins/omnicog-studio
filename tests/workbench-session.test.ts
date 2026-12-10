@@ -48,7 +48,7 @@ test('The recording library applies the file byte limit', t => {
 })
 
 test('A full desktop restart restores local replay and archive bytes and drops process-local panels', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'omnicog-workbench-'))
+  const directory = mkdtempSync(join(tmpdir(), 'merocosm-workbench-'))
   const path = join(directory, 'workbench.sqlite')
   const native = new WorkbenchSession(path)
   try {

@@ -1,14 +1,14 @@
 import { z } from 'zod'
-import { generatedScenePlan,generatedLightingGuide,generatedMotionLinkGuide,generatedRouteGuide,generatedShapeGuide,generatedSlideGuide,realizeGeneratedScene } from "@omnicog/worlds/shared/generated-scene"
-import { artifactDisplayGuide } from "@omnicog/worlds/shared/world-artifact"
-import { artifactReadingGuide } from "@omnicog/worlds/shared/world-readings"
+import { generatedScenePlan,generatedLightingGuide,generatedMotionLinkGuide,generatedRouteGuide,generatedShapeGuide,generatedSlideGuide,realizeGeneratedScene } from "@merocosm/worlds/shared/generated-scene"
+import { artifactDisplayGuide } from "@merocosm/worlds/shared/world-artifact"
+import { artifactReadingGuide } from "@merocosm/worlds/shared/world-readings"
 import { modelJson } from "./providers.js"
 
 const outputSchema = z.toJSONSchema(generatedScenePlan,{ target:'draft-7',io:'input',reused:'ref' })
 
 export async function planGeneratedScene(name:string,request:string,brief:string,reply:(prompt:string,schema:object)=>Promise<string>,signal:AbortSignal) {
   const prompt = [
-    'You design original 3D outdoor worlds in Omnicog. You also design original 3D interiors. Return one complete generated scene as JSON. The app creates the meshes, surfaces, joints and panels directly from the returned design.',
+    'You design original 3D outdoor worlds in Merocosm. You also design original 3D interiors. Return one complete generated scene as JSON. The app creates the meshes, surfaces, joints and panels directly from the returned design.',
     'The scene has version 1, landscape garden/city/bare, optional weather clear/rain, optional lighting daylight/golden-hour/blue-hour/cycle, a designs array and an objects array. Use the requested number of objects if specified. Otherwise use a coordinated set of scene pieces with one or more focal points, connected paths, planting and breathing room. Use ceramic, glass, timber and warm metal when those materials fit the request.',
     'Each entry in designs has an id and a design. Each object has its own id and a designId matching one entry in designs, placement x and z in meters, optional rotation in quarter turns and optional elevation. Put a repeated piece such as a lantern or planter in designs once and place it at multiple positions with distinct object IDs. Keep each placement at an intentional position and leave clear walking routes.',
     'For an indoor studio, lab, workshop or other room use layout:"room". The room has a floor deck and a panoramic back wall at negative Z. The usable floor spans -4.5 to 4.5 meters on X and Z; furniture and its full motion path must fit within it. Author furnishings and equipment at room scale with a clear aisle and keep controls accessible from the open side at positive Z. Include light, trim, and other materials appropriate to the requested room. Set includePreset:true only when the user wants furnished LUMA defaults alongside the new designs; otherwise the room starts with the shell and your objects.',

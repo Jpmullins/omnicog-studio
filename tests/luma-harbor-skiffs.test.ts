@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Euler, Mesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import saltglass from "@omnicog/worlds/shared/luma-saltglass.json" with { type: 'json' }
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
+import { lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import saltglass from "@merocosm/worlds/shared/luma-saltglass.json" with { type: 'json' }
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
 import { createSaltglassReach } from '../src/shared/survey-campus.js'
-import { harborDock, harborSkiff, harborSkiffRoutes, harborWaterHeight, sampleSkiffRun, skiffLapSeconds } from "@omnicog/worlds/ui/luma-harbor-skiffs"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { harborDock, harborSkiff, harborSkiffRoutes, harborWaterHeight, sampleSkiffRun, skiffLapSeconds } from "@merocosm/worlds/ui/luma-harbor-skiffs"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 const layouts = createSaltglassReach('Saltglass', 'test-skiff').nodes[0].appearance!.sites!
 const inlet = layouts[0].items.find(item => item.asset === 'luma/saltglass-inlet')!

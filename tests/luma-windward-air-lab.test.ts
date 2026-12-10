@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import { roomFurnishingCatalog } from "@omnicog/worlds/shared/room-furnishing-catalog"
+import { lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import { roomFurnishingCatalog } from "@merocosm/worlds/shared/room-furnishing-catalog"
 import { createWindwardStation } from '../src/shared/survey-campus.js'
-import { lumaRoomLayout, roomLayoutForPlace } from "@omnicog/worlds/ui/luma-room-layout"
-import { makeLumaRoomWork } from "@omnicog/worlds/ui/luma-room-work"
-import { templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { lumaRoomLayout, roomLayoutForPlace } from "@merocosm/worlds/ui/luma-room-layout"
+import { makeLumaRoomWork } from "@merocosm/worlds/ui/luma-room-work"
+import { templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 const chamber = 'luma/windward-filter-chamber'
 const recorder = 'luma/windward-profile-recorder'

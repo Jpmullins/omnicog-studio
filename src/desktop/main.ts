@@ -57,7 +57,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: appScheme, privileges: { standar
 
 const uiPath = fileURLToPath(new URL('../../../dist/index.html', import.meta.url))
 const directory = dataDirectory()
-const socket = join(directory, 'omnicog.sock')
+const socket = join(directory, 'merocosm.sock')
 const daemon = <T,>(path: string, payload?: unknown, timeoutMs?: number) => call<T>(path, payload, socket, timeoutMs)
 const vault = new Vault(join(directory, 'credentials.json'))
 const tunnels = new Tunnels()
@@ -111,7 +111,7 @@ const mcpApps = new McpApps(async ({ server, url, name, args, app: appTool, swar
   return result.response === 1
 }, url => shell.openExternal(url), {
   store: new McpConnectionStore(join(directory, 'mcp-connections.json'), vault),
-  changed: servers => { if (window && !window.isDestroyed()) window.webContents.send('omnicog:mcp-apps-state', servers) },
+  changed: servers => { if (window && !window.isDestroyed()) window.webContents.send('merocosm:mcp-apps-state', servers) },
 }, async ({ service, message, question, choices, signal }) => {
   if (!window || signal.aborted) return
   const decline = choices.findIndex(choice => choice.id === 'DENY_ONCE')
@@ -129,14 +129,14 @@ const gameBrowser = new GameBrowser()
 
 function fromApp(event: IpcMainInvokeEvent): void {
   if (event.sender !== window?.webContents || event.senderFrame?.url !== pathToFileURL(uiPath).href) {
-    throw new Error('This request did not come from the Omnicog interface.')
+    throw new Error('This request did not come from the Merocosm interface.')
   }
 }
 
 async function startDaemon() {
   await mkdir(directory, { recursive: true, mode: 0o700 })
   worker = spawn(process.execPath, [fileURLToPath(new URL('../daemon/server.js', import.meta.url))], {
-    env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', OMNICOG_DATA_DIR: directory },
+    env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', MEROCOSM_DATA_DIR: directory },
     stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
   })
   const child = worker
@@ -149,7 +149,7 @@ async function startDaemon() {
     if (message && typeof message === 'object' && 'type' in message) {
       if (message.type === 'runtime-ready') return
       if (message.type === 'state-changed') {
-        if (window && !window.isDestroyed()) window.webContents.send('omnicog:state')
+        if (window && !window.isDestroyed()) window.webContents.send('merocosm:state')
         return
       }
     }
@@ -258,7 +258,7 @@ async function connectWorker(config: WorkerConfig, token: string, signal?: Abort
 }
 
 async function launchSshWorker(id: string, launch: SshWorkerLaunch, attempt: string, enteredKey?: string): Promise<Result> {
-  if (quitting) throw new Error('Omnicog is closing.')
+  if (quitting) throw new Error('Merocosm is closing.')
   if (remoteWorkerStarts.has(attempt) || [...remoteWorkerStarts.values()].some(start => start.id === id)) {
     throw new Error('This SSH worker is already starting.')
   }
@@ -332,7 +332,7 @@ function recoverWorkspace(view: BrowserWindow, recovery: { lastReload: number })
     }
     asking = true
     void dialog.showMessageBox(view, {
-      type: 'error', title: 'Restore Omnicog workspace', message: 'The workspace display stopped.',
+      type: 'error', title: 'Restore Merocosm workspace', message: 'The workspace display stopped.',
       detail: 'Reload the workspace to reconnect to the local swarm runtime.',
       buttons: ['Reload workspace', 'Close window'], defaultId: 0, cancelId: 1, noLink: true,
     }).then(answer => {
@@ -367,7 +367,7 @@ function openWindow(previous?: BrowserWindow, recovery = { lastReload: -Infinity
   const wasFullScreen = previous?.isFullScreen()
   const view = new BrowserWindow({
     width: 1440, height: 960, minWidth: 900, minHeight: 650, backgroundColor: '#f7f8f4',
-    ...previous?.getNormalBounds(), title: 'Omnicog',
+    ...previous?.getNormalBounds(), title: 'Merocosm',
     webPreferences: {
       sandbox: true, contextIsolation: true, nodeIntegration: false,
       preload: fileURLToPath(new URL('./preload.cjs', import.meta.url)),
@@ -421,7 +421,7 @@ async function exportPlugin(grant: SwarmViewGrant): Promise<{ directory?: string
     if (grant.workspaceId && !snapshot.workspaces.some(view => view.id === grant.workspaceId)) throw new Error('Choose an available saved view.')
   }
   const choice = await dialog.showOpenDialog(window, {
-    title: 'Choose where to save the Omnicog marketplace', properties: ['openDirectory', 'createDirectory'],
+    title: 'Choose where to save the Merocosm marketplace', properties: ['openDirectory', 'createDirectory'],
   })
   if (choice.canceled || !choice.filePaths[0]) return {}
   const appImage = process.platform === 'linux' && process.env.APPIMAGE && isAbsolute(process.env.APPIMAGE)
@@ -435,17 +435,17 @@ async function exportPlugin(grant: SwarmViewGrant): Promise<{ directory?: string
   return { directory: exported.directory }
 }
 
-if (process.argv.includes('--omnicog-mcp')) {
+if (process.argv.includes('--merocosm-mcp')) {
   void import('../daemon/mcp.js').then(({ runMcp }) => runMcp(() => app.exit())).catch(error => {
     console.error((error as Error).message)
     app.exit(1)
   })
 } else if (app.isPackaged && app.commandLine.hasSwitch('no-sandbox')) {
   const message = process.env.APPIMAGE
-    ? 'Omnicog requires Chromium’s sandbox. On Ubuntu or Debian, install the Omnicog Debian package. On other Linux distributions, use the AppImage in a session that supports the Chromium sandbox.'
-    : 'Omnicog requires Chromium’s sandbox. Start Omnicog with its standard launcher.'
+    ? 'Merocosm requires Chromium’s sandbox. On Ubuntu or Debian, install the Merocosm Debian package. On other Linux distributions, use the AppImage in a session that supports the Chromium sandbox.'
+    : 'Merocosm requires Chromium’s sandbox. Start Merocosm with its standard launcher.'
   console.error(message)
-  dialog.showErrorBox('Could not open Omnicog', message)
+  dialog.showErrorBox('Could not open Merocosm', message)
   app.exit(1)
 } else if (!app.requestSingleInstanceLock()) {
   app.quit()
@@ -454,41 +454,41 @@ if (process.argv.includes('--omnicog-mcp')) {
     if (window?.isMinimized()) window.restore()
     window?.focus()
   })
-  ipcMain.handle('omnicog:snapshot', event => {
+  ipcMain.handle('merocosm:snapshot', event => {
     fromApp(event)
     return daemon<Snapshot>('/snapshot')
   })
-  ipcMain.handle('omnicog:workbench', (event, command: unknown) => {
+  ipcMain.handle('merocosm:workbench', (event, command: unknown) => {
     fromApp(event)
     return workbench.command(command)
   })
-  ipcMain.handle('omnicog:institution-control', (event, command: unknown) => {
+  ipcMain.handle('merocosm:institution-control', (event, command: unknown) => {
     fromApp(event)
     return institutionControl.command(command)
   })
-  ipcMain.handle('omnicog:observe', (event, command: unknown) => {
+  ipcMain.handle('merocosm:observe', (event, command: unknown) => {
     fromApp(event)
     return observation.command(observerCommandSchema.parse(command))
   })
-  ipcMain.handle('omnicog:audit-review', (event, value: unknown) => { fromApp(event);return auditReviews.command(value) })
-  ipcMain.handle('omnicog:society', (event, value: unknown) => {
+  ipcMain.handle('merocosm:audit-review', (event, value: unknown) => { fromApp(event);return auditReviews.command(value) })
+  ipcMain.handle('merocosm:society', (event, value: unknown) => {
     fromApp(event)
     const command = societyCommand.parse(value)
     return daemon<SocietyResult>(['inspectAdaptive', 'configureAdaptive', 'disableAdaptive'].includes(command.type) ? '/society-adaptive' : '/society', command)
   })
-  ipcMain.handle('omnicog:assistant', (event, value: unknown) => {
+  ipcMain.handle('merocosm:assistant', (event, value: unknown) => {
     fromApp(event)
     return daemon<AssistantResult>('/assistant', assistantCommand.parse(value))
   })
-  ipcMain.handle('omnicog:world', (event, value: unknown) => {
+  ipcMain.handle('merocosm:world', (event, value: unknown) => {
     fromApp(event)
     return daemon<WorldResult>('/world', worldCommand.parse(value))
   })
-  ipcMain.handle('omnicog:world-evolution', (event, value: unknown) => {
+  ipcMain.handle('merocosm:world-evolution', (event, value: unknown) => {
     fromApp(event)
     return call('/world-evolution', worldEvolutionCommand.parse(value))
   })
-  ipcMain.handle('omnicog:world-work', async (event, value: unknown) => {
+  ipcMain.handle('merocosm:world-work', async (event, value: unknown) => {
     fromApp(event)
     const command = worldWorkCommand.parse(value)
     const result = await daemon<WorldWorkResult>('/world-work', command)
@@ -498,26 +498,26 @@ if (process.argv.includes('--omnicog-mcp')) {
     }
     return result
   })
-  ipcMain.handle('omnicog:mcp-apps', (event, command: unknown) => {
+  ipcMain.handle('merocosm:mcp-apps', (event, command: unknown) => {
     fromApp(event)
     return mcpApps.command(appCommandSchema.parse(command))
   })
-  ipcMain.handle('omnicog:mcp-share', (event, value: unknown) => {
+  ipcMain.handle('merocosm:mcp-share', (event, value: unknown) => {
     fromApp(event)
     return daemon<{ connection?: McpShareConnection }>('/mcp-share', mcpShareCommand.parse(value))
   })
-  ipcMain.handle('omnicog:ag-ui', (event, value: unknown) => {
+  ipcMain.handle('merocosm:ag-ui', (event, value: unknown) => {
     fromApp(event)
     return daemon<{ connection?: AgUiConnection }>('/ag-ui-connection', agUiCommandSchema.parse(value))
   })
-  ipcMain.handle('omnicog:choose-coding-repository', async event => {
+  ipcMain.handle('merocosm:choose-coding-repository', async event => {
     fromApp(event)
     if (!window) return undefined
     const selected = await dialog.showOpenDialog(window, { title: 'Choose a Git repository for the swarm', properties: ['openDirectory'] })
     if (selected.canceled || !selected.filePaths[0]) return undefined
     return daemon<SelectedRepository>('/inspect-repository', { directory: selected.filePaths[0] })
   })
-  ipcMain.handle('omnicog:command', async (event, value: unknown, researchTab?: unknown) => {
+  ipcMain.handle('merocosm:command', async (event, value: unknown, researchTab?: unknown) => {
     fromApp(event)
     const command = commandSchema.parse(value)
     if (command.type === 'removeWorker' && [...remoteWorkerStarts.values()].some(start => start.id === command.id)) {
@@ -582,19 +582,19 @@ if (process.argv.includes('--omnicog-mcp')) {
     }
     return result
   })
-  ipcMain.handle('omnicog:connect', async (event, value: unknown, secret: unknown) => {
+  ipcMain.handle('merocosm:connect', async (event, value: unknown, secret: unknown) => {
     fromApp(event)
     const provider = providerSchema.parse(value)
     if (provider.kind === 'openai-plan') throw new Error('Use Continue with ChatGPT for a plan connection.')
     if (typeof secret !== 'string' || secret.length > 8192) throw new Error('Enter a valid API key.')
     return saveApiProvider(provider, secret.trim())
   })
-  ipcMain.handle('omnicog:ssh-model-endpoints', (event, host: unknown) => { fromApp(event); if (typeof host !== 'string') throw new Error('Choose an SSH host.'); return sshModelDiscovery.find(host) })
-  ipcMain.handle('omnicog:provider-models', (event, value: unknown, secret: unknown) => {
+  ipcMain.handle('merocosm:ssh-model-endpoints', (event, host: unknown) => { fromApp(event); if (typeof host !== 'string') throw new Error('Choose an SSH host.'); return sshModelDiscovery.find(host) })
+  ipcMain.handle('merocosm:provider-models', (event, value: unknown, secret: unknown) => {
     fromApp(event)
     return loadModelCatalog(providerRouteSchema.parse(value), providerCatalogKeySchema.parse(secret))
   })
-  ipcMain.handle('omnicog:saved-provider', async (event, value: unknown): Promise<SavedProviderResult> => {
+  ipcMain.handle('merocosm:saved-provider', async (event, value: unknown): Promise<SavedProviderResult> => {
     fromApp(event)
     const command = savedProviderCommandSchema.parse(value)
     const source = await daemon<Provider>('/provider-profile', { id: command.id })
@@ -610,7 +610,7 @@ if (process.argv.includes('--omnicog-mcp')) {
     return { ...await saveApiProvider({ ...source, id: providerId, name, model: command.model,
       thinking: command.thinking === 'default' ? undefined : command.thinking ?? source.thinking }, key), providerId }
   })
-  ipcMain.handle('omnicog:connect-worker', async (event, value: unknown, secret: unknown) => {
+  ipcMain.handle('merocosm:connect-worker', async (event, value: unknown, secret: unknown) => {
     fromApp(event)
     const config = workerSchema.parse(value)
     if (config.launch || remoteWorkers.has(config.id)) throw new Error('Reconnect this worker through Start over SSH.')
@@ -621,7 +621,7 @@ if (process.argv.includes('--omnicog-mcp')) {
     const saved = await vault.update('worker:' + config.id, token)
     return { ...result, message: saved ? result.message : 'Worker connected for this session. The system keyring is unavailable.' }
   })
-  ipcMain.handle('omnicog:ssh-worker', async (event, value: unknown): Promise<Result> => {
+  ipcMain.handle('merocosm:ssh-worker', async (event, value: unknown): Promise<Result> => {
     fromApp(event)
     const command = sshWorkerCommand.parse(value)
     if (command.type === 'cancel') {
@@ -633,11 +633,11 @@ if (process.argv.includes('--omnicog-mcp')) {
       ? { ...command.launch, provider: { ...command.launch.provider, requiresKey: true } } : command.launch
     return launchSshWorker(command.id ?? randomUUID(), launch, command.attempt, command.key)
   })
-  ipcMain.handle('omnicog:browser', (event, command?: BrowserCommand) => {
+  ipcMain.handle('merocosm:browser', (event, command?: BrowserCommand) => {
     fromApp(event)
     return browser?.command(command)
   })
-  ipcMain.handle('omnicog:git', async (event, command: unknown) => {
+  ipcMain.handle('merocosm:git', async (event, command: unknown) => {
     fromApp(event)
     const input = gitCommandSchema.parse(command)
     if (input.type === 'useForSwarm') {
@@ -647,22 +647,22 @@ if (process.argv.includes('--omnicog-mcp')) {
     }
     return git?.command(input)
   })
-  ipcMain.handle('omnicog:ssh-hosts', event => {
+  ipcMain.handle('merocosm:ssh-hosts', event => {
     fromApp(event)
     return tunnels.hosts()
   })
-  ipcMain.handle('omnicog:chatgpt', (event, command: unknown) => {
+  ipcMain.handle('merocosm:chatgpt', (event, command: unknown) => {
     fromApp(event)
     const input = chatgptCommandSchema.parse(command)
     if (input.type === 'usage') return shell.openExternal('https://chatgpt.com/settings/usage').then(() => chatgpt.command({ type: 'list' }))
     if (chatgptStartupError) throw new Error(chatgptStartupError)
     return chatgpt.command(input)
   })
-  ipcMain.handle('omnicog:export-plugin', (event, grant: unknown) => {
+  ipcMain.handle('merocosm:export-plugin', (event, grant: unknown) => {
     fromApp(event)
     return exportPlugin(swarmViewGrant.parse(grant ?? {}))
   })
-  ipcMain.handle('omnicog:open-plugin', event => {
+  ipcMain.handle('merocosm:open-plugin', event => {
     fromApp(event)
     if (!exportedMarketplace) throw new Error('Export a marketplace first.')
     return shell.openExternal(pluginDetailsUrl(exportedMarketplace)).catch(() => {
@@ -682,7 +682,7 @@ if (process.argv.includes('--omnicog-mcp')) {
     setInterval(() => { void chatgpt.refresh().catch(() => undefined) }, 30_000).unref()
     app.on('activate', () => { if (!window) openWindow() })
   }).catch(error => {
-    dialog.showErrorBox('Could not open Omnicog', error.message)
+    dialog.showErrorBox('Could not open Merocosm', error.message)
     app.quit()
   })
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit() })

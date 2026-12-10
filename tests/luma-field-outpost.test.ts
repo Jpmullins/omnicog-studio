@@ -4,11 +4,11 @@ import test from 'node:test'
 import { Box3, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { societyNode } from '../src/shared/society.js'
-import { fieldApronHeight, fieldOutpostSize, flightYardLayout, newFieldOutpostPosition } from "@omnicog/worlds/ui/luma-flight-yard"
-import { lumaGrounds } from "@omnicog/worlds/ui/luma-grounds"
-import { makeFieldBeacons } from "@omnicog/worlds/ui/luma-field-beacon"
-import { flightConditions } from "@omnicog/worlds/ui/luma-flight-weather"
-import { createSectorSurvey, planSectorSurvey } from "@omnicog/worlds/ui/luma-sector-survey"
+import { fieldApronHeight, fieldOutpostSize, flightYardLayout, newFieldOutpostPosition } from "@merocosm/worlds/ui/luma-flight-yard"
+import { lumaGrounds } from "@merocosm/worlds/ui/luma-grounds"
+import { makeFieldBeacons } from "@merocosm/worlds/ui/luma-field-beacon"
+import { flightConditions } from "@merocosm/worlds/ui/luma-flight-weather"
+import { createSectorSurvey, planSectorSurvey } from "@merocosm/worlds/ui/luma-sector-survey"
 
 const mainPosition = { x: 27, z: 0, floor: 0 }
 const outpostPosition = { x: -28, z: 0, floor: 0 }

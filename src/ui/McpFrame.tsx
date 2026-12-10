@@ -20,7 +20,7 @@ export default function McpFrame({ view, args, send, title, onCapture }: {
       if (!stopped) setError((cause as Error).message.replace(/^Error invoking remote method '[^']+': (Error: )?/, ''))
     }
     const timer = setTimeout(() => report(new Error('The app did not initialize. Check that the server provides a bundled MCP App.')), 15_000)
-    const bridge = new AppBridge(null, { name: 'Omnicog', version: '0.1.0' }, { serverTools: {} })
+    const bridge = new AppBridge(null, { name: 'Merocosm', version: '0.1.0' }, { serverTools: {} })
     bridge.onsandboxready = () => { void bridge.sendSandboxResourceReady({ html: view.html }).catch(report) }
     bridge.oninitialized = () => {
       if (stopped || initialized) return

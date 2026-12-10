@@ -68,7 +68,7 @@ async function removeContainer(name: string) {
 }
 
 export async function runCheckoutCheck(checkout: string, command: string, signal: AbortSignal) {
-  const name = 'omnicog-check-' + randomUUID()
+  const name = 'merocosm-check-' + randomUUID()
   const deadline = AbortSignal.timeout(180_000)
   const output = (stdout = '', stderr = ''): CodingCheckOutput => {
     const limit = 6000
@@ -94,13 +94,13 @@ export async function runCheckoutCheck(checkout: string, command: string, signal
 }
 
 export async function probeCodingContainer(assistant: ContainedAssistant, binary: string, checkout: string, privateFile: string) {
-  const name = 'omnicog-probe-' + randomUUID()
+  const name = 'merocosm-probe-' + randomUUID()
   const probe = `
     const fs = require('node:fs');
     const os = require('node:os');
     const run = require('node:child_process').execFileSync;
     if (Object.keys(os.networkInterfaces()).some(name => name !== 'lo') || fs.existsSync(process.argv[1])) process.exit(9);
-    for (const path of ['/workspace/.git/omnicog-probe','/etc/omnicog-probe']) {
+    for (const path of ['/workspace/.git/merocosm-probe','/etc/merocosm-probe']) {
       try { fs.writeFileSync(path, 'unsafe'); process.exit(9); } catch (error) {
         if (!['EACCES', 'EROFS'].includes(error.code)) throw error;
       }
@@ -177,7 +177,7 @@ export async function serveCodingRelay(socket: string, assistant: ContainedAssis
     let body: Awaited<ReturnType<typeof modelBody>>
     try { body = await modelBody(incoming) }
     catch { fail(400, 'The request did not contain a valid model body within the size limit.'); return }
-    if (!(protocol === 'gemini' && body.model === undefined) && model !== body.model) { fail(403, 'Choose the model for this assignment in Omnicog.'); return }
+    if (!(protocol === 'gemini' && body.model === undefined) && model !== body.model) { fail(403, 'Choose the model for this assignment in Merocosm.'); return }
     const headers = new Headers({ 'content-type': 'application/json' })
     if (protocol === 'messages') {
       headers.set('anthropic-version', '2023-06-01')
@@ -235,11 +235,11 @@ export async function runContainedCoding(assistant: ContainedAssistant, binary: 
   prompt: string; endpoint: CodingModel; signal: AbortSignal; read: (value: unknown, result: RuntimeResult) => void;
   onModelEvent?: (event: RuntimeEvent) => void;
 }) {
-  const name = 'omnicog-' + assistant + '-' + randomUUID()
+  const name = 'merocosm-' + assistant + '-' + randomUUID()
   const launcherPath = join(options.directory, name + '.mjs')
   const launcher = await readFile(new URL('./coding-container-launcher.js', import.meta.url))
   await writeFile(launcherPath, launcher, { mode: 0o400 })
-  const bridgeDir = await mkdtemp(join(tmpdir(), 'omnicog-model-'))
+  const bridgeDir = await mkdtemp(join(tmpdir(), 'merocosm-model-'))
   let stop: (() => Promise<void>) | undefined
   try {
     stop = await serveCodingRelay(join(bridgeDir, 'model.sock'), assistant, options.endpoint, options.model, options.signal, inference => {

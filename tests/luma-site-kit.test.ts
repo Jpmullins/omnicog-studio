@@ -4,18 +4,18 @@ import test from 'node:test'
 import { AnimationMixer, Box3, Matrix4, Mesh, MeshStandardMaterial, PerspectiveCamera, Texture, Vector3 } from 'three'
 import type { Material, WebGLRenderer } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { siteKit, siteKitIds } from "@omnicog/worlds/shared/luma-site-kit"
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { sitePresetIds, stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { siteKit, siteKitIds } from "@merocosm/worlds/shared/luma-site-kit"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { sitePresetIds, stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import { siteLayout as parseSiteLayout } from '../src/shared/society.js'
 import type { SiteLayout } from '../src/shared/society.js'
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { landscapeLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { siteLayoutBounds, sitePropBounds, turfSurfaceHeight } from "@omnicog/worlds/ui/luma-site-layout"
-import { plantLandscape, plantMeadow } from "@omnicog/worlds/ui/luma-meadow-planting"
-import { vegetationOverview } from "@omnicog/worlds/shared/luma-woodland"
-import { woodlandDetailLimit } from "@omnicog/worlds/ui/luma-woodland-instances"
-import surfaceCatalog from "@omnicog/worlds/shared/luma-surface-materials.json" with { type: 'json' }
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { landscapeLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { siteLayoutBounds, sitePropBounds, turfSurfaceHeight } from "@merocosm/worlds/ui/luma-site-layout"
+import { plantLandscape, plantMeadow } from "@merocosm/worlds/ui/luma-meadow-planting"
+import { vegetationOverview } from "@merocosm/worlds/shared/luma-woodland"
+import { woodlandDetailLimit } from "@merocosm/worlds/ui/luma-woodland-instances"
+import surfaceCatalog from "@merocosm/worlds/shared/luma-surface-materials.json" with { type: 'json' }
 
 async function siteModel(file: string) {
   const bytes = await readFile('public/luma-assets/' + file)

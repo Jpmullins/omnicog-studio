@@ -1,7 +1,7 @@
 {
-  "name": "omnicog",
+  "name": "merocosm",
   "version": "0.1.0",
-  "description": "Inspect and run shared Omnicog swarms from a local desktop session.",
-  "interface": { "displayName": "Omnicog", "shortDescription": "Your local swarm workspace" },
+  "description": "Inspect and run shared Merocosm swarms from a local desktop session.",
+  "interface": { "displayName": "Merocosm", "shortDescription": "Your local swarm workspace" },
   "mcpServers": "./mcp.json"
 }

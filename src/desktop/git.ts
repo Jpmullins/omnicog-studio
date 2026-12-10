@@ -40,7 +40,7 @@ async function githubFetch(url: string, token?: string, parameters?: Record<stri
       accept: limit ? 'application/vnd.github+json' : 'application/json',
       ...(token ? { authorization: 'Bearer ' + token } : {}),
       ...(parameters ? { 'content-type': 'application/x-www-form-urlencoded' } : {}),
-      'user-agent': 'Omnicog',
+      'user-agent': 'Merocosm',
     },
     body: parameters ? new URLSearchParams(parameters) : undefined,
   })
@@ -334,7 +334,7 @@ export class GitWorkspace {
       session.preview = undefined
       const response = await fetch(githubApi + path, {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20_000),
-        headers: { 'content-type': 'application/json', accept: 'application/vnd.github+json', authorization: 'Bearer ' + token, 'user-agent': 'Omnicog' },
+        headers: { 'content-type': 'application/json', accept: 'application/vnd.github+json', authorization: 'Bearer ' + token, 'user-agent': 'Merocosm' },
         body: JSON.stringify({ title: preview.title, body: preview.body, head: preview.head, base: preview.base, draft: true }),
       }).catch(() => { throw new Error('GitHub did not confirm creation. Check the repository’s pull requests before retrying.') })
       if (!response.ok) {

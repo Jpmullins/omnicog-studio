@@ -1,14 +1,14 @@
 {
-  "name": "omnicog-studio",
+  "name": "merocosm-studio",
   "version": "0.1.0",
-  "description": "Desktop workbench for OmniCog collectives",
-  "homepage": "https://github.com/Jpmullins/omnicog-studio",
+  "description": "Desktop workbench for Merocosm collectives",
+  "homepage": "https://github.com/Jpmullins/merocosm-studio",
   "license": "Apache-2.0",
   "type": "module",
-  "desktopName": "omnicog.desktop",
+  "desktopName": "merocosm.desktop",
   "main": "build/src/desktop/main.js",
   "bin": {
-    "omnicog-studio": "build/src/daemon/cli.js"
+    "merocosm-studio": "build/src/daemon/cli.js"
   },
   "engines": {
     "node": ">=24.12"
@@ -48,8 +48,8 @@
     "semver": "7.8.6",
     "three": "^0.187.0",
     "zod": "4.6.7",
-    "@omnicog/core": "file:.dependencies/omnicog-core-0.1.0.tgz",
-    "@omnicog/worlds": "file:.dependencies/omnicog-worlds-0.1.0.tgz"
+    "@merocosm/core": "file:.dependencies/merocosm-core-0.1.0.tgz",
+    "@merocosm/worlds": "file:.dependencies/merocosm-worlds-0.1.0.tgz"
   },
   "devDependencies": {
     "@ag-ui/client": "1.0.5",
@@ -67,8 +67,8 @@
     "vite-plugin-singlefile": "2.3.4"
   },
   "build": {
-    "appId": "org.omnicog.desktop",
-    "productName": "Omnicog",
+    "appId": "org.merocosm.desktop",
+    "productName": "Merocosm",
     "directories": {
       "output": "release"
     },
@@ -126,5 +126,5 @@
       "zod": "$zod"
     }
   },
-  "productName": "Omnicog"
+  "productName": "Merocosm"
 }

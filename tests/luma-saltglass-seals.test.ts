@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import saltglass from "@omnicog/worlds/shared/luma-saltglass.json" with { type: 'json' }
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import saltglass from "@merocosm/worlds/shared/luma-saltglass.json" with { type: 'json' }
 import { createSaltglassReach } from '../src/shared/survey-campus.js'
-import { harborSeal, harborSealPerches, makeHarborSeals, sealLedge } from "@omnicog/worlds/ui/luma-harbor-seals"
-import { harborDock, harborSkiffRoutes } from "@omnicog/worlds/ui/luma-harbor-skiffs"
-import { sitePropBounds, sitePropElevation, siteWaterCuts } from "@omnicog/worlds/ui/luma-site-layout"
+import { harborSeal, harborSealPerches, makeHarborSeals, sealLedge } from "@merocosm/worlds/ui/luma-harbor-seals"
+import { harborDock, harborSkiffRoutes } from "@merocosm/worlds/ui/luma-harbor-skiffs"
+import { sitePropBounds, sitePropElevation, siteWaterCuts } from "@merocosm/worlds/ui/luma-site-layout"
 
 async function loadSeal() {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[harborSeal])

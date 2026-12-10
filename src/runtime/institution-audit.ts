@@ -23,12 +23,12 @@ export const institutionAuditPayload = z.strictObject({ organization: societySch
     steps: z.array(z.strictObject({ id: identifier, runId: identifier, skipped: z.string().max(16384).optional() })).min(1).max(256) }),
   units: z.array(unitSchema).min(1).max(256) })
 export type InstitutionAuditPayload = z.infer<typeof institutionAuditPayload>
-const envelopeSchema = z.strictObject({ format: z.literal('omnicog-institution-workflow-audit'), version: z.literal(1), hash: digest, payload: institutionAuditPayload })
+const envelopeSchema = z.strictObject({ format: z.literal('merocosm-institution-workflow-audit'), version: z.literal(1), hash: digest, payload: institutionAuditPayload })
 function requireMatch(actual: unknown, expected: unknown, message: string) { if (hashJson(actual) !== hashJson(expected)) throw new Error(message) }
 
 export function createInstitutionAudit(payload: InstitutionAuditPayload) {
   const normalized = institutionAuditPayload.parse(payload)
-  const envelope = { format: 'omnicog-institution-workflow-audit' as const, version: 1 as const, hash: hashJson(normalized), payload: normalized }
+  const envelope = { format: 'merocosm-institution-workflow-audit' as const, version: 1 as const, hash: hashJson(normalized), payload: normalized }
   const text = canonicalJson(envelope) + '\n'
   if (Buffer.byteLength(text) > institutionAuditLimit) throw new Error('This workflow audit exceeds 64 MiB. Export individual unit journals instead.')
   const verification = verifyInstitutionAudit(text)

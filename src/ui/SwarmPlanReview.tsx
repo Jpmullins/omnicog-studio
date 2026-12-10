@@ -6,7 +6,7 @@ import { assignmentRevisionRequestLimit } from '../shared/protocol.js'
 import type { AssignmentRevision, PlannedTaskEdit, Provider, Result, SwarmPlan, TaskDefinition } from '../shared/protocol.js'
 import { swarmTopologies } from "../shared/topology.js"
 import type { WorkerStatus } from "../shared/workers.js"
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 const revisionLabels = [['title', 'Assignment title'], ['agent', 'Agent name'], ['brief', 'Assignment brief']] as const
 

@@ -10,7 +10,7 @@ import type { SshWorkerLaunch } from "../shared/workers.js"
 import { workerAddress } from "../shared/workers.js"
 
 const run = promisify(execFile)
-const archive = fileURLToPath(new URL('../../worker/omnicog-worker.tgz', import.meta.url))
+const archive = fileURLToPath(new URL('../../worker/merocosm-worker.tgz', import.meta.url))
 const nodeVersion = '24.21.0'
 const maxPackageBytes = 16 * 1024 * 1024
 const maxRuntimeBytes = 96 * 1024 * 1024
@@ -32,12 +32,12 @@ const remote = (script: string) => 'sh -c ' + quote(script)
 const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 
 async function inspect(host: string, signal: AbortSignal) {
-  const command = remote(`printf 'omnicog-worker-platform %s %s %s\n' "$(uname -s)" "$(uname -m)" "$(node --version 2>/dev/null || true)"`)
+  const command = remote(`printf 'merocosm-worker-platform %s %s %s\n' "$(uname -s)" "$(uname -m)" "$(node --version 2>/dev/null || true)"`)
   const { stdout } = await run('ssh', sshArgs(host, command), { signal, timeout: 15_000, maxBuffer: 12_000 }).catch(cause => {
     if (signal.aborted) throw signal.reason
     throw new Error('Could not reach the SSH host. Check the alias, known host key, and SSH identity.', { cause })
   })
-  const [, operatingSystem, machine, version = ''] = /^omnicog-worker-platform (\w+) ([\w-]+)\s*(v[\d.]+)?$/m.exec(stdout) ?? []
+  const [, operatingSystem, machine, version = ''] = /^merocosm-worker-platform (\w+) ([\w-]+)\s*(v[\d.]+)?$/m.exec(stdout) ?? []
   if (!operatingSystem || !machine) throw new Error('Could not determine the SSH host’s operating system and CPU.')
   const [major, minor] = version.slice(1).split('.').map(Number)
   const hasNode = major > 24 || major === 24 && minor >= 12
@@ -83,12 +83,12 @@ function launchScript(launch: SshWorkerLaunch, packageSize: number, runtime?: { 
   if (launch.provider) flags.push('--provider-url', launch.provider.url, '--model', launch.provider.model, '--direct-responses')
   return remote(`set -eu
 umask 077
-scratch=$(mktemp -d "\u0024{TMPDIR:-/tmp}/omnicog-worker.XXXXXXXX")
+scratch=$(mktemp -d "\u0024{TMPDIR:-/tmp}/merocosm-worker.XXXXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 trap 'exit 143' HUP INT TERM
-IFS= read -r OMNICOG_WORKER_TOKEN
-IFS= read -r OMNICOG_WORKER_MODEL_KEY
-export OMNICOG_WORKER_TOKEN OMNICOG_WORKER_MODEL_KEY
+IFS= read -r MEROCOSM_WORKER_TOKEN
+IFS= read -r MEROCOSM_WORKER_MODEL_KEY
+export MEROCOSM_WORKER_TOKEN MEROCOSM_WORKER_MODEL_KEY
 head -c ${packageSize} > "$scratch/worker.tgz"
 tar -xzf "$scratch/worker.tgz" -C "$scratch"
 ${runtime ? `head -c ${runtime.bytes.length} > "$scratch/node.tgz"

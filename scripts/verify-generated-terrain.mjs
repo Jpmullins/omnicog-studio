@@ -90,7 +90,7 @@ function lookout() {
 }
 
 export function terrainFixture(prompt) {
-  if (prompt.includes('You design original 3D outdoor worlds in Omnicog.')) {
+  if (prompt.includes('You design original 3D outdoor worlds in Merocosm.')) {
     assert.ok(prompt.includes(request) && prompt.includes('rectangular grid of 2 to 10 rows and 2 to 10 columns'))
     const designs = new Map()
     const objects = lookout().map(({ design,...instance })=>{
@@ -99,7 +99,7 @@ export function terrainFixture(prompt) {
     })
     return { version:1,landscape:'garden',lighting:'golden-hour',objects,designs:[...designs.values()] }
   }
-  if (prompt.includes('You are the personal assistant in Omnicog') && prompt.includes(request)) {
+  if (prompt.includes('You are the personal assistant in Merocosm') && prompt.includes(request)) {
     return { reply:'I’ll build the hillside and open the trail beside this conversation.',
       actions:[{type:'generateWorld',name,brief:request}],memories:[] }
   }
@@ -156,7 +156,7 @@ export async function verifyGeneratedTerrain({ evaluate,cdp,waitFor,evidence,mod
     `${terrain}?.patches===1 && ${terrain}.anchored.length===8 && document.querySelector('.assistant-dock .assistant-transcript')
       && document.querySelector('.organization-heading select')?.selectedOptions[0]?.textContent===${JSON.stringify(name)}
       && document.querySelector('.organization-heading select').value`))
-  const read = `window.omnicog.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
+  const read = `window.merocosm.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
   const saved = await evaluate(read)
   assert.equal(saved.nodes[0].appearance.sites[0].items.length,0)
   const markerHeight = await evaluate(`${marker}.height`)

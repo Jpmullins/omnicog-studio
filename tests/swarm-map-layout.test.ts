@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Group, PerspectiveCamera, Vector3 } from 'three'
-import { makeAgentCharacters } from "@omnicog/worlds/ui/agent-characters"
+import { makeAgentCharacters } from "@merocosm/worlds/ui/agent-characters"
 import { fitSwarmCamera, layoutSwarmMap, sameRosterLayout } from '../src/ui/swarm-map-layout.js'
 
 function roster(groups: [string, number][]) {

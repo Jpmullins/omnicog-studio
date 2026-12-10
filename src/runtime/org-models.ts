@@ -17,7 +17,7 @@ export const orgRouteSchema = z.strictObject({
   id: identifier,
   kind: z.enum(['compatible', 'openai', 'anthropic', 'gemini', 'a2a']),
   endpoint: z.url({ protocol: /^https?$/ }).optional(),
-  credentialEnv: z.string().max(128).regex(/^OMNICOG_CIE_[A-Z][A-Z0-9_]*$/).optional(),
+  credentialEnv: z.string().max(128).regex(/^MEROCOSM_CIE_[A-Z][A-Z0-9_]*$/).optional(),
   inputMicrosPerMillion: rate,
   outputMicrosPerMillion: rate,
   maxInputTokens: positiveTokens,

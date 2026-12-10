@@ -10,7 +10,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import type { ObservedAgent, ObservedMessage } from "../shared/observation.js"
 import { AgentIcon, agentStateLabel, agentStateTone } from './AgentIdentity.js'
-import { makeStationModels } from "@omnicog/worlds/ui/agent-station-models"
+import { makeStationModels } from "@merocosm/worlds/ui/agent-station-models"
 
 type Input = {
   agents: readonly ObservedAgent[]

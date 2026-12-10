@@ -1,17 +1,17 @@
-import { siteKitIds } from "@omnicog/worlds/shared/luma-site-kit"
+import { siteKitIds } from "@merocosm/worlds/shared/luma-site-kit"
 import { summarizeConstruction } from '../shared/construction-receipt.js'
 import { createInstitutionAudit, institutionAuditLimit } from "../runtime/institution-audit.js"
 import { institutionControls } from '../shared/institution-controls.js'
 import { assertInstitutionScope } from '../shared/institution-scope.js'
-import { characterLabels, skinToneIds } from "@omnicog/worlds/shared/character-assets"
-import { placeAssetIds } from "@omnicog/worlds/shared/place-assets"
-import { roomFurnishingIds } from "@omnicog/worlds/shared/room-furnishing-catalog"
-import { facadeFinishIds } from "@omnicog/worlds/shared/luma-facade-finishes"
-import { modularFacadeIds } from "@omnicog/worlds/shared/luma-architecture-kit"
+import { characterLabels, skinToneIds } from "@merocosm/worlds/shared/character-assets"
+import { placeAssetIds } from "@merocosm/worlds/shared/place-assets"
+import { roomFurnishingIds } from "@merocosm/worlds/shared/room-furnishing-catalog"
+import { facadeFinishIds } from "@merocosm/worlds/shared/luma-facade-finishes"
+import { modularFacadeIds } from "@merocosm/worlds/shared/luma-architecture-kit"
 import { institutionModelIssue } from "../shared/institution-models.js"
-import { generatedLightingGuide,generatedMotionLinkGuide,generatedRouteGuide,generatedShapeGuide,generatedSlideGuide } from "@omnicog/worlds/shared/generated-scene"
-import { artifactDisplayGuide } from "@omnicog/worlds/shared/world-artifact"
-import { artifactReadingGuide } from "@omnicog/worlds/shared/world-readings"
+import { generatedLightingGuide,generatedMotionLinkGuide,generatedRouteGuide,generatedShapeGuide,generatedSlideGuide } from "@merocosm/worlds/shared/generated-scene"
+import { artifactDisplayGuide } from "@merocosm/worlds/shared/world-artifact"
+import { artifactReadingGuide } from "@merocosm/worlds/shared/world-readings"
 import { analyzeInstitution } from '../shared/institution-report.js'
 import type { ProgramRun, ProgramSummary } from "../shared/institution-program.js"
 import { canStartWorkflowUnit, checkWorkflowAllocations, compileInstitutionWorkflow, summarizeWorkflowGroups } from "../shared/institution-workflow.js"
@@ -81,7 +81,7 @@ export class Societies {
     for (const row of store.db.prepare("SELECT id, data FROM society_builds WHERE json_extract(data, '$.state') = 'running'").all()) {
       const build = JSON.parse(String(row.data)) as SocietyBuild
       build.state = 'interrupted'; build.finishedAt = new Date().toISOString()
-      build.error = 'Omnicog restarted during construction. Saved changes are intact; continue when ready.'
+      build.error = 'Merocosm restarted during construction. Saved changes are intact; continue when ready.'
       store.db.prepare('UPDATE society_builds SET data = ? WHERE id = ?').run(JSON.stringify(build), String(row.id))
     }
     this.ledger = new OrgLedger(store.db)
@@ -725,7 +725,7 @@ export class Societies {
         'The design patch supports name, finish, size, joints, lights and parts. Joints and lights replace their respective arrays when supplied. For parts, read the saved design.parts array, then use {type:"update",index,changes:{tint?,surface?,label?,material?,at?,size?,joint?}} to revise one part while retaining its silhouette and other fields. Surface fields merge with its existing texture settings. To change a custom profile or shape, use {type:"replace",index,part:the complete edited part}. To remove or add detail use {type:"remove",index} or {type:"append",part}. Part indices are zero-based positions in the original array; use each at most once per patch. The revision retains the artifact, saved input values, and motion links. Use the existing artifact operations for requested changes to those controls.',
         generatedShapeGuide,
         'To animate geometry specify design.joints entries {at:[x,y,z],axis:"x"|"y"|"z",motion:"turn"|"swing"|"glide",amount,seconds}. In parts, joint is the zero-based joint index. A turn makes a full rotation per period. Attach a world artifact with title and blocks. Use text:{id,type:"text",text}, metric:{id,type:"metric",label,value}, checkbox:{id,type:"check",label,done}, number:{id,type:"number",label,value,min,max,step?,unit?}, choice:{id,type:"choice",label,value,options:[{id,label}]}, notes:{id,type:"notes",label,value}, or chart:{id,type:"chart",label,unit?,bars:[{label,value} or {label,input:"NUMERIC_BLOCK_ID"}]}. To compose a panel, set artifact.sections:[{title,columns,blocks:[block IDs]}] and place each block once. To link a moving object to the panel, set object.motionInputs:{enabled:"CHECK_ID",rate:"NUMBER_ID"}; the rate bounds must be positive and at most 4. For a value-only change use setWorldArtifactInputs with target, floor, objectId and changes:[{id,value}]. To replace the artifact layout on a saved object without moving it, use setWorldArtifactDefinition with target, floor, objectId and artifact. Include motionInputs only when changing motion links and pass null to clear them. The app saves controls with the world and runs the specified motion locally.',
-        'You build real Omnicog organizations. Return JSON {"summary":"short explanation","operations":[],"done":true,"inspect":[]}. inspect optionally requests up to 32 existing node IDs with their children in the next response. Optional search is a name or phrase to look up across the entire organization; matching node definitions are included in the next response. Use search rather than inventing IDs for unseen places or agents. For a large organization, only the focused component and a bounded neighborhood are supplied. Never assume omitted nodes are absent. Inspect before replacing an unseen node. You may request inspection without changes, with done:false. Each response is one small valid batch (at most 32 operations). Continue in later batches if needed. Return done:true when the request is fully fulfilled.',
+        'You build real Merocosm organizations. Return JSON {"summary":"short explanation","operations":[],"done":true,"inspect":[]}. inspect optionally requests up to 32 existing node IDs with their children in the next response. Optional search is a name or phrase to look up across the entire organization; matching node definitions are included in the next response. Use search rather than inventing IDs for unseen places or agents. For a large organization, only the focused component and a bounded neighborhood are supplied. Never assume omitted nodes are absent. Inspect before replacing an unseen node. You may request inspection without changes, with done:false. Each response is one small valid batch (at most 32 operations). Continue in later batches if needed. Return done:true when the request is fully fulfilled.',
         'Operations: {type:"putNode",node:{id,parentId,name,kind,purpose,position?,appearance?,policy?,budget?,agent?}}, {type:"putLink",link:{id,from,to,kind,description}}, {type:"removeNode",id}, {type:"removeLink",id}, {type:"rename",name}. IDs: lowercase letters/numbers/dot/underscore/hyphen, <=96 chars. putNode replaces the entire node: preserve its existing fields. Never change the organization ID. Preserve unrelated nodes. Removing a node removes its descendants.',
         'The original user request is primary. Planning notes are a proposal and cannot override its scope or numeric values. A request for every agent’s input/output allowance uses setAgentLimits with the requested subtree; a total company/team allocation uses setAllocation. Never substitute one for the other.',
         'To change appearance across an existing place or whole neighborhood, use {type:"stylePlaces",target:"existing place ID",scope:"self"|"subtree",kinds:["company","team"],appearance:{landscape?:"city"|"garden"|"bare",asset?,layout?,roomStyle?,rotation?},automaticAsset:false}. Omit kinds to include all container kinds. scope:subtree includes the target and descendants. Only supplied appearance fields change; agents, policies, instructions, budgets, relationships and unrelated appearance fields are preserved. automaticAsset:true removes saved facade overrides so each identity uses its stable varied automatic facade; do not clear explicit user choices unless requested. Use one stylePlaces operation per distinct requested style, rather than replacing each node. Example: {"summary":"Updated the neighborhood","done":true,"operations":[{"type":"stylePlaces","target":"community","appearance":{"landscape":"garden"}},{"type":"stylePlaces","target":"community","scope":"subtree","kinds":["company"],"appearance":{},"automaticAsset":true}]}. This operation can style a whole community without one edit per building. It never executes agents.',

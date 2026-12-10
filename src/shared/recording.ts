@@ -35,7 +35,7 @@ const research = z.object({
 const sources = z.array(sourceSchema).max(5).optional()
 
 const recordingSchema = z.object({
-  format: z.literal('omnicog.swarm-recording'), version: z.literal(1), objective: text.optional(), sources,
+  format: z.literal('merocosm.swarm-recording'), version: z.literal(1), objective: text.optional(), sources,
   observation: z.object({
     id, title: text, source: z.enum(['local', 'recorded', 'legion']), live: z.literal(false), updatedAt: timestamp,
     agents: z.array(agent).max(10_010),
@@ -70,7 +70,7 @@ const legacyRun = z.object({
 
 export function swarmRecording(observation: Observation, definition?: { objective: string; sources?: SwarmSource[] }): SwarmRecording {
   return recordingSchema.parse({
-    format: 'omnicog.swarm-recording', version: 1, objective: definition?.objective, sources: definition?.sources,
+    format: 'merocosm.swarm-recording', version: 1, objective: definition?.objective, sources: definition?.sources,
     observation: { ...observation, live: false },
   })
 }
@@ -81,8 +81,8 @@ export function readSwarmRecording(input: string): SwarmRecording {
   catch { throw new Error('This file does not contain valid JSON.') }
 
   if (document && typeof document === 'object' && 'format' in document) {
-    if (document.format !== 'omnicog.swarm-recording') throw new Error('Choose an Omnicog recording or a previously exported run.')
-    if (!('version' in document) || document.version !== 1) throw new Error('This Omnicog recording uses an unsupported version.')
+    if (document.format !== 'merocosm.swarm-recording') throw new Error('Choose an Merocosm recording or a previously exported run.')
+    if (!('version' in document) || document.version !== 1) throw new Error('This Merocosm recording uses an unsupported version.')
     const parsed = recordingSchema.safeParse(document)
     if (parsed.success) return parsed.data
   } else {

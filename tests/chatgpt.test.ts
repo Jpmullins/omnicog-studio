@@ -46,7 +46,7 @@ test('OAuth rejects the wrong state and uses the exact loopback callback with PK
 })
 
 test('ChatGPT retains issued registrations, separates identity from plan consent, rotates credentials, and signs out the chosen account', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-chatgpt-test-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-chatgpt-test-'))
   const { privateKey, publicKey } = await generateKeyPair('RS256')
   const verifyKey = createLocalJWKSet({ keys: [{ ...await exportJWK(publicKey), kid: 'test-key' }] })
   const grant = 'openid email profile resource.invoke offline_access chatgpt.tokens.use.direct'
@@ -143,7 +143,7 @@ test('ChatGPT retains issued registrations, separates identity from plan consent
     assert.equal(consent.accounts[0].status, 'consent')
     const host = authorization.searchParams.get('ext_agent_host_id')
     const firstNonce = authorization.searchParams.get('nonce')
-    assert.equal(authorization.searchParams.get('agent_name_hint'), 'Omnicog')
+    assert.equal(authorization.searchParams.get('agent_name_hint'), 'Merocosm')
     assert.equal(actions.length, 0)
     assert.equal(seen.filter(call => call.path === '/v1/models').length, 0)
     await assert.rejects(manager.command({ type: 'models', id: first }), /Enable plan usage/)
@@ -212,7 +212,7 @@ test('ChatGPT retains issued registrations, separates identity from plan consent
 })
 
 test('The daemon expires ChatGPT credentials without deleting the selected provider and refresh cannot change its model', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-plan-daemon-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-plan-daemon-'))
   const daemon = await serve(directory)
   const rpc = <T,>(route: string, value?: unknown) => call<T>(route, value, daemon.socketPath)
   const provider: Provider = { id: 'plan', name: 'ChatGPT plan', kind: 'openai-plan', model: 'first-model', baseUrl: 'https://api.openai.com/v1' }
@@ -259,7 +259,7 @@ test('ChatGPT Responses require a completed SSE event and report the upstream er
 })
 
 test('A plan usage limit stops new inference on that provider until an explicit successful connection test', async context => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-plan-limit-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-plan-limit-'))
   const daemon = await serve(directory)
   const rpc = (route: string, value?: unknown) => call(route, value, daemon.socketPath)
   const provider: Provider = { id: 'plan', name: 'ChatGPT plan', kind: 'openai-plan', model: 'account-model', baseUrl: 'https://api.openai.com/v1' }

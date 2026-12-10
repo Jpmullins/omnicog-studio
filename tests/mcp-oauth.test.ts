@@ -170,7 +170,7 @@ test('MCP Apps signs in with PKCE and a resource-bound token, then refreshes the
 
 test('The Linear shortcut uses the official read-only resource, omits write scope, and captures an approved tool result', async t => {
   const service = await oauthServer(true)
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-linear-profile-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-linear-profile-'))
   const tokens = new Map<string, string>()
   const store = new McpConnectionStore(join(directory, 'connections.json'), {
     available: () => true, get: async id => tokens.get(id) ?? '',
@@ -255,7 +255,7 @@ test('MCP sign-in rejects a mismatched issuer and cancels an unfinished callback
 
 test('Saved MCP panels restore with the same app ID and an expired token, and manual disconnect stops startup restore', async () => {
   const service = await oauthServer()
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-mcp-profile-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-mcp-profile-'))
   const metadata = join(directory, 'mcp-connections.json')
   const entries = new Map<string, string>()
   const vault = {

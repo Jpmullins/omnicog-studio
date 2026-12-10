@@ -83,7 +83,7 @@ try {
   } else if (command === 'bench') {
     await (await import("../runtime/org-cli.js")).runOrgCli(['suite', ...args])
   } else if (command === 'runtime') {
-    await (await import("@omnicog/core/daemon/collective-cli")).runCollectiveCli(args)
+    await (await import("@merocosm/core/daemon/collective-cli")).runCollectiveCli(args)
   } else if (command === 'board') {
     await board(args.find(argument => !argument.startsWith('--')) ?? 'sample', args.includes('--watch'))
   } else if (command === 'runs') {
@@ -96,11 +96,11 @@ try {
     const result = await call<Result>('/command', { type: 'control', runId: args[1], action: args[0] })
     console.log(result.runId)
   } else {
-    console.log('omnicog runs\nomnicog board [run-id] [--watch]\nomnicog control pause|resume|cancel <run-id>\nomnicog world-evolution <json-command>\nomnicog mcp\nomnicog worker --help\nomnicog org --help\nomnicog bench --help\nomnicog runtime --help')
+    console.log('merocosm runs\nmerocosm board [run-id] [--watch]\nmerocosm control pause|resume|cancel <run-id>\nmerocosm world-evolution <json-command>\nmerocosm mcp\nmerocosm worker --help\nmerocosm org --help\nmerocosm bench --help\nmerocosm runtime --help')
   }
 } catch (cause) {
   const failure = cause as NodeJS.ErrnoException
   console.error(!['org', 'bench', 'runtime'].includes(process.argv[2]) && (failure.code === 'ENOENT' || failure.code === 'ECONNREFUSED')
-    ? 'Start the Omnicog desktop app to use the local runtime.' : failure.message)
+    ? 'Start the Merocosm desktop app to use the local runtime.' : failure.message)
   process.exitCode = 1
 }

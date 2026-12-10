@@ -41,7 +41,7 @@ export class EmbeddedBrowser {
   }
 
   private changed() {
-    if (!this.window.isDestroyed()) this.window.webContents.send('omnicog:browser-update', this.state())
+    if (!this.window.isDestroyed()) this.window.webContents.send('merocosm:browser-update', this.state())
   }
 
   private layout() {
@@ -65,7 +65,7 @@ export class EmbeddedBrowser {
     if (this.tabs.size === 12) throw new Error('Close a browser tab before opening another.')
     const url = webUrl(target)
     const id = randomUUID()
-    const isolated = session.fromPartition('omnicog-tab-' + id)
+    const isolated = session.fromPartition('merocosm-tab-' + id)
     isolated.setPermissionRequestHandler((_contents, _permission, respond) => respond(false))
     isolated.setPermissionCheckHandler(() => false)
     isolated.on('will-download', event => event.preventDefault())
@@ -213,7 +213,7 @@ export class EmbeddedBrowser {
               throw new Error('The selected browser tab changed during capture.')
             }
             const file = await dialog.showSaveDialog(window, {
-              defaultPath: 'omnicog-browser.png', filters: [{ name: 'PNG image', extensions: ['png'] }],
+              defaultPath: 'merocosm-browser.png', filters: [{ name: 'PNG image', extensions: ['png'] }],
             })
             if (!file.canceled && file.filePath) await writeFile(file.filePath, image.toPNG())
           } finally { this.savingScreenshot = false }

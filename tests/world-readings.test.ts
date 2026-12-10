@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { artifactReadout,readoutControls } from "@omnicog/worlds/shared/artifact-readout"
-import { generatedObject } from "@omnicog/worlds/shared/generated-design"
-import { roomFloorSurface } from "@omnicog/worlds/shared/generated-room"
-import { applyArtifactDisplayAction,applyArtifactInputs,artifactBarPosition,artifactChartScale,artifactUsesReadings,chartValues,worldArtifact } from "@omnicog/worlds/shared/world-artifact"
-import { readWorldObject,writeWorldArtifact } from "@omnicog/worlds/shared/world-object-file"
-import { emptyWorldReadings,objectReadingKey,readingValue,siteReadingKey } from "@omnicog/worlds/shared/world-readings"
-import type { ReadWorldSignal } from "@omnicog/worlds/shared/world-readings"
-import { makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
-import { makeWorldReadingsStore } from "@omnicog/worlds/ui/world-readings-store"
+import { artifactReadout,readoutControls } from "@merocosm/worlds/shared/artifact-readout"
+import { generatedObject } from "@merocosm/worlds/shared/generated-design"
+import { roomFloorSurface } from "@merocosm/worlds/shared/generated-room"
+import { applyArtifactDisplayAction,applyArtifactInputs,artifactBarPosition,artifactChartScale,artifactUsesReadings,chartValues,worldArtifact } from "@merocosm/worlds/shared/world-artifact"
+import { readWorldObject,writeWorldArtifact } from "@merocosm/worlds/shared/world-object-file"
+import { emptyWorldReadings,objectReadingKey,readingValue,siteReadingKey } from "@merocosm/worlds/shared/world-readings"
+import type { ReadWorldSignal } from "@merocosm/worlds/shared/world-readings"
+import { makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
+import { makeWorldReadingsStore } from "@merocosm/worlds/ui/world-readings-store"
 
 const panel = worldArtifact.parse({
   title:'Route observations',

@@ -139,40 +139,40 @@ export async function runOrgCli(args: string[], options: { webDirectory?: string
   const [command, ...flags] = args
   if (command === undefined || command === '--help') {
     console.log([
-      'omnicog org run --input config.json --artifact artifact.txt --ledger run.sqlite --run run-id [--resume] [--archive events.jsonl] [--recording run.swarm-recording.json] [--memory memory.sqlite --subject identifier]',
-      'omnicog org verify-workflow-bundle --bundle workflow.omnicog-audit.json [--hash trusted-content-hash]',
-      'omnicog org verify --archive events.jsonl [--head sha256] [--parent parent.jsonl] [--compilation compilation-plan.json] [--reorganization reorganization.json]',
-      'omnicog org trace --archive events.jsonl --head sha256 --report trace.json',
-      'omnicog org recovery --archive events.jsonl --head sha256 --within-ms milliseconds',
-      'omnicog org backup --ledger runs.sqlite --destination backup-directory [--memory memory.sqlite]',
-      'omnicog org restore --backup backup-directory --destination restore-directory [--manifest-sha256 sha256]',
-      'omnicog org project --archive events.jsonl --recording run.swarm-recording.json [--head sha256]',
-      'omnicog org probe --input probe-plan.json --report probe-run.json [--checkpoint progress.sqlite]',
-      'omnicog org verify-probe --input probe-plan.json --report saved-report.json [--sha256 digest]',
-      'omnicog org compare --input comparison-plan.json --report comparison-run.json [--checkpoint progress.sqlite]',
-      'omnicog org verify-comparison --input comparison-plan.json --report saved-report.json [--sha256 digest]',
-      'omnicog org viability --input continuing-plan.json --report continuing-run.json [--checkpoint progress.sqlite]',
-      'omnicog org verify-viability --input continuing-plan.json --report saved-report.json [--sha256 digest]',
-      'omnicog org verify-handoff --input handoff-plan.json --report saved-report.json [--sha256 digest]',
-      'omnicog bench --manifest suite.json --report summary.json',
-      'omnicog bench --status progress.sqlite',
-      'omnicog org compare-memory --input memory-plan.json --report memory-run.json [--checkpoint progress.sqlite]',
-      'omnicog org verify-memory --kind compare-memory|memory-sentinel --input plan.json --report saved-report.json [--sha256 digest]',
-      'omnicog org verify-reorganization-study --input plan.json --report saved-report.json [--sha256 digest]',
-      'omnicog org compile --input compilation-plan.json --report compilation.json',
-      'omnicog org fit-compiler --input training-episodes.json --report routing-policy.json',
-      'omnicog org charters [--input charter-plan.json --report spec.json]',
-      'omnicog org serve --ledger runs.sqlite --routes routes.json [--port 7450] [--workers 1] [--private-key key.pem] [--memory memory.sqlite] [--reorganization-registry registry.json] [--operators grants.json] [--calibration-registry calibration.json] [--web-directory directory]',
-      'omnicog org calibration-binding --input spec.json --routes routes.json [--reorganization-registry registry.json --plan plan-id]',
-      'omnicog org sign-calibration-audit --input audit.json --private-key auditor.pem --report signed-audit.json',
-      'omnicog org mcp --manifest granted-runs.json',
-      'omnicog org rule --ledger runs.sqlite --run run-id --input ruling.json [--archive events.jsonl]',
-      'omnicog org steer --ledger runs.sqlite --run run-id --input guidance.json [--archive events.jsonl]',
-      'omnicog org fork --parent parent.jsonl --head sha256 --run child-id --input config.json --artifact artifact.txt --ledger runs.sqlite --reason rationale',
-      'omnicog org analyze --kind metrology|verification|panel|scaling --input dataset.json --report report.json [--seed integer] [--resamples integer]',
-      'omnicog org certify --archive events.jsonl --head sha256 --private-key key.pem --certificate decision.json',
-      'omnicog org verify-certificate --certificate decision.json --public-key public.pem [--head sha256] [--artifact-sha256 sha256]',
-      'omnicog org memory list|history|remember|challenge|revise-source|resolve --database memory.sqlite --organization identifier',
+      'merocosm org run --input config.json --artifact artifact.txt --ledger run.sqlite --run run-id [--resume] [--archive events.jsonl] [--recording run.swarm-recording.json] [--memory memory.sqlite --subject identifier]',
+      'merocosm org verify-workflow-bundle --bundle workflow.merocosm-audit.json [--hash trusted-content-hash]',
+      'merocosm org verify --archive events.jsonl [--head sha256] [--parent parent.jsonl] [--compilation compilation-plan.json] [--reorganization reorganization.json]',
+      'merocosm org trace --archive events.jsonl --head sha256 --report trace.json',
+      'merocosm org recovery --archive events.jsonl --head sha256 --within-ms milliseconds',
+      'merocosm org backup --ledger runs.sqlite --destination backup-directory [--memory memory.sqlite]',
+      'merocosm org restore --backup backup-directory --destination restore-directory [--manifest-sha256 sha256]',
+      'merocosm org project --archive events.jsonl --recording run.swarm-recording.json [--head sha256]',
+      'merocosm org probe --input probe-plan.json --report probe-run.json [--checkpoint progress.sqlite]',
+      'merocosm org verify-probe --input probe-plan.json --report saved-report.json [--sha256 digest]',
+      'merocosm org compare --input comparison-plan.json --report comparison-run.json [--checkpoint progress.sqlite]',
+      'merocosm org verify-comparison --input comparison-plan.json --report saved-report.json [--sha256 digest]',
+      'merocosm org viability --input continuing-plan.json --report continuing-run.json [--checkpoint progress.sqlite]',
+      'merocosm org verify-viability --input continuing-plan.json --report saved-report.json [--sha256 digest]',
+      'merocosm org verify-handoff --input handoff-plan.json --report saved-report.json [--sha256 digest]',
+      'merocosm bench --manifest suite.json --report summary.json',
+      'merocosm bench --status progress.sqlite',
+      'merocosm org compare-memory --input memory-plan.json --report memory-run.json [--checkpoint progress.sqlite]',
+      'merocosm org verify-memory --kind compare-memory|memory-sentinel --input plan.json --report saved-report.json [--sha256 digest]',
+      'merocosm org verify-reorganization-study --input plan.json --report saved-report.json [--sha256 digest]',
+      'merocosm org compile --input compilation-plan.json --report compilation.json',
+      'merocosm org fit-compiler --input training-episodes.json --report routing-policy.json',
+      'merocosm org charters [--input charter-plan.json --report spec.json]',
+      'merocosm org serve --ledger runs.sqlite --routes routes.json [--port 7450] [--workers 1] [--private-key key.pem] [--memory memory.sqlite] [--reorganization-registry registry.json] [--operators grants.json] [--calibration-registry calibration.json] [--web-directory directory]',
+      'merocosm org calibration-binding --input spec.json --routes routes.json [--reorganization-registry registry.json --plan plan-id]',
+      'merocosm org sign-calibration-audit --input audit.json --private-key auditor.pem --report signed-audit.json',
+      'merocosm org mcp --manifest granted-runs.json',
+      'merocosm org rule --ledger runs.sqlite --run run-id --input ruling.json [--archive events.jsonl]',
+      'merocosm org steer --ledger runs.sqlite --run run-id --input guidance.json [--archive events.jsonl]',
+      'merocosm org fork --parent parent.jsonl --head sha256 --run child-id --input config.json --artifact artifact.txt --ledger runs.sqlite --reason rationale',
+      'merocosm org analyze --kind metrology|verification|panel|scaling --input dataset.json --report report.json [--seed integer] [--resamples integer]',
+      'merocosm org certify --archive events.jsonl --head sha256 --private-key key.pem --certificate decision.json',
+      'merocosm org verify-certificate --certificate decision.json --public-key public.pem [--head sha256] [--artifact-sha256 sha256]',
+      'merocosm org memory list|history|remember|challenge|revise-source|resolve --database memory.sqlite --organization identifier',
     ].join('\n'))
     return
   }
@@ -216,7 +216,7 @@ export async function runOrgCli(args: string[], options: { webDirectory?: string
       manifest: { type: 'string' }, report: { type: 'string' }, status: { type: 'string' }, help: { type: 'boolean' },
     } })
     if (values.help) {
-      console.log('omnicog bench --manifest suite.json --report summary.json\nomnicog bench --status progress.sqlite')
+      console.log('merocosm bench --manifest suite.json --report summary.json\nmerocosm bench --status progress.sqlite')
       return
     }
     if (values.status !== undefined) {
@@ -271,7 +271,7 @@ export async function runOrgCli(args: string[], options: { webDirectory?: string
     const webDirectory = values['web-directory'] ? resolve(values['web-directory']) : values.web ? options.webDirectory : undefined
     if (values.web && !webDirectory) throw new Error('Pass --web-directory with a built Studio web client.')
     const service = await startOrganizationControl({ path, routes, port, workers: Number(values.workers ?? 1), signer, memoryPath, registry, grants, calibration, webDirectory,
-      token: process.env.OMNICOG_CIE_CONTROL_TOKEN ?? '', credentials: process.env })
+      token: process.env.MEROCOSM_CIE_CONTROL_TOKEN ?? '', credentials: process.env })
     const stop = () => { void service.close().catch(() => undefined) }
     process.on('SIGINT', stop)
     process.on('SIGTERM', stop)

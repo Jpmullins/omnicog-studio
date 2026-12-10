@@ -14,7 +14,7 @@ export async function inspectSwarmBranch(root: string, runId: string, patch: Ver
   const dataFromSource = relative(source, data)
   const insideSource = !isAbsolute(dataFromSource) && dataFromSource !== '..' && !dataFromSource.startsWith('..' + sep)
   if (insideSource && dirname(source) === source) throw new Error('There is no worktree location outside the original repository on this drive.')
-  const parent = insideSource ? join(dirname(source), '.' + basename(source) + '-omnicog-worktrees') : join(data, 'swarm-worktrees')
+  const parent = insideSource ? join(dirname(source), '.' + basename(source) + '-merocosm-worktrees') : join(data, 'swarm-worktrees')
   const parentEntry = await lstat(parent).catch((cause: NodeJS.ErrnoException) => {
     if (cause.code !== 'ENOENT') throw cause
   })

@@ -89,7 +89,7 @@ test('Assistant chat history and drafts persist after closing and reopening the 
   const { mkdtemp, rm } = await import('node:fs/promises')
   const { tmpdir } = await import('node:os')
   const { join } = await import('node:path')
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-assistant-restart-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-assistant-restart-'))
   let store: Store | undefined
   try {
     store = new Store(join(directory, 'state.sqlite'))

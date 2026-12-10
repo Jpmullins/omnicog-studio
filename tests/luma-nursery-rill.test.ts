@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { makeNurseryRillSnap, planNurseryRills, rillLiftSeconds, rillSluice, rillSluiceClip } from "@omnicog/worlds/shared/luma-nursery-rill"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { makeNurseryRillSnap, planNurseryRills, rillLiftSeconds, rillSluice, rillSluiceClip } from "@merocosm/worlds/shared/luma-nursery-rill"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import type { SiteProp } from '../src/shared/society.js'
-import { isNurseryWater } from "@omnicog/worlds/ui/luma-environment-finishes"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { isNurseryWater } from "@merocosm/worlds/ui/luma-environment-finishes"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 const cistern = 'luma/nursery-rill-cistern', straight = 'luma/nursery-rill-straight', reeds = 'luma/nursery-rill-reed-bed'
 const prop = (asset: SiteProp['asset'], x: number, z: number, rotation = 0, id: string = asset): SiteProp => ({ asset, x, z, rotation, id })

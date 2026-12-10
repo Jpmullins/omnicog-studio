@@ -3,10 +3,10 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, BoxGeometry, Color, Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import lighting from "@omnicog/worlds/shared/luma-dock-lights.json" with { type: 'json' }
-import { createCampusSurvey, planCampusSurvey } from "@omnicog/worlds/ui/luma-campus-survey"
-import { flightApronSurface, flightYardLayout, surveyPadHeight } from "@omnicog/worlds/ui/luma-flight-yard"
-import { makeSurveyDockLights } from "@omnicog/worlds/ui/luma-survey-docks"
+import lighting from "@merocosm/worlds/shared/luma-dock-lights.json" with { type: 'json' }
+import { createCampusSurvey, planCampusSurvey } from "@merocosm/worlds/ui/luma-campus-survey"
+import { flightApronSurface, flightYardLayout, surveyPadHeight } from "@merocosm/worlds/ui/luma-flight-yard"
+import { makeSurveyDockLights } from "@merocosm/worlds/ui/luma-survey-docks"
 
 test('The exported lens seats on the original pad and shares one geometry batch across both sizes of yard', async () => {
   const bytes = await readFile('public/luma-assets/survey-dock-lens.glb')

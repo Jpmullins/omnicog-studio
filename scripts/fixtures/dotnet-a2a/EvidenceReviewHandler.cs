@@ -6,7 +6,7 @@ using Microsoft.Extensions.AI;
 
 internal sealed class EvidenceReviewHandler(AIAgent evidenceAgent, IA2AClient evidenceTransport, AIAgent reviewer) : IAgentHandler
 {
-    private const string ReceiptExtension = "urn:omnicog:a2a:capability-receipt:1";
+    private const string ReceiptExtension = "urn:merocosm:a2a:capability-receipt:1";
     private readonly ConcurrentDictionary<string, string> _activeEvidence = new();
 
     public async Task ExecuteAsync(RequestContext context, AgentEventQueue events, CancellationToken cancellationToken)

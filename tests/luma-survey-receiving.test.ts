@@ -3,14 +3,14 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, DynamicDrawUsage, Matrix4, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
 import { createSurveyRange } from '../src/shared/survey-campus.js'
-import { sitePropBounds } from "@omnicog/worlds/ui/luma-site-layout"
-import { surveyPadKey } from "@omnicog/worlds/ui/luma-flight-yard"
-import type { SurveyDockMode } from "@omnicog/worlds/ui/luma-flight-yard"
-import { inspectionClip, returnScanner } from "@omnicog/worlds/ui/luma-survey-receiving"
-import { campusLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { sitePropBounds } from "@merocosm/worlds/ui/luma-site-layout"
+import { surveyPadKey } from "@merocosm/worlds/ui/luma-flight-yard"
+import type { SurveyDockMode } from "@merocosm/worlds/ui/luma-flight-yard"
+import { inspectionClip, returnScanner } from "@merocosm/worlds/ui/luma-survey-receiving"
+import { campusLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 async function loadScanner() {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[returnScanner])

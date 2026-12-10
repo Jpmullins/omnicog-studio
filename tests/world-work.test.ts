@@ -14,7 +14,7 @@ import type { ModelRouter } from "../src/runtime/org-runner.js"
 import { zeroUsage } from "../src/kernel/spec.js"
 
 test('A governed commission journals both courier routes with their project endpoints', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-courier-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-courier-'))
   const store = new Store(':memory:')
   store.saveProvider({ id: 'local', kind: 'compatible', name: 'Fixture', baseUrl: 'http://127.0.0.1:1', model: 'test' })
   const usage = { ...zeroUsage, inferenceCalls: 1, inputTokens: 10, outputTokens: 10 }
@@ -73,7 +73,7 @@ test('A governed commission journals both courier routes with their project endp
 })
 
 test('Revoking the commission channel blocks a pending cross-project request and preserves the journal', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-world-work-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-world-work-'))
   const store = new Store(':memory:')
   store.saveProvider({ id: 'local', kind: 'compatible', name: 'Fixture', baseUrl: 'http://127.0.0.1:1', model: 'test' })
   const societies = new Societies(store, {

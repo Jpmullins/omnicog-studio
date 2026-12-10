@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Matrix4, PointLight, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import { createForum } from '../src/shared/survey-campus.js'
-import { forumShadeAssets } from "@omnicog/worlds/ui/luma-forum-shade"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { forumShadeAssets } from "@merocosm/worlds/ui/luma-forum-shade"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 const roof = 'luma/forum-louver-canopy', screen = 'luma/forum-terrace-screen', seat = 'luma/forum-planter-seat'
 const load = async (asset: typeof roof | typeof screen | typeof seat) => {

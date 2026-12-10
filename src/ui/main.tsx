@@ -57,10 +57,10 @@ import '@fontsource-variable/jetbrains-mono'
 import './styles.css'
 import './workbench.css'
 
-declare global { interface Window { omnicog?: DesktopBridge } }
+declare global { interface Window { merocosm?: DesktopBridge } }
 
 const initial: Snapshot = { runs: [sample], providers: [], templates: starterTemplates, workspaces: [], workers: [] }
-const browserInstitution = document.querySelector('meta[name="omnicog-institution-service"][content="same-origin"]')
+const browserInstitution = document.querySelector('meta[name="merocosm-institution-service"][content="same-origin"]')
   ? new InstitutionControl(location.origin) : undefined
 const sendBrowserInstitution: DesktopBridge['institutionControl'] | undefined = browserInstitution
   ? command => browserInstitution.command(command) : undefined
@@ -104,7 +104,7 @@ type WorkbenchStartup = { assistantPreferences?: AssistantPreferences; snapshot:
 const quickShortcut = /Mac/.test(navigator.userAgent) ? '⌘ K' : 'Ctrl K'
 
 function App({ startup }: { startup: WorkbenchStartup }) {
-  const desktop = window.omnicog
+  const desktop = window.merocosm
   const restored = startup.location
   const [data, setData] = useState(startup.snapshot)
   const restoreWorld = startup.assistantPreferences?.startOnAssistant === false && restored?.page === 'organizations'
@@ -583,8 +583,8 @@ function App({ startup }: { startup: WorkbenchStartup }) {
 
   return <McpAttachmentTargetContext.Provider value={assistantFiles ? 'assistant' : 'swarm'}><McpEvidenceContext.Provider value={attachEvidence}><div className={'workbench' + (immersive ? ' is-observatory' : page === 'assistant' ? ' assistant-workbench' : '')}>
     <header className="workbench-header">
-      <button className="workbench-brand" aria-label="Omnicog home" onClick={() => { setAssistantRun(undefined); navigate('assistant') }}>
-        <WorkflowIcon size={22} strokeWidth={1.65} /><span>Omnicog</span>
+      <button className="workbench-brand" aria-label="Merocosm home" onClick={() => { setAssistantRun(undefined); navigate('assistant') }}>
+        <WorkflowIcon size={22} strokeWidth={1.65} /><span>Merocosm</span>
       </button>
       <div className="workbench-context">
         <h1 title={inRun ? run.definition.objective : undefined}>{attached?.title ?? (inRun ? observation.title : page === 'swarms' ? 'Plan a team' : mainNav.find(item => item.id === page)?.title)}</h1>
@@ -824,7 +824,7 @@ function App({ startup }: { startup: WorkbenchStartup }) {
     </div></Modal>}
     {edit && <Editor initial={edit.definition} run={edit.run} providers={data.providers} workers={data.workers} command={command} close={() => setEdit(null)} onStart={id => { selectRun(id); setEdit(null) }} />}
     {inspected && <Inspector providers={data.providers} workers={data.workers} run={run} id={inspected} close={() => setInspected(null)} command={command} />}
-    {help && <Modal title="Omnicog workspace" close={() => setHelp(false)}><div className="inspector help">
+    {help && <Modal title="Merocosm workspace" close={() => setHelp(false)}><div className="inspector help">
       <p><BookOpen size={18} /> Open a named agent from the roster to read its messages and send guidance.</p>
       <p><Plug size={18} /> Connect a provider and describe a goal. The coordinator recruits the team.</p>
       <p><CloudOff size={18} /> Run history lives on this machine. Running a model sends the objective and task context to the provider selected for that task.</p>
@@ -847,9 +847,9 @@ function App({ startup }: { startup: WorkbenchStartup }) {
 const root = createRoot(document.getElementById('root')!)
 
 async function startWorkbench() {
-  const desktop = window.omnicog
+  const desktop = window.merocosm
   const startup: WorkbenchStartup = { snapshot: initial }
-  root.render(<main className="workbench-restoring" role="status">Opening Omnicog…</main>)
+  root.render(<main className="workbench-restoring" role="status">Opening Merocosm…</main>)
   const [workspace, assistant] = await Promise.all([desktop?.workbench?.({ type: 'status' }).catch(() => undefined), desktop?.assistant?.({ type: 'list' }).catch(() => undefined)])
   const session = workspace?.session
   startup.assistantPreferences = assistant?.preferences

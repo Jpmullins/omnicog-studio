@@ -4,12 +4,12 @@ import test from 'node:test'
 import { AnimationMixer, Matrix4, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { createWaterfront } from '../src/shared/survey-campus.js'
-import { planWalkwayRoutes, samplePedestrianRoute } from "@omnicog/worlds/shared/luma-pedestrian-route"
+import { planWalkwayRoutes, samplePedestrianRoute } from "@merocosm/worlds/shared/luma-pedestrian-route"
 import type { SiteLayout } from '../src/shared/society.js'
-import { campusLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
-import { canalWaterCuts, cutLandRects, floatingSamplerBase, onCanalWater, tideSampler, waterline } from "@omnicog/worlds/ui/luma-site-layout"
+import { campusLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
+import { canalWaterCuts, cutLandRects, floatingSamplerBase, onCanalWater, tideSampler, waterline } from "@merocosm/worlds/ui/luma-site-layout"
 
 const world = createWaterfront('Waterfront', 'test-waterfront')
 const layouts = world.nodes[0].appearance!.sites!

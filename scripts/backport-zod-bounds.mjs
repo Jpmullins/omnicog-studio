@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const require = createRequire(import.meta.url)
 const dependencies = fileURLToPath(new URL('../node_modules/', import.meta.url))
 const manifest = require.resolve('zod/package.json')
-if (manifest !== join(dependencies, 'zod', 'package.json')) throw new Error('Install Omnicog’s dependencies in this checkout first.')
+if (manifest !== join(dependencies, 'zod', 'package.json')) throw new Error('Install Merocosm’s dependencies in this checkout first.')
 if (JSON.parse(readFileSync(manifest, 'utf8')).version !== '4.6.7') throw new Error('Review the bounds backport for the installed Zod version.')
 
 function replaceOnce(source, before, after) {
@@ -25,10 +25,10 @@ function withinClass(source, name, change) {
 }
 
 function patchV3(source, invalid) {
-  const after = '                return ' + invalid + '; // Omnicog: reject the upper bound before parsing elements.\n'
+  const after = '                return ' + invalid + '; // Merocosm: reject the upper bound before parsing elements.\n'
   const arrays = withinClass(source, 'ZodArray', section => {
     const exactBefore = '                status.dirty();\n            }\n        }\n        if (def.minLength !== null) {'
-    const exactAfter = '                if (tooBig) return ' + invalid + '; // Omnicog: reject the exact upper bound.\n' + exactBefore
+    const exactAfter = '                if (tooBig) return ' + invalid + '; // Merocosm: reject the exact upper bound.\n' + exactBefore
     const maxBefore = '                status.dirty();\n            }\n        }\n        if (ctx.common.async) {'
     return replaceOnce(replaceOnce(section, exactBefore, exactAfter), maxBefore, after + maxBefore.slice(maxBefore.indexOf('\n') + 1))
   })
@@ -43,7 +43,7 @@ for (const suffix of ['js', 'cjs']) {
   const path = join(dirname(manifest), 'v3', 'types.' + suffix)
   const source = readFileSync(path, 'utf8')
   const invalid = suffix === 'cjs' ? 'parseUtil_js_1.INVALID' : 'INVALID'
-  if (!source.includes('Omnicog: reject the exact upper bound.')) changes.push([path, patchV3(source, invalid)])
+  if (!source.includes('Merocosm: reject the exact upper bound.')) changes.push([path, patchV3(source, invalid)])
 }
 
 // A2UI 0.16.1 uses the v3 API. Its runtime imports and declarations both use

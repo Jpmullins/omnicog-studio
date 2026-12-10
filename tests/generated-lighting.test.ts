@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Color, PointLight, Vector3 } from 'three'
-import { generatedObject } from "@omnicog/worlds/shared/generated-design"
-import { readWorldObject,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"
-import { linkedWorldMotion,motionLinkIssues } from "@omnicog/worlds/shared/world-motion"
-import type { WorldMotionLink } from "@omnicog/worlds/shared/world-motion"
-import { removeGeneratedJoint } from "@omnicog/worlds/ui/generated-asset-design"
-import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
-import { makeSiteLighting } from "@omnicog/worlds/ui/luma-site-lighting"
-import type { Practical } from "@omnicog/worlds/ui/luma-site-lighting"
+import { generatedObject } from "@merocosm/worlds/shared/generated-design"
+import { readWorldObject,writeWorldObject } from "@merocosm/worlds/shared/world-object-file"
+import { linkedWorldMotion,motionLinkIssues } from "@merocosm/worlds/shared/world-motion"
+import type { WorldMotionLink } from "@merocosm/worlds/shared/world-motion"
+import { removeGeneratedJoint } from "@merocosm/worlds/ui/generated-asset-design"
+import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
+import { makeSiteLighting } from "@merocosm/worlds/ui/luma-site-lighting"
+import type { Practical } from "@merocosm/worlds/ui/luma-site-lighting"
 
 const lamp = generatedObject.parse({
   id:'path-lamp',x:0,z:0,rotation:0,

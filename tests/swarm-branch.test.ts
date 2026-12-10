@@ -13,7 +13,7 @@ const git = async (directory: string, args: string[]) => (await exec('git', [
 ], { env: { ...process.env, GIT_NO_REPLACE_OBJECTS: '1' } })).stdout
 
 test('A swarm branch stages the verified patch at its pinned revision and preserves an advanced, dirty source checkout', async () => {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'omnicog-swarm-branch-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'merocosm-swarm-branch-')))
   const source = join(root, 'source')
   const candidate = join(root, 'candidate')
   const data = join(root, 'data')

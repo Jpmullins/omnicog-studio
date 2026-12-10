@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import type { AssignmentModels } from "../shared/assignment-models.js"
 import type { Provider } from '../shared/protocol.js'
 import type { RemoteExecution, WorkerStatus } from "../shared/workers.js"
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 export function AssignmentModelSettings({ providers, workers, execution, models, reviewOnly, save, close }: {
   providers: Provider[]; workers: WorkerStatus[]; execution?: RemoteExecution; models?: AssignmentModels

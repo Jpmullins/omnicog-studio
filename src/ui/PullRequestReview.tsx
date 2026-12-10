@@ -4,7 +4,7 @@ import type { PullRequestReview as Review } from '../shared/git.js'
 import { pullRequestSource } from '../shared/git-review.js'
 import { sourceTextLimit } from '../shared/protocol.js'
 import type { SwarmSource } from '../shared/protocol.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 const previewLimit = 100_000
 

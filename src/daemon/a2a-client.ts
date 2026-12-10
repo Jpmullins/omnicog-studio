@@ -25,7 +25,7 @@ export async function connectA2aWorker(endpoint: string, token: string, connecti
     if (cause instanceof Error && cause.name === 'TimeoutError') throw new Error('Timed out reading the worker’s A2A agent card.')
     throw cause
   })
-  if (!card.capabilities?.streaming || !card.skills.some(skill => skill.id === workerSkill)) throw new Error('Choose an A2A worker that advertises the Omnicog inference skill and streaming.')
+  if (!card.capabilities?.streaming || !card.skills.some(skill => skill.id === workerSkill)) throw new Error('Choose an A2A worker that advertises the Merocosm inference skill and streaming.')
   const reported = workerInfoSchema.safeParse(card.capabilities.extensions.find(extension => extension.uri === workerExtension)?.params)
   if (!reported.success) throw new Error('The worker did not advertise an executor identity, model, and slot count.')
   const rpc = card.supportedInterfaces.find(spec => spec.protocolBinding.toUpperCase() === 'JSONRPC' && /^1\.\d+$/.test(spec.protocolVersion))
@@ -38,7 +38,7 @@ export async function connectA2aWorker(endpoint: string, token: string, connecti
   const client = await new ClientFactory({ transports: [new JsonRpcTransportFactory({ fetchImpl: workerFetch })] }).createFromAgentCard({
     ...card, supportedInterfaces: [{ ...rpc, url: address.href }],
   })
-  return { info: reported.data, client, name: card.name.trim().slice(0, 100) || 'Omnicog worker',
+  return { info: reported.data, client, name: card.name.trim().slice(0, 100) || 'Merocosm worker',
     metered: card.capabilities.extensions.some(extension => extension.uri === workerMeteredExtension) }
 }
 

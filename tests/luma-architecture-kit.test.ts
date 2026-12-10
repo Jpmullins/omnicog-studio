@@ -3,21 +3,21 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, Color, Mesh, MeshStandardMaterial, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { arcadeFacadeIds, architectureModuleFiles, architectureModuleIds, configuredFacade, facadeSlots, forumFacadeIds, isModularFacade, marketFacadeIds, modularFacades, modularFootprint } from "@omnicog/worlds/shared/luma-architecture-kit"
-import { lumaRoomForPlace } from "@omnicog/worlds/shared/luma-assets"
-import { facadeFinishColor, facadeFinishIds } from "@omnicog/worlds/shared/luma-facade-finishes"
+import { arcadeFacadeIds, architectureModuleFiles, architectureModuleIds, configuredFacade, facadeSlots, forumFacadeIds, isModularFacade, marketFacadeIds, modularFacades, modularFootprint } from "@merocosm/worlds/shared/luma-architecture-kit"
+import { lumaRoomForPlace } from "@merocosm/worlds/shared/luma-assets"
+import { facadeFinishColor, facadeFinishIds } from "@merocosm/worlds/shared/luma-facade-finishes"
 import { createArcadeDistrict, createForum, createMarketQuarter } from '../src/shared/survey-campus.js'
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
-import { campusLayout, landscapeLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { makePlaceInstances, requiredPlaceAssets, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
-import type { FacadeModuleReplacement } from "@omnicog/worlds/shared/luma-architecture-kit"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
+import { campusLayout, landscapeLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { makePlaceInstances, requiredPlaceAssets, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
+import type { FacadeModuleReplacement } from "@merocosm/worlds/shared/luma-architecture-kit"
 import { applySocietyOperations, societySchema } from '../src/shared/society.js'
-import { organizationBounds } from "@omnicog/worlds/ui/organization-map-layout"
-import { organizationSceneKey } from "@omnicog/worlds/ui/organization-scene-key"
-import { planCampusSurvey } from "@omnicog/worlds/ui/luma-campus-survey"
-import { flightYardLayout } from "@omnicog/worlds/ui/luma-flight-yard"
+import { organizationBounds } from "@merocosm/worlds/ui/organization-map-layout"
+import { organizationSceneKey } from "@merocosm/worlds/ui/organization-scene-key"
+import { planCampusSurvey } from "@merocosm/worlds/ui/luma-campus-survey"
+import { flightYardLayout } from "@merocosm/worlds/ui/luma-flight-yard"
 
 
 const nodes = createArcadeDistrict('Arcade District', 'test-arcade').nodes.slice(1)

@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Group, Mesh, Quaternion, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import type { LumaAssetId } from "@omnicog/worlds/shared/luma-assets"
+import { lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import type { LumaAssetId } from "@merocosm/worlds/shared/luma-assets"
 import { createArcadeDistrict, createLivingCampus, createOrchard, createSurveyCampus, createWaterfront } from '../src/shared/survey-campus.js'
-import { roomLayoutForPlace } from "@omnicog/worlds/ui/luma-room-layout"
-import { makeLumaRoomWork } from "@omnicog/worlds/ui/luma-room-work"
-import { templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { roomLayoutForPlace } from "@merocosm/worlds/ui/luma-room-layout"
+import { makeLumaRoomWork } from "@merocosm/worlds/ui/luma-room-work"
+import { templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 const wheelAsset = 'luma/seedling-propagator'
 const benchAsset = 'luma/seedling-inspection-bench'

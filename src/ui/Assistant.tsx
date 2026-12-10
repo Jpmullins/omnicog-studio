@@ -15,7 +15,7 @@ import type { WorkerStatus } from "../shared/workers.js"
 import { ConnectionModelPicker } from './ConnectionModelPicker.js'
 import { SwarmPlanReview } from './SwarmPlanReview.js'
 import type { WorldFocus } from './WorldEntity.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 import { NewWorld } from './NewWorld.js'
 
 const empty: AssistantResult = { sessions: [], projects: [], memories: [] }
@@ -36,7 +36,7 @@ export function Assistant({ desktop, providers, workers, runs, command, openRun,
   openRun: (id: string, title?: string) => void; sources: SwarmSource[]; removeSource: (index: number) => void; clearSources: () => void
 }) {
   const send = desktop?.assistant
-  const chatKey = organization ? 'omnicog-architecture-chat:' + organization.id : 'omnicog-assistant-chat'
+  const chatKey = organization ? 'merocosm-architecture-chat:' + organization.id : 'merocosm-assistant-chat'
   const [data, setData] = useState<AssistantResult>(empty)
   const [session, setSession] = useState<AssistantSession>()
   const [projectId, setProjectId] = useState('')
@@ -399,7 +399,7 @@ export function Assistant({ desktop, providers, workers, runs, command, openRun,
         {(currentRepository || session?.repository) && <div className="assistant-attachment"><FileText size={15} />Repository · {currentRepository?.name ?? session?.repository?.directory.split('/').at(-1)}<button className="icon-button" type="button" aria-label="Remove repository" disabled={working} onClick={() => { setLinkedRepository(undefined); removeRepository(); if (session) void request({ type: 'setRepository', id: session.id, repository: null }).catch(cause => setError(reason(cause))) }}><X size={14} /></button></div>}
         {attachedSources.map((source, index) => <div className="assistant-attachment" key={index}><FileText size={15} />{source.name}<button type="button" className="icon-button" aria-label={'Remove ' + source.name} onClick={() => index < sources.length ? removeSource(index) : setPinnedSources(current => current.filter((_, offset) => offset !== index - sources.length))} disabled={working}><X size={14} /></button></div>)}
         <label className="sr-only" htmlFor="assistant-message">Message your assistant</label>
-        <textarea id="assistant-message" value={draft} onChange={event => setDraft(event.target.value)} maxLength={12_000} rows={2} placeholder={organization ? "Describe what to build or change in " + (organization.focusName ?? organization.name) + "…" : "Ask Omnicog…"} disabled={working || Boolean(pending)} onKeyDown={event => {
+        <textarea id="assistant-message" value={draft} onChange={event => setDraft(event.target.value)} maxLength={12_000} rows={2} placeholder={organization ? "Describe what to build or change in " + (organization.focusName ?? organization.name) + "…" : "Ask Merocosm…"} disabled={working || Boolean(pending)} onKeyDown={event => {
           if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit() }
         }} />
         <div className="assistant-composer-actions">

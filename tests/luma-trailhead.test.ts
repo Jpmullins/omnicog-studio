@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Matrix4 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { publishedAssetMotion, lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { planWalkwayRoutes, samplePedestrianRoute } from "@omnicog/worlds/shared/luma-pedestrian-route"
+import { publishedAssetMotion, lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { planWalkwayRoutes, samplePedestrianRoute } from "@merocosm/worlds/shared/luma-pedestrian-route"
 import { createTrailhead } from '../src/shared/survey-campus.js'
-import { keepWalkwaysClear, lumaGrounds } from "@omnicog/worlds/ui/luma-grounds"
-import { siteWalkwayBounds } from "@omnicog/worlds/ui/luma-site-layout"
-import { walkCameraFrame, walkEyeHeight } from "@omnicog/worlds/ui/luma-walk-camera"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { keepWalkwaysClear, lumaGrounds } from "@merocosm/worlds/ui/luma-grounds"
+import { siteWalkwayBounds } from "@merocosm/worlds/ui/luma-site-layout"
+import { walkCameraFrame, walkEyeHeight } from "@merocosm/worlds/ui/luma-walk-camera"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 test('The Trailhead joins both landings and keeps the eye camera above the deck in either direction', () => {
   const world = createTrailhead('Trailhead', 'trailhead-test')

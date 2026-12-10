@@ -10,7 +10,7 @@ import type { Run } from '../src/shared/protocol.js'
 import { sample } from '../src/shared/templates.js'
 
 test('A saved setup keeps the active team and routes across database restart and cleared run history', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-setup-test-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-setup-test-'))
   const path = join(directory, 'state.sqlite')
   const store = new Store(path)
   const engine = new Engine(store)

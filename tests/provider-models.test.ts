@@ -73,7 +73,7 @@ test('A repeated provider cursor fails the lookup without requesting the same pa
 })
 
 test('A saved compatible connection with a lost session key asks for reconnect without changing its identity', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-provider-credential-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-provider-credential-'))
   const provider: Provider = { id: 'saved', kind: 'compatible', name: 'Saved connection', model: 'fixture', baseUrl: 'http://127.0.0.1:8123/v1' }
   const start = async () => serve(directory)
   const stop = async (running: Awaited<ReturnType<typeof start>>) => {

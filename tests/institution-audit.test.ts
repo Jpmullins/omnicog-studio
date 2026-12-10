@@ -58,10 +58,10 @@ test('A workflow export independently reproduces checks and authorized handoffs 
     assert.equal(verifyInstitutionAudit(exported.text).externallyPinned, false)
     assert.equal(runtime.calls(), count);assert.deepEqual(runtime.store.db.prepare('SELECT * FROM society_jobs ORDER BY id').all(), before)
     assert.throws(() => verifyInstitutionAudit(exported.text, '0'.repeat(64)), /separately pinned/)
-    const directory = await mkdtemp(join(tmpdir(), 'omnicog-audit-cli-'))
+    const directory = await mkdtemp(join(tmpdir(), 'merocosm-audit-cli-'))
     try {
       const path = join(directory, 'workflow.json');await writeFile(path, exported.text)
-      const result = await promisify(execFile)(process.execPath, ['build/src/daemon/cli.js', 'org', 'verify-workflow-bundle', '--bundle', path, '--hash', exported.hash], { env: { ...process.env, OMNICOG_DATA_DIR: join(directory, 'absent-profile') } })
+      const result = await promisify(execFile)(process.execPath, ['build/src/daemon/cli.js', 'org', 'verify-workflow-bundle', '--bundle', path, '--hash', exported.hash], { env: { ...process.env, MEROCOSM_DATA_DIR: join(directory, 'absent-profile') } })
       assert.equal(JSON.parse(result.stdout).externallyPinned, true)
     } finally { await rm(directory, { recursive: true, force: true }) }
   } finally { await runtime.close() }

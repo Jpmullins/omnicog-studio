@@ -4,7 +4,7 @@ import { GripVertical, X } from 'lucide-react'
 
 export type PanelTab = { id: string; title: string }
 
-const widthKey = 'omnicog-assistant-panel-width'
+const widthKey = 'merocosm-assistant-panel-width'
 const defaultWidth = 46
 const minPanel = 288
 const minConversation = 460

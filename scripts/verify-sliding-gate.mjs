@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import { readFile,writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
-import { artifactMount,artifactReadout,artifactReadoutPixels,readoutControls } from "@omnicog/worlds/shared/artifact-readout"
-import { siteMountHeight } from "@omnicog/worlds/ui/luma-site-layout"
-import { walkEyeHeight } from "@omnicog/worlds/ui/luma-walk-camera"
-import { worldWalkFov } from "@omnicog/worlds/ui/world-walk"
+import { artifactMount,artifactReadout,artifactReadoutPixels,readoutControls } from "@merocosm/worlds/shared/artifact-readout"
+import { siteMountHeight } from "@merocosm/worlds/ui/luma-site-layout"
+import { walkEyeHeight } from "@merocosm/worlds/ui/luma-walk-camera"
+import { worldWalkFov } from "@merocosm/worlds/ui/world-walk"
 
 const title = 'Horizon Garden'
 const request = 'Build Horizon Garden, a welcoming coastal observatory entry in apricot ceramic, sea glass and ash. Give the entrance a glazed panel that slides into a recess when a visitor taps the saved Open entrance switch on the 3D display. Make the entrance walkable once the panel is clear. Use golden-hour light.'
@@ -72,11 +72,11 @@ function gateScene() {
 }
 
 export function gateFixture(prompt) {
-  if (prompt.includes('You design original 3D outdoor worlds in Omnicog.') && prompt.includes(request)) {
+  if (prompt.includes('You design original 3D outdoor worlds in Merocosm.') && prompt.includes(request)) {
     assert.ok(prompt.includes('motion:"slide"'))
     return gateScene()
   }
-  if (prompt.includes('You are the personal assistant in Omnicog') && prompt.includes(request)) {
+  if (prompt.includes('You are the personal assistant in Merocosm') && prompt.includes(request)) {
     return { reply:'I’ll build the observatory entrance with an operable screen.',actions:[{type:'generateWorld',name:title,brief:request}],memories:[] }
   }
 }
@@ -119,7 +119,7 @@ export async function verifySlidingGate({ evaluate,cdp,waitFor,evidence,modelReq
   await evaluate("document.querySelector('.assistant-composer').requestSubmit()")
   const id = await waitFor('the generated Horizon Garden opens with the panel retracted to its closed pose',()=>evaluate(
     `${slide}?.position===0 && ${stats}.generatedWorld?.count===6 && document.querySelector('.organization-heading select').value`))
-  const read = `window.omnicog.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
+  const read = `window.merocosm.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
   const saved = await evaluate(read)
   const gate = saved.nodes[0].appearance.sites[0].generated.find(item=>item.id==='observatory-gate')
   assert.equal(gate.motionInputs.travel,'open')
@@ -164,7 +164,7 @@ export async function verifySlidingGate({ evaluate,cdp,waitFor,evidence,modelReq
   const opened = await evaluate(read)
   assert.equal(opened.nodes[0].appearance.sites[0].generated.find(item=>item.id==='observatory-gate').artifact.blocks[0].done,true)
   // A second control can request closure while a person is in the doorway.
-  await evaluate(`window.omnicog.society({type:'edit',id:${JSON.stringify(id)},revision:${opened.revision},operations:[
+  await evaluate(`window.merocosm.society({type:'edit',id:${JSON.stringify(id)},revision:${opened.revision},operations:[
     { type:'setWorldArtifactInputs',target:'community',floor:0,objectId:'observatory-gate',changes:[{id:'open',value:false}] }
   ]})`)
   await waitFor('the moving panel stops when it reaches the occupied opening',()=>evaluate(

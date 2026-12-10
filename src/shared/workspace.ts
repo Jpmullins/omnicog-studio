@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { Observation, ObservedAgent } from './observation.js'
 
-export const workspaceCatalog = 'urn:omnicog:a2ui:swarm:1'
+export const workspaceCatalog = 'urn:merocosm:a2ui:swarm:1'
 export const workspaceSurface = 'swarm-workspace'
 
 export const workspaceStates = ['running', 'waiting', 'queued', 'blocked', 'interrupted', 'offline', 'unknown', 'complete', 'retired'] as const

@@ -3,15 +3,15 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import creek from "@omnicog/worlds/shared/luma-alder-run.json" with { type: 'json' }
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
-import { alderHeron, heronClip } from "@omnicog/worlds/ui/luma-alder-herons"
-import { alderMinnow, alderShoalPool, alderShoalPreview, fishPerShoal, minnowClip, shoalPosition } from "@omnicog/worlds/ui/luma-alder-shoal"
-import { isShoalWater } from "@omnicog/worlds/ui/luma-environment-finishes"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
-import { alderWaterCuts } from "@omnicog/worlds/ui/luma-site-layout"
+import creek from "@merocosm/worlds/shared/luma-alder-run.json" with { type: 'json' }
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
+import { alderHeron, heronClip } from "@merocosm/worlds/ui/luma-alder-herons"
+import { alderMinnow, alderShoalPool, alderShoalPreview, fishPerShoal, minnowClip, shoalPosition } from "@merocosm/worlds/ui/luma-alder-shoal"
+import { isShoalWater } from "@merocosm/worlds/ui/luma-environment-finishes"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
+import { alderWaterCuts } from "@merocosm/worlds/ui/luma-site-layout"
 
 async function load(asset: typeof alderMinnow | typeof alderShoalPool | typeof alderHeron) {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[asset])

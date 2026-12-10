@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import type { EpistemicFormula, InstitutionalEffect, Json, Manifest, MemberSelector, RunStatus } from "@omnicog/core/sdk/collective"
-import type { CollectivePackage, WorldFixtureReceipt } from "@omnicog/core/sdk/collective-package"
-export type { CollectivePackage } from "@omnicog/core/sdk/collective-package"
+import type { EpistemicFormula, InstitutionalEffect, Json, Manifest, MemberSelector, RunStatus } from "@merocosm/core/sdk/collective"
+import type { CollectivePackage, WorldFixtureReceipt } from "@merocosm/core/sdk/collective-package"
+export type { CollectivePackage } from "@merocosm/core/sdk/collective-package"
 
 export const collectiveId = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,95}$/)
 export const collectiveDigest = z.string().regex(/^[a-f0-9]{64}$/)

@@ -1,9 +1,9 @@
 import { AdaptiveCharter } from './AdaptiveCharter.js'
 import { institutionControls } from '../shared/institution-controls.js'
 import { constructionView } from '../shared/construction-view.js'
-import { characterAssetIds, characterLabels, resolveCharacter } from "@omnicog/worlds/shared/character-assets"
-import { placeAssetIds, resolvePlaceAsset } from "@omnicog/worlds/shared/place-assets"
-import { isLumaRoom, lumaRoomForPlace, lumaRoomLabels } from "@omnicog/worlds/shared/luma-assets"
+import { characterAssetIds, characterLabels, resolveCharacter } from "@merocosm/worlds/shared/character-assets"
+import { placeAssetIds, resolvePlaceAsset } from "@merocosm/worlds/shared/place-assets"
+import { isLumaRoom, lumaRoomForPlace, lumaRoomLabels } from "@merocosm/worlds/shared/luma-assets"
 import { StrategicModelEditor } from './StrategicModelEditor.js'
 import { KnowledgeModelEditor } from './KnowledgeModelEditor.js'
 import { AgentModelSetup } from './AgentModelSetup.js'
@@ -20,54 +20,54 @@ import { furnishingsOnFloor } from '../shared/society.js'
 import { writeWorldScene } from '../shared/world-scene-file.js'
 import { download } from './Editor.js'
 import type { SiteLayout, SiteProp } from '../shared/society.js'
-import { sitePropLimit } from "@omnicog/worlds/shared/luma-site-kit"
-import { sitePresets, stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
-import type { SiteTurn } from "@omnicog/worlds/shared/luma-site-presets"
-import { siteWaterCuts, siteLayoutBounds } from "@omnicog/worlds/ui/luma-site-layout"
+import { sitePropLimit } from "@merocosm/worlds/shared/luma-site-kit"
+import { sitePresets, stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
+import type { SiteTurn } from "@merocosm/worlds/shared/luma-site-presets"
+import { siteWaterCuts, siteLayoutBounds } from "@merocosm/worlds/ui/luma-site-layout"
 import type { RoomFurnishing, RoomFurnishings } from '../shared/society.js'
-import { roomFurnishingLimit } from "@omnicog/worlds/shared/room-furnishing-catalog"
-import type { RoomFurnishingAsset } from "@omnicog/worlds/shared/room-furnishing-catalog"
-import { RoomFurnishingEditor } from "@omnicog/worlds/ui/RoomFurnishingEditor"
+import { roomFurnishingLimit } from "@merocosm/worlds/shared/room-furnishing-catalog"
+import type { RoomFurnishingAsset } from "@merocosm/worlds/shared/room-furnishing-catalog"
+import { RoomFurnishingEditor } from "@merocosm/worlds/ui/RoomFurnishingEditor"
 import { CampusSurvey, useCampusSurvey } from './CampusSurvey.js'
-import { CampusTram, useCampusTram } from "@omnicog/worlds/ui/CampusTram"
+import { CampusTram, useCampusTram } from "@merocosm/worlds/ui/CampusTram"
 import { CampusFreight, useCampusFreight } from './CampusFreight.js'
 import { LumaEyeWalk, LumaWalkwayTour, useWalkwayTour } from './LumaWalkwayTour.js'
 import { LumaFormationWatch, useFormationWatch } from './LumaFormationWatch.js'
-import { campusLayout, landscapeLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { newCampusTramStops } from "@omnicog/worlds/ui/luma-tram-route"
-import { newFieldOutpostPosition, newFlightYardPosition, newSurveyHubPosition } from "@omnicog/worlds/ui/luma-flight-yard"
-import { lumaGrounds } from "@omnicog/worlds/ui/luma-grounds"
-import { plantLandscape } from "@omnicog/worlds/ui/luma-meadow-planting"
+import { campusLayout, landscapeLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { newCampusTramStops } from "@merocosm/worlds/ui/luma-tram-route"
+import { newFieldOutpostPosition, newFlightYardPosition, newSurveyHubPosition } from "@merocosm/worlds/ui/luma-flight-yard"
+import { lumaGrounds } from "@merocosm/worlds/ui/luma-grounds"
+import { plantLandscape } from "@merocosm/worlds/ui/luma-meadow-planting"
 import { usageKeys } from "../kernel/spec.js"
 import { analyzeGame, analyzeKnowledge } from "../shared/institution-analysis.js"
-import { OrganizationMap, nodePosition } from "@omnicog/worlds/ui/OrganizationMap"
+import { OrganizationMap, nodePosition } from "@merocosm/worlds/ui/OrganizationMap"
 import { CommissionActivity } from './WorldWork.js'
 import { WorldEvolutionPanel } from './WorldEvolution.js'
-import { generatedObject,generatedObjectLimit } from "@omnicog/worlds/shared/generated-design"
-import { roomObjectIssue } from "@omnicog/worlds/shared/generated-room"
-import { quarterTurnAxes } from "@omnicog/worlds/shared/generated-route"
-import type { GeneratedMotionInputs,GeneratedObject } from "@omnicog/worlds/shared/generated-design"
-import type { ArtifactDisplayAction,ArtifactInputChanges,WorldArtifact } from "@omnicog/worlds/shared/world-artifact"
-import { WorldArtifactSurface } from "@omnicog/worlds/ui/WorldArtifactSurface"
-import { WorldArtifactEditor } from "@omnicog/worlds/ui/WorldArtifactEditor"
-import { makeWorldReadingsStore } from "@omnicog/worlds/ui/world-readings-store"
-import { WorldMotionEditor } from "@omnicog/worlds/ui/WorldMotionEditor"
-import type { MotionConnection } from "@omnicog/worlds/ui/WorldMotionEditor"
-import { linkedWorldMotion,motionInputChannels,motionObjectKey } from "@omnicog/worlds/shared/world-motion"
-import type { MotionObject,WorldMotionLink } from "@omnicog/worlds/shared/world-motion"
-import { WorldWalkControls } from "@omnicog/worlds/ui/WorldWalkControls"
-import type { WalkTarget,WorldWalk } from "@omnicog/worlds/ui/world-walk"
-import { Modal } from "@omnicog/worlds/ui/Modal"
-import { SiteKitEditor } from "@omnicog/worlds/ui/SiteKitEditor"
-import type { SitePlacement } from "@omnicog/worlds/ui/SiteKitEditor"
-import { isPackingStation, makePackingSnap } from "@omnicog/worlds/shared/luma-orchard-packing"
-import { isNurseryRill, makeNurseryRillSnap } from "@omnicog/worlds/shared/luma-nursery-rill"
-import { isWalkway, makeWalkwaySnap, walkwayPlacement } from "@omnicog/worlds/shared/luma-walkways"
-import { LumaAssetGallery } from "@omnicog/worlds/ui/LumaAssetGallery"
+import { generatedObject,generatedObjectLimit } from "@merocosm/worlds/shared/generated-design"
+import { roomObjectIssue } from "@merocosm/worlds/shared/generated-room"
+import { quarterTurnAxes } from "@merocosm/worlds/shared/generated-route"
+import type { GeneratedMotionInputs,GeneratedObject } from "@merocosm/worlds/shared/generated-design"
+import type { ArtifactDisplayAction,ArtifactInputChanges,WorldArtifact } from "@merocosm/worlds/shared/world-artifact"
+import { WorldArtifactSurface } from "@merocosm/worlds/ui/WorldArtifactSurface"
+import { WorldArtifactEditor } from "@merocosm/worlds/ui/WorldArtifactEditor"
+import { makeWorldReadingsStore } from "@merocosm/worlds/ui/world-readings-store"
+import { WorldMotionEditor } from "@merocosm/worlds/ui/WorldMotionEditor"
+import type { MotionConnection } from "@merocosm/worlds/ui/WorldMotionEditor"
+import { linkedWorldMotion,motionInputChannels,motionObjectKey } from "@merocosm/worlds/shared/world-motion"
+import type { MotionObject,WorldMotionLink } from "@merocosm/worlds/shared/world-motion"
+import { WorldWalkControls } from "@merocosm/worlds/ui/WorldWalkControls"
+import type { WalkTarget,WorldWalk } from "@merocosm/worlds/ui/world-walk"
+import { Modal } from "@merocosm/worlds/ui/Modal"
+import { SiteKitEditor } from "@merocosm/worlds/ui/SiteKitEditor"
+import type { SitePlacement } from "@merocosm/worlds/ui/SiteKitEditor"
+import { isPackingStation, makePackingSnap } from "@merocosm/worlds/shared/luma-orchard-packing"
+import { isNurseryRill, makeNurseryRillSnap } from "@merocosm/worlds/shared/luma-nursery-rill"
+import { isWalkway, makeWalkwaySnap, walkwayPlacement } from "@merocosm/worlds/shared/luma-walkways"
+import { LumaAssetGallery } from "@merocosm/worlds/ui/LumaAssetGallery"
 import { LumaFacadeEditor } from './LumaFacadeEditor.js'
-import { isModularFacade } from "@omnicog/worlds/shared/luma-architecture-kit"
-import type { ModularFacadeId } from "@omnicog/worlds/shared/luma-architecture-kit"
-import type { GalleryEntry } from "@omnicog/worlds/shared/luma-gallery"
+import { isModularFacade } from "@merocosm/worlds/shared/luma-architecture-kit"
+import type { ModularFacadeId } from "@merocosm/worlds/shared/luma-architecture-kit"
+import type { GalleryEntry } from "@merocosm/worlds/shared/luma-gallery"
 import type { WorldRunLink } from '../shared/world.js'
 import { NewWorld } from './NewWorld.js'
 import { WorldEntity } from './WorldEntity.js'
@@ -213,7 +213,7 @@ export function Organizations({ reviewAudit, desktop, providers, active, request
     try {
       const result = await send({ type: 'exportProgramAudit', id, programId })
       if (!result.auditBundle || !result.auditHash) throw new Error('The workflow audit was not returned.')
-      const url = URL.createObjectURL(new Blob([result.auditBundle], { type: 'application/json' }));const anchor = document.createElement('a');anchor.href = url;anchor.download = 'workflow-' + programId + '.omnicog-audit.json';anchor.click();setTimeout(() => URL.revokeObjectURL(url), 1000)
+      const url = URL.createObjectURL(new Blob([result.auditBundle], { type: 'application/json' }));const anchor = document.createElement('a');anchor.href = url;anchor.download = 'workflow-' + programId + '.merocosm-audit.json';anchor.click();setTimeout(() => URL.revokeObjectURL(url), 1000)
       setAuditNotice({ id, hash: result.auditHash })
     } catch (cause) { setError(problem(cause)) } finally { setBusy(false) }
   }
@@ -231,7 +231,7 @@ export function Organizations({ reviewAudit, desktop, providers, active, request
   const pending = useRef(false); const alive = useRef(true)
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   useEffect(() => {
-    if (id && data.society?.id === id) try { localStorage.setItem('omnicog-current-world', id) } catch { /* View preference is optional. */ }
+    if (id && data.society?.id === id) try { localStorage.setItem('merocosm-current-world', id) } catch { /* View preference is optional. */ }
   }, [id, data.society?.id])
   const society = useMemo(() => data.society?.id === id ? data.society : undefined, [id, data.society?.id, data.society?.revision])
   useEffect(() => { onWorldSelection?.(id || undefined) }, [id, onWorldSelection])
@@ -433,7 +433,7 @@ export function Organizations({ reviewAudit, desktop, providers, active, request
           return previous.society?.id === next.society?.id && (previous.society?.revision ?? 0) > (next.society?.revision ?? 0) ? previous : next
         }); if (!id && !initialized.current && !newRequested.current && next.societies[0]) { initialized.current = true
           let previous = ''
-          try { previous = localStorage.getItem('omnicog-current-world') ?? '' } catch { /* Use the first saved world. */ }
+          try { previous = localStorage.getItem('merocosm-current-world') ?? '' } catch { /* Use the first saved world. */ }
           setId(next.societies.find(world => world.id === previous)?.id ?? next.societies[0].id) } }
       } catch (cause) { if (!stopped) setError(problem(cause)) }
       if (!stopped) timer = setTimeout(() => void poll(), 1000)
@@ -476,7 +476,7 @@ export function Organizations({ reviewAudit, desktop, providers, active, request
     if (request || requestFocus.current?.worldId === society.id || queuedInstruction || expectedConstruction.current === society.id) { setLocationLoaded(society.id); return }
     setScope(''); setSelected(''); setFloor('all'); setFollowBuild(true)
     try {
-      const text = localStorage.getItem('omnicog-organization-view:' + society.id)
+      const text = localStorage.getItem('merocosm-organization-view:' + society.id)
       const saved = text && organizationLocation.safeParse(JSON.parse(text))
       if (saved && saved.success) {
         const scope = society.nodes.find(node => node.id === saved.data.scopeId && node.kind !== 'agent')
@@ -499,7 +499,7 @@ export function Organizations({ reviewAudit, desktop, providers, active, request
   }, [society, selected, request?.key])
   useEffect(() => {
     if (!society || locationLoaded !== society.id) return
-    try { localStorage.setItem('omnicog-organization-view:' + society.id, JSON.stringify({ scopeId: scope || undefined, selectedId: selected || undefined, floor: floor === 'all' ? 'all' : Number(floor), followBuild })) } catch { /* The graph and chats remain saved in SQLite. */ }
+    try { localStorage.setItem('merocosm-organization-view:' + society.id, JSON.stringify({ scopeId: scope || undefined, selectedId: selected || undefined, floor: floor === 'all' ? 'all' : Number(floor), followBuild })) } catch { /* The graph and chats remain saved in SQLite. */ }
   }, [society?.id, locationLoaded, scope, selected, floor, followBuild])
   function setFollowing(value: boolean) { if (value) { followed.current = ''; followGeneration.current++ }; setFollowBuild(value) }
   function toggleSceneTools() {
@@ -1124,7 +1124,7 @@ export function Organizations({ reviewAudit, desktop, providers, active, request
           buildInstitution={instruction => setQueuedInstruction({ key: crypto.randomUUID(), text: instruction })}
           removeRepository={() => undefined} openRun={() => undefined} sources={[]} removeSource={() => undefined} clearSources={() => undefined} />}
         {!!data.programs?.length && <section className="organization-build-progress" aria-label="Institutional workflows"><strong>Work across teams</strong>{data.programs.map(program => <div key={program.id}><p>{program.definition.name} · {program.state}</p>{!!program.groups?.length && <nav aria-label="Workflow hierarchy">{program.groups.map(group => <button className="quiet" key={group.id} onClick={() => { explore(); setRunId(''); setScope(group.target); setSelected(group.target); setFloor('all') }}>{group.parent ? '↳ ' : ''}{group.name} · {group.status}</button>)}</nav>}{reviewAudit && <button type="button" className="quiet" disabled={busy} onClick={() => void reviewWorkflow(program.id, program.definition.name)}>Review decisions</button>}<button type="button" className="quiet" disabled={busy} onClick={() => void exportWorkflowAudit(program.id)}>Export workflow audit</button><small>Includes the launch-time organization, pinned sources, reports and human rulings.</small><p className="muted">Continue keeps this workflow’s original rules. Running again uses current saved rules and the same pinned source, reruns all phases and can incur new charges.</p>{program.previousRunId && <small>Earlier workflow: {data.programs?.find(item => item.id === program.previousRunId)?.definition.name ?? 'saved workflow'} · earlier results preserved</small>}{['complete', 'canceled'].includes(program.state) && <button type="button" className="quiet" disabled={busy || data.building} onClick={() => void act({ type: 'rerunWorkflow', id, programId: program.id, revision: society.revision, requestId: crypto.randomUUID() })} title={'Uses saved revision ' + society.revision}>Run workflow again with current rules</button>}{program.error && <p role="alert">{program.error}</p>}<div className="assistant-actions">{(['pause', 'resume', 'cancel'] as const).map(action => <button type="button" className="quiet" key={action} disabled={busy || ['complete', 'canceled', 'canceling'].includes(program.state) || (action === 'resume' ? program.state === 'running' : action === 'pause' && program.state !== 'running')} onClick={() => void act({ type: 'controlProgram', id, programId: program.id, action })}>{action === 'pause' ? 'Pause workflow' : action === 'resume' ? 'Continue workflow' : 'Cancel workflow'}</button>)}</div><ol>{program.steps.map(step => { const definition = program.definition.steps.find(item => item.id === step.id)!; return <li key={step.id}>{program.composition && <small>{program.composition.units.find(unit => unit.id === step.id)?.path.map(entry => program.composition!.groups.find(group => group.id === entry.group)!.name).join(' / ')}</small>}<button className="quiet" onClick={() => { const place = society.nodes.find(node => node.id === definition.target); setRunId(step.runId); if (place) { setScope(place.id); setSelected(place.id); setFloor('all') } }}>{society.nodes.find(node => node.id === definition.target)?.name ?? definition.target} · {step.status}{step.verdict ? ' · ' + step.verdict : ''}</button>{step.skipped && <small>{step.skipped}</small>}</li> })}</ol></div>)}</section>}
-        {auditNotice?.id === id && <section className="organization-build-progress" aria-label="Workflow audit download"><p role="status">Workflow audit download prepared.</p><details><summary>Verify this audit independently</summary><p>Keep this content hash separately to pin the export when verifying it:</p><code style={{ overflowWrap: 'anywhere' }}>{auditNotice.hash}</code><p>Offline verification: omnicog org verify-workflow-bundle --bundle your-file.json --hash this-content-hash</p></details></section>}
+        {auditNotice?.id === id && <section className="organization-build-progress" aria-label="Workflow audit download"><p role="status">Workflow audit download prepared.</p><details><summary>Verify this audit independently</summary><p>Keep this content hash separately to pin the export when verifying it:</p><code style={{ overflowWrap: 'anywhere' }}>{auditNotice.hash}</code><p>Offline verification: merocosm org verify-workflow-bundle --bundle your-file.json --hash this-content-hash</p></details></section>}
         {node?.kind === 'agent' && <section className="organization-build-progress" aria-label="Selected agent activity">
           <strong>{node.name} · activity</strong>
           {(() => { const activity = execution?.agents.find(agent => agent.id === node.id); return activity ? <>
@@ -1230,7 +1230,7 @@ export function Organizations({ reviewAudit, desktop, providers, active, request
       </div>
     </>}
     {agentConnectionOpen && <AgentModelSetup desktop={desktop} close={() => setAgentConnectionOpen(false)} />}
-    {!desktop && <p>Open Omnicog on your Mac to create, configure and execute organizations.</p>}
+    {!desktop && <p>Open Merocosm on your Mac to create, configure and execute organizations.</p>}
   </div>
 }
 function PolicyEditor({ node, society, change }: { node: SocietyNode; society: Society; change: (node: SocietyNode) => void }) {

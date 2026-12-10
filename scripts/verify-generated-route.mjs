@@ -125,7 +125,7 @@ function asterCourt() {
 }
 
 export function routeFixture(prompt) {
-  if (prompt.includes('You design original 3D outdoor worlds in Omnicog.')) {
+  if (prompt.includes('You design original 3D outdoor worlds in Merocosm.')) {
     assert.ok(prompt.includes(request) && prompt.includes('To animate a whole prop along a path'))
     assert.ok(prompt.includes('Use read-only live artifact blocks'))
     const designs = new Map()
@@ -138,7 +138,7 @@ export function routeFixture(prompt) {
     })))
     return { version:1,landscape:'garden',lighting:'golden-hour',objects,designs:[...designs.values()],motionLinks }
   }
-  if (prompt.includes('You are the personal assistant in Omnicog') && prompt.includes(request)) {
+  if (prompt.includes('You are the personal assistant in Merocosm') && prompt.includes(request)) {
     return { reply:'I’ll build the court and open the survey console beside this conversation.',
       actions:[{type:'generateWorld',name,brief:request}],memories:[] }
   }
@@ -182,7 +182,7 @@ export async function verifyGeneratedRoutes({ evaluate,cdp,waitFor,evidence,mode
         document.querySelector('.organization-heading select')?.selectedOptions[0]?.textContent===${JSON.stringify(name)}
         && document.querySelector('.organization-heading select').value`))
   })()
-  const read = `window.omnicog.society({type:'read',id:${JSON.stringify(fleet)}}).then(result=>result.society)`
+  const read = `window.merocosm.society({type:'read',id:${JSON.stringify(fleet)}}).then(result=>result.society)`
   const saved = await evaluate(read)
   const first = await evaluate(routes)
   const badgePaints = await evaluate(`${badge}?.paints`)

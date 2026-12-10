@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, InstancedMesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
 import { societyNode } from '../src/shared/society.js'
-import { lumaGrounds } from "@omnicog/worlds/ui/luma-grounds"
-import { campusTramLines, createCampusTram, newCampusTramStops, tramStationSize } from "@omnicog/worlds/ui/luma-tram-route"
-import { makeCampusTrams } from "@omnicog/worlds/ui/luma-tram"
+import { lumaGrounds } from "@merocosm/worlds/ui/luma-grounds"
+import { campusTramLines, createCampusTram, newCampusTramStops, tramStationSize } from "@merocosm/worlds/ui/luma-tram-route"
+import { makeCampusTrams } from "@merocosm/worlds/ui/luma-tram"
 
 const stop = (name: string, x: number, z: number, floor = 0, rotation = 3) => societyNode.parse({ id: name.toLowerCase().replaceAll(' ', '-'), name, kind: 'team',
   position: { x, z, floor }, appearance: { asset: 'luma/tram-station', rotation } })

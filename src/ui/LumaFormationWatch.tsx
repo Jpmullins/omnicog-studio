@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { surveyLiveries } from "@omnicog/worlds/shared/luma-survey-liveries"
-import type { FormationPerspective, FormationView } from "@omnicog/worlds/ui/luma-formation-camera"
-import type { SurveyFlight } from "@omnicog/worlds/ui/luma-survey-fleet"
-import type { SurveyStage, SurveyStatus } from "@omnicog/worlds/ui/luma-campus-survey"
+import { surveyLiveries } from "@merocosm/worlds/shared/luma-survey-liveries"
+import type { FormationPerspective, FormationView } from "@merocosm/worlds/ui/luma-formation-camera"
+import type { SurveyFlight } from "@merocosm/worlds/ui/luma-survey-fleet"
+import type { SurveyStage, SurveyStatus } from "@merocosm/worlds/ui/luma-campus-survey"
 
 export function useFormationWatch(flight: SurveyFlight | undefined, scope: string, available: boolean) {
   const [session, setSession] = useState<{ scope: string; flight: SurveyFlight; view: FormationView }>()

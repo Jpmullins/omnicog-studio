@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Matrix4,Raycaster,Vector3 } from 'three'
-import { generatedDesignPart,generatedObject } from "@omnicog/worlds/shared/generated-design"
-import type { GeneratedTerrain } from "@omnicog/worlds/shared/generated-design"
-import { readWorldObject,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"
-import { resizeTerrainGrid,terrainSurface } from "@omnicog/worlds/shared/generated-terrain"
-import { generatedTerrainGeometry } from "@omnicog/worlds/ui/generated-terrain-mesh"
-import { generatedPlacementHeight,generatedSiteTerrain,placedTerrain } from "@omnicog/worlds/ui/generated-terrain-layout"
-import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
-import { makeWorldWalkSpace,moveWorldWalk } from "@omnicog/worlds/ui/world-walk"
+import { generatedDesignPart,generatedObject } from "@merocosm/worlds/shared/generated-design"
+import type { GeneratedTerrain } from "@merocosm/worlds/shared/generated-design"
+import { readWorldObject,writeWorldObject } from "@merocosm/worlds/shared/world-object-file"
+import { resizeTerrainGrid,terrainSurface } from "@merocosm/worlds/shared/generated-terrain"
+import { generatedTerrainGeometry } from "@merocosm/worlds/ui/generated-terrain-mesh"
+import { generatedPlacementHeight,generatedSiteTerrain,placedTerrain } from "@merocosm/worlds/ui/generated-terrain-layout"
+import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
+import { makeWorldWalkSpace,moveWorldWalk } from "@merocosm/worlds/ui/world-walk"
 
 const formation:GeneratedTerrain = { shape:'terrain',material:'earth',at:[0,1.5,0],size:[8,3,10],
   heights:[[1,1,1],[.47,.55,.47],[0,0,0]],trail:{points:[[0,.5],[-.1,.1],[0,-.5]],width:1.5} }

@@ -4,8 +4,8 @@ import test from 'node:test'
 import { Store } from '../src/daemon/store.js'
 import { Societies } from '../src/daemon/society.js'
 import { Worlds } from '../src/daemon/world.js'
-import { generatedDistrictObjects,generatedObject } from "@omnicog/worlds/shared/generated-design"
-import { generatedScene } from "@omnicog/worlds/shared/generated-scene"
+import { generatedDistrictObjects,generatedObject } from "@merocosm/worlds/shared/generated-design"
+import { generatedScene } from "@merocosm/worlds/shared/generated-scene"
 import { initialSociety,societySchema } from '../src/shared/society.js'
 import { instantiateWorldScene,readWorldScene,sceneContents,writeWorldScene } from '../src/shared/world-scene-file.js'
 import { hashJson } from "../src/kernel/canonical.js"
@@ -121,7 +121,7 @@ test('A scene file copies the spatial hierarchy, furnishings, and multi-floor ob
     assert.deepEqual(clone.nodes[1],graph.nodes[1])
     assert.deepEqual(clone.links,[])
     assert.deepEqual(societies.read(graph.id),graph)
-    assert.throws(()=>readWorldScene(JSON.stringify({ format:'omnicog.world-scene.v1',scene:{ ...blueprint,designs:[] } })),/missing design/)
+    assert.throws(()=>readWorldScene(JSON.stringify({ format:'merocosm.world-scene.v1',scene:{ ...blueprint,designs:[] } })),/missing design/)
     const places = blueprint.places.map(place=>place.id==='community'?{ ...place,parentId:'lab' }:place)
     await assert.rejects(worlds.command({ ...args,requestId:randomUUID(),blueprint:{ ...blueprint,places } }),/root|cycle/)
     assert.equal((await worlds.command({type:'list'})).worlds.length,2)

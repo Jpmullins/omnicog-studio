@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import { createSaltglassReach } from '../src/shared/survey-campus.js'
-import { harborSkiff, harborSkiffRoutes, skiffLapSeconds } from "@omnicog/worlds/ui/luma-harbor-skiffs"
-import { planHarborTransfers, transferCassette, transferClip, transferGantry, transferPreset, transferRack } from "@omnicog/worlds/ui/luma-harbor-transfer"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { harborSkiff, harborSkiffRoutes, skiffLapSeconds } from "@merocosm/worlds/ui/luma-harbor-skiffs"
+import { planHarborTransfers, transferCassette, transferClip, transferGantry, transferPreset, transferRack } from "@merocosm/worlds/ui/luma-harbor-transfer"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 async function load(asset: typeof transferGantry | typeof transferRack | typeof transferCassette | typeof harborSkiff) {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[asset])

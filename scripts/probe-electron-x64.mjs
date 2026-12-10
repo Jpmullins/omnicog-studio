@@ -10,8 +10,8 @@ const options = {
   desktop: ['--use-gl=desktop'],
 };
 for (const [name, flags] of Object.entries(options)) {
-  const profile = await mkdtemp('/tmp/omnicog-graphics-');
-  const child = spawn(process.argv[2], ['--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', '--user-data-dir=' + profile, ...flags, process.argv[3]], { env: { ...process.env, OMNICOG_DATA_DIR: profile + '/data' }, detached: true, stdio: ['ignore', 'ignore', 'pipe'] });
+  const profile = await mkdtemp('/tmp/merocosm-graphics-');
+  const child = spawn(process.argv[2], ['--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', '--user-data-dir=' + profile, ...flags, process.argv[3]], { env: { ...process.env, MEROCOSM_DATA_DIR: profile + '/data' }, detached: true, stdio: ['ignore', 'ignore', 'pipe'] });
   let log = '', socket;
   child.stderr.on('data', chunk => { log += chunk; });
   try {

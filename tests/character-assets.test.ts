@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
 import { AnimationMixer, Box3, Group, Mesh, SkinnedMesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { characterAssetIds, automaticCharacter, clipsForCharacter, lumaCharacterAssetIds } from "@omnicog/worlds/shared/character-assets"
-import { createAssetCharacter, retainCharacterLibrary } from "@omnicog/worlds/ui/agent-character-assets"
-import type { CharacterLibrary } from "@omnicog/worlds/ui/agent-character-assets"
+import { characterAssetIds, automaticCharacter, clipsForCharacter, lumaCharacterAssetIds } from "@merocosm/worlds/shared/character-assets"
+import { createAssetCharacter, retainCharacterLibrary } from "@merocosm/worlds/ui/agent-character-assets"
+import type { CharacterLibrary } from "@merocosm/worlds/ui/agent-character-assets"
 
 async function library() {
   const assets: CharacterLibrary = new Map()

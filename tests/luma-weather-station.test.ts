@@ -3,16 +3,16 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, DynamicDrawUsage, Matrix4, Mesh, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
+import { lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
 import { createWindwardStation } from '../src/shared/survey-campus.js'
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
-import { weatherStationClearance } from "@omnicog/worlds/ui/luma-flight-yard"
-import { flightConditions } from "@omnicog/worlds/ui/luma-flight-weather"
-import { makeWeatherStations } from "@omnicog/worlds/ui/luma-weather-station"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { campusLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { createCampusSurvey, planCampusSurvey } from "@omnicog/worlds/ui/luma-campus-survey"
-import { samplingTargets } from "@omnicog/worlds/ui/luma-survey-samples"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
+import { weatherStationClearance } from "@merocosm/worlds/ui/luma-flight-yard"
+import { flightConditions } from "@merocosm/worlds/ui/luma-flight-weather"
+import { makeWeatherStations } from "@merocosm/worlds/ui/luma-weather-station"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { campusLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { createCampusSurvey, planCampusSurvey } from "@merocosm/worlds/ui/luma-campus-survey"
+import { samplingTargets } from "@merocosm/worlds/ui/luma-survey-samples"
 
 test('The exported instrument floor mount, moving halves and material batches work in the runtime', async () => {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles['luma/weather-station'])

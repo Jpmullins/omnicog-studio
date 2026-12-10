@@ -12,7 +12,7 @@ import { WorkspaceSurface } from '../ui/WorkspaceSurface.js'
 import '../ui/styles.css'
 import './swarm.css'
 
-const host = new App({ name: 'Omnicog swarm viewer', version: '0.1.0' }, { availableDisplayModes: ['inline', 'fullscreen'] })
+const host = new App({ name: 'Merocosm swarm viewer', version: '0.1.0' }, { availableDisplayModes: ['inline', 'fullscreen'] })
 type HostContext = NonNullable<ReturnType<App['getHostContext']>>
 const status = { running: 'Running', paused: 'Paused', complete: 'Complete', canceled: 'Canceled' }
 

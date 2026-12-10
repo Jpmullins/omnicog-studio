@@ -15,16 +15,16 @@ builder.Logging.ClearProviders();
 builder.Logging.AddConsole(options => options.LogToStandardErrorThreshold = LogLevel.Trace);
 builder.Logging.SetMinimumLevel(LogLevel.Warning);
 
-var inbound = Encoding.UTF8.GetBytes("Bearer " + Required("OMNICOG_DOTNET_PEER_TOKEN"));
-var evidenceUri = new Uri(Required("OMNICOG_DOTNET_EVIDENCE_ENDPOINT"));
+var inbound = Encoding.UTF8.GetBytes("Bearer " + Required("MEROCOSM_DOTNET_PEER_TOKEN"));
+var evidenceUri = new Uri(Required("MEROCOSM_DOTNET_EVIDENCE_ENDPOINT"));
 if (evidenceUri.Scheme != "http" || evidenceUri.Host != "127.0.0.1" || !string.IsNullOrEmpty(evidenceUri.UserInfo))
     throw new ArgumentException("Use a loopback A2A evidence endpoint for this fixture.");
 using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false })
 {
     Timeout = TimeSpan.FromSeconds(15),
 };
-http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Required("OMNICOG_DOTNET_EVIDENCE_TOKEN"));
-IA2AClient transport = Required("OMNICOG_DOTNET_EVIDENCE_BINDING") switch
+http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Required("MEROCOSM_DOTNET_EVIDENCE_TOKEN"));
+IA2AClient transport = Required("MEROCOSM_DOTNET_EVIDENCE_BINDING") switch
 {
     ProtocolBindingNames.JsonRpc => new A2AClient(evidenceUri, http),
     ProtocolBindingNames.HttpJson => new A2AHttpJsonClient(evidenceUri, http),
@@ -34,11 +34,11 @@ using var transportLifetime = (IDisposable)transport;
 var evidenceAgent = transport.AsAIAgent();
 
 const string instructions = "Review the JSON evidence packet. Return exactly approve when corroborated is true, and exactly reject when it is false.";
-var model = Environment.GetEnvironmentVariable("OMNICOG_DOTNET_MODEL");
+var model = Environment.GetEnvironmentVariable("MEROCOSM_DOTNET_MODEL");
 AIAgent reviewAgent = string.IsNullOrEmpty(model)
     ? new ChatClientAgent(new DeterministicReviewClient(), instructions: instructions, name: reviewer)
     : new OpenAIClient(new ApiKeyCredential("local"), new OpenAIClientOptions
-        { Endpoint = new Uri(Required("OMNICOG_DOTNET_MODEL_URL")) })
+        { Endpoint = new Uri(Required("MEROCOSM_DOTNET_MODEL_URL")) })
         .GetChatClient(model).AsAIAgent(instructions: instructions, name: reviewer);
 
 builder.Services.AddKeyedSingleton<AIAgent>(reviewer, reviewAgent);

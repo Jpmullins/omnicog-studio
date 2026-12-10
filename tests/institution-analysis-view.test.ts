@@ -14,10 +14,10 @@ function report() {
 }
 test('Chat renders actual frozen work and future phases without inventing review rounds or authenticating counts', () => {
   const markup = renderToStaticMarkup(createElement(InstitutionAnalysis, { report: report(), currentRevision: 4 }))
-  assert.match(markup, /Checked by Omnicog/);assert.match(markup, /after overall phase 2 · Review phase 1/)
+  assert.match(markup, /Checked by Merocosm/);assert.match(markup, /after overall phase 2 · Review phase 1/)
   assert.match(markup, /Phase 1 · Drafting · 1 participant/);assert.match(markup, /Phase 2 · Review · 2 participants/)
   assert.match(markup, /Phase 3 · Review · 2 participants/)
-  assert.match(markup, /not observed experiments authenticated by Omnicog/)
+  assert.match(markup, /not observed experiments authenticated by Merocosm/)
   assert.match(markup, /Up to 1 registered automatic changes/)
   assert.doesNotMatch(markup, /second review|two review rounds|organization has changed/)
 })

@@ -8,7 +8,7 @@ import { societySchema } from '../src/shared/society.js'
 import { captureRepositoryEvidence } from '../src/daemon/repository-evidence.js'
 
 async function fixture() {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog committed files '))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm committed files '))
   const git = (...args: string[]) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim()
   git('init', '-q');git('config', 'user.name', 'Repository evidence test');git('config', 'user.email', 'test@example.invalid')
   const text = '\ufeff# Pinned notes\r\nAmount: 42\r\n\r\n'

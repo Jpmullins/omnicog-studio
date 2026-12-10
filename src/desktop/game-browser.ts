@@ -7,9 +7,9 @@ export class GameBrowser {
   private readonly active = new Map<string, BrowserWindow>()
 
   private create(id: string, show: boolean) {
-    const isolated = session.fromPartition('omnicog-game-' + randomUUID(), { cache: false })
+    const isolated = session.fromPartition('merocosm-game-' + randomUUID(), { cache: false })
     const window = new BrowserWindow({
-      width: 1020, height: 780, show: false, title: 'Omnicog · Game',
+      width: 1020, height: 780, show: false, title: 'Merocosm · Game',
       webPreferences: {
         session: isolated, sandbox: true, contextIsolation: true,
         nodeIntegration: false, webSecurity: true, devTools: false, backgroundThrottling: false,

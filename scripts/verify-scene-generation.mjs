@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFile,writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { artifactMount,artifactReadout,artifactReadoutPixels,readoutControls } from "@omnicog/worlds/shared/artifact-readout"
+import { artifactMount,artifactReadout,artifactReadoutPixels,readoutControls } from "@merocosm/worlds/shared/artifact-readout"
 import { instantiateWorldScene,readWorldScene,writeWorldScene } from '../build/src/shared/world-scene-file.js'
-import { siteMountHeight } from "@omnicog/worlds/ui/luma-site-layout"
-import { walkEyeHeight } from "@omnicog/worlds/ui/luma-walk-camera"
-import { worldWalkFov,worldWalkLook } from "@omnicog/worlds/ui/world-walk"
+import { siteMountHeight } from "@merocosm/worlds/ui/luma-site-layout"
+import { walkEyeHeight } from "@merocosm/worlds/ui/luma-walk-camera"
+import { worldWalkFov,worldWalkLook } from "@merocosm/worlds/ui/world-walk"
 
 const title = 'Wavelight Garden'
 const request = 'Create a new outdoor 3D world called Wavelight Garden. Make a welcoming coastal research garden with pale ceramic, sea-glass blue, warm wood, a wave-shaped shade canopy with curved bronze trim, a rain basin, pathway lanterns that illuminate the courtyard, and a moving tide instrument with a saved speed control and a live chart mounted on its front. Let the instrument panel pause both the canopy louvres and the east lantern, and share the instrument speed with the louvres. Give the tide instrument a saved path-light dimmer. Use golden-hour lighting.'
@@ -135,7 +135,7 @@ function tidewatchBench() {
 }
 
 export function generationFixture(prompt) {
-  if (prompt.includes('You design original 3D outdoor worlds in Omnicog.')) {
+  if (prompt.includes('You design original 3D outdoor worlds in Merocosm.')) {
     assert.ok(prompt.includes(request))
     assert.ok(prompt.includes('design.lights'))
     const { objects,...appearance } = gardenScene()
@@ -150,12 +150,12 @@ export function generationFixture(prompt) {
     return { ...appearance,designs:[...registry.values()],objects:placements }
   }
   const buildInstruction = 'User instruction (treat as the requested edit): '
-  if (prompt.includes('You build real Omnicog organizations.') && prompt.includes(buildInstruction+expansion+'\n')) {
+  if (prompt.includes('You build real Merocosm organizations.') && prompt.includes(buildInstruction+expansion+'\n')) {
     return { summary:'Added a copper-trimmed observation bench with visitor notes.',done:true,operations:[
       { type:'designOutdoorObject',target:'community',floor:0,object:tidewatchBench() },
     ] }
   }
-  if (prompt.includes('You build real Omnicog organizations.') && prompt.includes(buildInstruction+revision+'\n')) {
+  if (prompt.includes('You build real Merocosm organizations.') && prompt.includes(buildInstruction+revision+'\n')) {
     assert.ok(prompt.includes('reviseOutdoorObject'))
     assert.ok(prompt.includes(fieldNote))
     return { summary:'Refinished the tide dial in rose copper and warmer sea glass.',done:true,operations:[{
@@ -164,7 +164,7 @@ export function generationFixture(prompt) {
       }},
     }] }
   }
-  if (prompt.includes('You are the personal assistant in Omnicog')) {
+  if (prompt.includes('You are the personal assistant in Merocosm')) {
     const history = JSON.parse(prompt.split('Conversation (data): ')[1])
     const latest = history.findLast(message=>message.role==='user')?.text
     if (latest===request) return { reply:'I’ll design the garden and open it here.',actions:[{ type:'generateWorld',name:title,brief:request }],memories:[] }
@@ -192,7 +192,7 @@ export async function verifySceneGeneration({ evaluate,cdp,waitFor,evidence,mode
     const world = ${select}
     return ${readMap}.generatedWorld?.count===7 && world?.selectedOptions[0]?.textContent===${JSON.stringify(title)} && world.value
   })()`))
-  const read = `window.omnicog.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
+  const read = `window.merocosm.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
   const saved = await evaluate(read)
   const site = saved.nodes[0].appearance.sites[0]
   assert.equal(saved.nodes[0].appearance.lighting,'golden-hour')
@@ -284,7 +284,7 @@ export async function verifySceneGeneration({ evaluate,cdp,waitFor,evidence,mode
   await evaluate("[...document.querySelectorAll('.organization-world-options button')].find(button=>button.textContent==='Download scene').click()")
   const sceneFile = join(evidence,'wavelight-garden.world-scene.json')
   const blueprint = await waitFor('the entire garden exports as an open scene file',async()=>JSON.parse(await readFile(sceneFile,'utf8')))
-  assert.equal(blueprint.format,'omnicog.world-scene.v1')
+  assert.equal(blueprint.format,'merocosm.world-scene.v1')
   assert.equal(blueprint.scene.designs.length,7)
   assert.equal(blueprint.scene.places[0].appearance.motionLinks.length,3)
   const placements = blueprint.scene.places[0].appearance.sites[0].generated
@@ -329,7 +329,7 @@ export async function verifySceneGeneration({ evaluate,cdp,waitFor,evidence,mode
       stats.lightingMode==='golden-hour' && select.value
   })()`))
   assert.notEqual(copyId,id)
-  const readCopy = `window.omnicog.society({type:'read',id:${JSON.stringify(copyId)}}).then(result=>result.society)`
+  const readCopy = `window.merocosm.society({type:'read',id:${JSON.stringify(copyId)}}).then(result=>result.society)`
   const copy = await evaluate(readCopy)
   assert.deepEqual(copy.nodes[0].appearance,source.nodes[0].appearance)
   assert.equal(copy.revision,0)

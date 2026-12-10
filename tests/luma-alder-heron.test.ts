@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Matrix4, Mesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import { createAlderCanopy, createAlderRun } from '../src/shared/survey-campus.js'
-import { alderHeron, heronClip, heronPreview, heronShelf } from "@omnicog/worlds/ui/luma-alder-herons"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { alderHeron, heronClip, heronPreview, heronShelf } from "@merocosm/worlds/ui/luma-alder-herons"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 async function load(asset: typeof alderHeron | typeof heronShelf) {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[asset])

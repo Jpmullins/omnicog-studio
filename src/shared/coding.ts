@@ -42,7 +42,7 @@ export type CodingEvent = {
   kind: 'checkout' | 'command' | 'change' | 'check' | 'inference'
   text: string
   exitCode?: number
-  executor?: 'omnicog'
+  executor?: 'merocosm'
   output?: CodingCheckOutput
   inference?: CodingInference
 }

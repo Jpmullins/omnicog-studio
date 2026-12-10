@@ -41,7 +41,7 @@ test('First-connection failures explain model access, empty answers and slow loa
 })
 
 test('Readiness checks never save a profile, replace a saved provider or make a credential available', async context => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-readiness-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-readiness-'))
   const running = await serve(directory)
   let allowed = false
   context.mock.method(globalThis, 'fetch', async () => allowed

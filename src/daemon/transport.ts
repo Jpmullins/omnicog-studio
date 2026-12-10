@@ -3,12 +3,12 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 export function dataDirectory(): string {
-  if (process.env.OMNICOG_DATA_DIR) return process.env.OMNICOG_DATA_DIR
-  if (process.platform === 'darwin') return join(homedir(), 'Library', 'Application Support', 'Omnicog')
-  return join(process.env.XDG_CONFIG_HOME || join(homedir(), '.config'), 'Omnicog')
+  if (process.env.MEROCOSM_DATA_DIR) return process.env.MEROCOSM_DATA_DIR
+  if (process.platform === 'darwin') return join(homedir(), 'Library', 'Application Support', 'Merocosm')
+  return join(process.env.XDG_CONFIG_HOME || join(homedir(), '.config'), 'Merocosm')
 }
 
-export function call<T>(path: string, payload?: unknown, socketPath = join(dataDirectory(), 'omnicog.sock'), timeoutMs = 125_000): Promise<T> {
+export function call<T>(path: string, payload?: unknown, socketPath = join(dataDirectory(), 'merocosm.sock'), timeoutMs = 125_000): Promise<T> {
   return new Promise((resolve, reject) => {
     const input = payload === undefined ? undefined : JSON.stringify(payload)
     const req = request({
@@ -24,7 +24,7 @@ export function call<T>(path: string, payload?: unknown, socketPath = join(dataD
         try {
           const body = JSON.parse(Buffer.concat(chunks).toString())
           if (response.statusCode === 200) resolve(body)
-          else reject(new Error(body.error ?? 'The Omnicog daemon rejected the request.'))
+          else reject(new Error(body.error ?? 'The Merocosm daemon rejected the request.'))
         } catch (cause) {
           reject(cause)
         }

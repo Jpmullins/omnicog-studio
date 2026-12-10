@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Matrix4 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
-import { microgridClip, microgridConsole, microgridFlywheel } from "@omnicog/worlds/ui/luma-microgrid"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
+import { microgridClip, microgridConsole, microgridFlywheel } from "@merocosm/worlds/ui/luma-microgrid"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 test('The Blender microgrid poses follow wind, solar, stored energy, and charging aircraft on each floor', async () => {
   const library: PlaceLibrary = new Map(await Promise.all(([microgridFlywheel, microgridConsole] as const).map(async asset => {

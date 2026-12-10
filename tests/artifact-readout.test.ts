@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { artifactMount,artifactReadout,artifactReadoutPixels,readoutControlAt,readoutControls } from "@omnicog/worlds/shared/artifact-readout"
-import { applyArtifactDisplayAction,applyArtifactInputs,worldArtifact } from "@omnicog/worlds/shared/world-artifact"
-import { readWorldObject,writeWorldArtifact } from "@omnicog/worlds/shared/world-object-file"
-import { generatedDistrictObjects } from "@omnicog/worlds/shared/generated-design"
-import { generatedSiteGeometryKey } from "@omnicog/worlds/ui/generated-world-models"
+import { artifactMount,artifactReadout,artifactReadoutPixels,readoutControlAt,readoutControls } from "@merocosm/worlds/shared/artifact-readout"
+import { applyArtifactDisplayAction,applyArtifactInputs,worldArtifact } from "@merocosm/worlds/shared/world-artifact"
+import { readWorldObject,writeWorldArtifact } from "@merocosm/worlds/shared/world-object-file"
+import { generatedDistrictObjects } from "@merocosm/worlds/shared/generated-design"
+import { generatedSiteGeometryKey } from "@merocosm/worlds/ui/generated-world-models"
 import { applySocietyOperations,initialSociety } from '../src/shared/society.js'
 
 const definition = worldArtifact.parse({

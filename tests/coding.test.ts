@@ -53,7 +53,7 @@ output({type:'turn.completed'});
 `
 
 test('Coding swarm integrates two real Git patches and runs the verification checkout with a Codex event fixture', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-test-coding-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-test-coding-'))
   const repo = join(directory, 'source')
   const bin = join(directory, 'bin')
   const previousPath = process.env.PATH
@@ -109,7 +109,7 @@ test('Coding swarm integrates two real Git patches and runs the verification che
     process.env.PATH = bin + delimiter + previousPath
     const { runId } = await launch()
     assert.ok(runId)
-    assert.match(planningPrompt, /Omnicog saves the Git patch and command results separately/)
+    assert.match(planningPrompt, /Merocosm saves the Git patch and command results separately/)
     assert.match(planningPrompt, /Do not assign workers to copy diffs or verbatim test transcripts/)
     const readRun = async () => (await rpc<Snapshot>('/snapshot')).runs.find(run => run.id === runId)!
     let run = await readRun()

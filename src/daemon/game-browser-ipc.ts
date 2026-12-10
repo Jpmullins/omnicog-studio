@@ -10,7 +10,7 @@ export function desktopGameVerifier(): GameVerifier | undefined {
     if (result.success) pending.get(result.data.id)?.(result.data.checks, result.data.error)
   })
   return (candidate, abort) => new Promise((resolve, reject) => {
-    if (!process.connected) return reject(new Error('Open Omnicog Desktop to run the browser checks.'))
+    if (!process.connected) return reject(new Error('Open Merocosm Desktop to run the browser checks.'))
     const id = randomUUID()
     const signal = AbortSignal.any([abort, AbortSignal.timeout(22000)])
     const finish = (checks?: GameChecks, error?: string) => {

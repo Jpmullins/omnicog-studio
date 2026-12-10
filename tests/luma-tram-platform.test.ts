@@ -4,9 +4,9 @@ import test from 'node:test'
 import { AnimationMixer, Quaternion, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { societyNode } from '../src/shared/society.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { campusTramLines, createCampusTram } from "@omnicog/worlds/ui/luma-tram-route"
-import { boardingGateAsset, makeTramPlatforms, platformSignalAsset } from "@omnicog/worlds/ui/luma-tram-platform"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { campusTramLines, createCampusTram } from "@merocosm/worlds/ui/luma-tram-route"
+import { boardingGateAsset, makeTramPlatforms, platformSignalAsset } from "@merocosm/worlds/ui/luma-tram-platform"
 
 const stop = (id: string, x: number, z: number, rotation: number) => societyNode.parse({
   id, name: 'Tandem platform', kind: 'team', position: { x, z, floor: 1 }, appearance: { asset: 'luma/tram-station', rotation },

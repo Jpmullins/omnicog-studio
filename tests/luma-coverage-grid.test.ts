@@ -3,15 +3,15 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
 import { createSurveyRange } from '../src/shared/survey-campus.js'
-import { assignCoverageField, coverageField, coverageFields, coverageTileCount, coverageTileName, coverageTiles } from "@omnicog/worlds/ui/luma-coverage-grid"
-import { campusLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { flightConditions } from "@omnicog/worlds/ui/luma-flight-weather"
-import { createSectorSurvey, planSurveyRange } from "@omnicog/worlds/ui/luma-sector-survey"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { sitePropBounds } from "@omnicog/worlds/ui/luma-site-layout"
+import { assignCoverageField, coverageField, coverageFields, coverageTileCount, coverageTileName, coverageTiles } from "@merocosm/worlds/ui/luma-coverage-grid"
+import { campusLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { flightConditions } from "@merocosm/worlds/ui/luma-flight-weather"
+import { createSectorSurvey, planSurveyRange } from "@merocosm/worlds/ui/luma-sector-survey"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { sitePropBounds } from "@merocosm/worlds/ui/luma-site-layout"
 
 const range = createSurveyRange('Grid survey', 'grid')
 const nodes = range.nodes.slice(1)

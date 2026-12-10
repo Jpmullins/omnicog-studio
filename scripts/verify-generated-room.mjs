@@ -3,7 +3,7 @@ import { readFile,writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { enableSceneTools } from './verify-world-work.mjs'
 import { instantiateWorldScene,readWorldScene,sceneContents } from '../build/src/shared/world-scene-file.js'
-import { roomFloorSurface } from "@omnicog/worlds/shared/generated-room"
+import { roomFloorSurface } from "@merocosm/worlds/shared/generated-room"
 
 const name = 'Juniper Optics Studio'
 const request = 'Create Juniper Optics Studio, a welcoming indoor optics workshop in warm porcelain, ash and sea glass. Give it a custom animated prism instrument, a curved lamp, a wall of filter samples and a tool trolley. Leave a walking aisle and put saved scan controls, a dimmer, a live lamp reading and a notes panel on the instrument. Use an open layout with original furnishings.'
@@ -91,7 +91,7 @@ export function roomFixture(prompt) {
     assert.ok(prompt.includes(request))
     return studioPlan()
   }
-  if (prompt.includes('You are the personal assistant in Omnicog')) {
+  if (prompt.includes('You are the personal assistant in Merocosm')) {
     const messages = JSON.parse(prompt.split('Conversation (data): ')[1])
     if (messages.findLast(message=>message.role==='user')?.text===request) {
       return {reply:'I’ll build the studio and open it here.',actions:[{type:'generateWorld',name,brief:request}],memories:[]}
@@ -124,7 +124,7 @@ export async function verifyGeneratedRoom({ evaluate,cdp,waitFor,evidence,modelR
   const id = await waitFor('the new indoor studio opens with a moving prism, mounted display and room shell',()=>evaluate(
     `${select}?.selectedOptions[0]?.textContent===${JSON.stringify(name)} && ${room}?.count===4 &&
       ${room}.controlled.some(item=>item.elapsed>0) && ${room}.readouts.some(item=>item.blocks===3) && ${select}.value`))
-  const read = `window.omnicog.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society.nodes[0].appearance)`
+  const read = `window.merocosm.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society.nodes[0].appearance)`
   const saved = await evaluate(read)
   assert.equal(saved.layout,'room')
   assert.equal(saved.roomSites[0].generated.length,4)

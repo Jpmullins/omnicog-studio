@@ -78,7 +78,7 @@ function court() {
 }
 
 export function waterFixture(prompt) {
-  if (prompt.includes('You design original 3D outdoor worlds in Omnicog.')) {
+  if (prompt.includes('You design original 3D outdoor worlds in Merocosm.')) {
     assert.ok(prompt.includes(request) && prompt.includes('Water responds to wind, rain and sky light'))
     const objects = court()
     const designs = new Map()
@@ -89,7 +89,7 @@ export function waterFixture(prompt) {
       }),get designs() { return [...designs.values()] },
     }
   }
-  if (prompt.includes('You are the personal assistant in Omnicog') && prompt.includes(request)) {
+  if (prompt.includes('You are the personal assistant in Merocosm') && prompt.includes(request)) {
     return { reply:'I’ll build Tidelace Court and open it beside this conversation.',
       actions:[{type:'generateWorld',name,brief:request}],memories:[] }
   }
@@ -150,7 +150,7 @@ export async function verifyGeneratedWater({ evaluate,cdp,waitFor,evidence,model
     `${water}?.surfaces===1 && ${stats}.generatedWorld?.count===8 && document.querySelector('.assistant-dock .assistant-transcript')
       && document.querySelector('.organization-heading select')?.selectedOptions[0]?.textContent===${JSON.stringify(name)}
       && document.querySelector('.organization-heading select').value`))
-  const read = `window.omnicog.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
+  const read = `window.merocosm.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
   const saved = await evaluate(read)
   const pool = saved.nodes[0].appearance.sites[0].generated.find(item=>item.id==='tidelace-pool')
   assert.equal(pool.design.parts.find(item=>item.shape==='water').outline.length,12)

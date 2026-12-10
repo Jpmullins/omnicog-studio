@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { GeneratedObject,GeneratedPart } from "@omnicog/worlds/shared/generated-design"
-import { makeWorldWalkSpace, moveWorldWalk, walkSpawn, worldWalkGroundHeight } from "@omnicog/worlds/ui/world-walk"
-import type { WalkControl,WalkPose,WalkSpace } from "@omnicog/worlds/ui/world-walk"
+import type { GeneratedObject,GeneratedPart } from "@merocosm/worlds/shared/generated-design"
+import { makeWorldWalkSpace, moveWorldWalk, walkSpawn, worldWalkGroundHeight } from "@merocosm/worlds/ui/world-walk"
+import type { WalkControl,WalkPose,WalkSpace } from "@merocosm/worlds/ui/world-walk"
 
 const ground = { floor:0,x:0,z:0,width:25,depth:25 }
 const groundY = worldWalkGroundHeight(0,false)

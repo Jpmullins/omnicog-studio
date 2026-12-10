@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { characterAssetIds, characterLabels } from "@omnicog/worlds/shared/character-assets"
-import type { CharacterAssetId } from "@omnicog/worlds/shared/character-assets"
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
+import { characterAssetIds, characterLabels } from "@merocosm/worlds/shared/character-assets"
+import type { CharacterAssetId } from "@merocosm/worlds/shared/character-assets"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
 import type { SiteLayout } from '../shared/society.js'
-import type { WalkReport, WalkwayPreview } from "@omnicog/worlds/ui/luma-walkway-preview"
+import type { WalkReport, WalkwayPreview } from "@merocosm/worlds/ui/luma-walkway-preview"
 
 export function useWalkwayTour(layouts: readonly SiteLayout[], scope: string, available: boolean) {
   const graph = useMemo(() => planWalkwayRoutes(available ? layouts : []),[layouts,available])

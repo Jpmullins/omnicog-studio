@@ -3,24 +3,24 @@ import { readFile, stat } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, Color, Matrix4, Mesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { fieldOperationsSize, lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
+import { fieldOperationsSize, lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
 import { createEstuary, createLivingCampus, createOrchard, createSurveyCampus, createSurveyRange } from '../src/shared/survey-campus.js'
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
 import type { SiteLayout } from '../src/shared/society.js'
-import { campusLayout } from "@omnicog/worlds/ui/organization-landscape"
-import { makeSiteInstances, requiredPlaceAssets, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { flightConditions } from "@omnicog/worlds/ui/luma-flight-weather"
-import { createSectorSurvey, planSectorSurvey, planSurveyRange } from "@omnicog/worlds/ui/luma-sector-survey"
-import { createCampusTram } from "@omnicog/worlds/ui/luma-tram-route"
-import { createCampusSurvey, surveySites } from "@omnicog/worlds/ui/luma-campus-survey"
-import { aerialSurveyStation, orchardScanner, samplingAssets, samplingId, samplingStation, samplingTargets, waterlineProfiler } from "@omnicog/worlds/ui/luma-survey-samples"
+import { campusLayout } from "@merocosm/worlds/ui/organization-landscape"
+import { makeSiteInstances, requiredPlaceAssets, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { flightConditions } from "@merocosm/worlds/ui/luma-flight-weather"
+import { createSectorSurvey, planSectorSurvey, planSurveyRange } from "@merocosm/worlds/ui/luma-sector-survey"
+import { createCampusTram } from "@merocosm/worlds/ui/luma-tram-route"
+import { createCampusSurvey, surveySites } from "@merocosm/worlds/ui/luma-campus-survey"
+import { aerialSurveyStation, orchardScanner, samplingAssets, samplingId, samplingStation, samplingTargets, waterlineProfiler } from "@merocosm/worlds/ui/luma-survey-samples"
 
-import { canalWaterCuts, onCanalWater, sitePropBounds } from "@omnicog/worlds/ui/luma-site-layout"
-import { surveyFleetCapacities } from "@omnicog/worlds/ui/luma-survey-fleet"
-import { flightAtlasAsset } from "@omnicog/worlds/ui/luma-flight-atlas"
-import { surveyPadKey } from "@omnicog/worlds/ui/luma-flight-yard"
-import type { SurveyDockMode } from "@omnicog/worlds/ui/luma-flight-yard"
+import { canalWaterCuts, onCanalWater, sitePropBounds } from "@merocosm/worlds/ui/luma-site-layout"
+import { surveyFleetCapacities } from "@merocosm/worlds/ui/luma-survey-fleet"
+import { flightAtlasAsset } from "@merocosm/worlds/ui/luma-flight-atlas"
+import { surveyPadKey } from "@merocosm/worlds/ui/luma-flight-yard"
+import type { SurveyDockMode } from "@merocosm/worlds/ui/luma-flight-yard"
 
 const world = createSurveyCampus('LUMA Campus', 'sample-campus')
 const places = world.nodes.slice(1)

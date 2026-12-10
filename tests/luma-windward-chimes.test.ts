@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import score from "@omnicog/worlds/shared/luma-windward-chimes.json" with { type: 'json' }
-import { chimeNotesCrossed, chimeStereo, windwardChimeClip, windwardChimePeriod, windwardChimes } from "@omnicog/worlds/ui/luma-windward-chimes"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import score from "@merocosm/worlds/shared/luma-windward-chimes.json" with { type: 'json' }
+import { chimeNotesCrossed, chimeStereo, windwardChimeClip, windwardChimePeriod, windwardChimes } from "@merocosm/worlds/ui/luma-windward-chimes"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 test('Chime strikes follow authored contact, then the struck pipe recoils', async () => {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[windwardChimes])

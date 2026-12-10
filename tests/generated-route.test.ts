@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Matrix4,Vector3 } from 'three'
-import { generatedObject,generatedObjectRevision,reviseGeneratedObject } from "@omnicog/worlds/shared/generated-design"
-import { makeWorldRoutePath,worldRoute } from "@omnicog/worlds/shared/generated-route"
-import { linkedWorldMotion,motionLinkIssues } from "@omnicog/worlds/shared/world-motion"
-import type { WorldMotionLink } from "@omnicog/worlds/shared/world-motion"
-import { readWorldObject,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"
-import { siteLayoutBounds } from "@omnicog/worlds/ui/luma-site-layout"
-import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
-import { makeWorldWalkSpace,moveWorldWalk } from "@omnicog/worlds/ui/world-walk"
+import { generatedObject,generatedObjectRevision,reviseGeneratedObject } from "@merocosm/worlds/shared/generated-design"
+import { makeWorldRoutePath,worldRoute } from "@merocosm/worlds/shared/generated-route"
+import { linkedWorldMotion,motionLinkIssues } from "@merocosm/worlds/shared/world-motion"
+import type { WorldMotionLink } from "@merocosm/worlds/shared/world-motion"
+import { readWorldObject,writeWorldObject } from "@merocosm/worlds/shared/world-object-file"
+import { siteLayoutBounds } from "@merocosm/worlds/ui/luma-site-layout"
+import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
+import { makeWorldWalkSpace,moveWorldWalk } from "@merocosm/worlds/ui/world-walk"
 
 const route = worldRoute.parse({ mode:'loop',seconds:8,points:[[0,1,4],[4,1,0],[0,1,-4],[-4,1,0]] })
 const vehicle = generatedObject.parse({

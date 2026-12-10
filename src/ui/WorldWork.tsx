@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Code, Play, Scale } from 'lucide-react'
 import type { DesktopBridge } from '../shared/protocol.js'
 import type { WorldCommission, WorldHandoff, WorldWorkResult } from '../shared/world-work.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 import { readHandoffs } from './world-handoffs.js'
 import type { HandoffCursor } from './world-handoffs.js'
 

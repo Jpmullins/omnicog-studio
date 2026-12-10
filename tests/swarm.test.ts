@@ -192,7 +192,7 @@ test('An explicit thousand-agent workflow supports layered verification and reje
 })
 
 test('Schedules parallel tasks, hands off sources, and checks verification before completing', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-test-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-test-'))
   const prompts: string[] = []
   let releaseWorkers!: () => void
   const workers = new Promise<void>(resolve => { releaseWorkers = resolve })

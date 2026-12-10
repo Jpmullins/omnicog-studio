@@ -39,7 +39,7 @@ export async function verifyWorldEvolution({ evaluate, cdp, waitFor, evidence, l
     if (!document.querySelector('.evolution-panel') || document.querySelector('.organization-heading h1')?.textContent !== ${JSON.stringify(name)}) return null
     return document.querySelector('.organization-heading select')?.value
   })()`))
-  const get = () => evaluate(`window.omnicog.worldEvolution({ type: 'read', worldId: ${JSON.stringify(worldId)} })`)
+  const get = () => evaluate(`window.merocosm.worldEvolution({ type: 'read', worldId: ${JSON.stringify(worldId)} })`)
   assert.equal((await get()).state.laws.capacity, 8)
   if (live) assert.equal((await get()).state.providerId, 'package-world-model')
   await waitFor('the LUMA campus and crew to render', () => evaluate(`(() => {
@@ -62,7 +62,7 @@ export async function verifyWorldEvolution({ evaluate, cdp, waitFor, evidence, l
   assert(agreement.events.some(event => event.kind === 'decision' && event.actor && event.text.startsWith('Accepted')))
   if (!live) assert.equal(agreement.state.agreements[0].kind, 'appointment')
   if (live) assert(agreement.state.modelCalls >= 2)
-  const org = await evaluate(`window.omnicog.society({ type: 'read', id: ${JSON.stringify(worldId)} })`)
+  const org = await evaluate(`window.merocosm.society({ type: 'read', id: ${JSON.stringify(worldId)} })`)
   if (agreement.state.agreements[0].kind === 'appointment') {
     assert.equal(org.society.nodes.find(node => node.id === agreement.state.agreements[0].target).parentId, agreement.state.agreements[0].proposer)
     await waitFor('the 3D map to move the specialist out of the district', () => evaluate(`JSON.parse(document.querySelector('.organization-map')?.dataset.renderStats ?? '{}').nodes === 2`))
@@ -78,7 +78,7 @@ export async function verifyWorldEvolution({ evaluate, cdp, waitFor, evidence, l
   await evaluate(`document.querySelector('[aria-label="Close side panel"]').click()`)
   await waitFor('leaving the world view', () => evaluate(`document.querySelector('.assistant-side-panel')?.hidden === true`))
   const signal = { type: 'signal', worldId, requestId: randomUUID(), name: 'Queue spare', value: 1 }
-  await evaluate(`window.omnicog.worldEvolution(${JSON.stringify(signal)})`)
+  await evaluate(`window.merocosm.worldEvolution(${JSON.stringify(signal)})`)
   const task = await waitFor('an unattended scheduled follow-up', async () => (await get()).state.task)
   assert.match(task.detail, /Queue spare was 1/)
   await evaluate(`document.querySelector('button[aria-label="Worlds"]').click()`)
@@ -111,9 +111,9 @@ export async function verifyWorldEvolution({ evaluate, cdp, waitFor, evidence, l
     await waitFor('the field outpost control under Edit scene', () => click(toolbar, 'Add field outpost'))
     await waitFor('the second yard and its beacon', () => evaluate(`(${stats}).fieldBeacons === 1`))
     await evaluate(`(async () => {
-      const { society } = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(worldId)} });
+      const { society } = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(worldId)} });
       const specialist = society.nodes.find(node => node.id === ${JSON.stringify(agreement.state.agreements[0].target)});
-      await window.omnicog.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{ type: 'putNode', node: {
+      await window.merocosm.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{ type: 'putNode', node: {
         id: 'flight-observer', name: 'Flight observer', parentId: society.nodes.find(node => !node.parentId).id,
         kind: 'agent', position: { x: 0, z: 10, floor: 0 }, agent: specialist.agent,
         appearance: { character: 'luma-field', rotation: 0 }, purpose: 'Observe the concurrent survey test',
@@ -139,9 +139,9 @@ export async function verifyWorldEvolution({ evaluate, cdp, waitFor, evidence, l
       return current.supplyLoss !== shortage && current
     })
     await evaluate(`(async () => {
-      const { society } = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(worldId)} });
+      const { society } = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(worldId)} });
       const observer = society.nodes.find(node => node.id === 'flight-observer');
-      await window.omnicog.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{ type: 'putNode', node: {
+      await window.merocosm.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{ type: 'putNode', node: {
         ...observer, position: { ...observer.position, z: 14 },
       } }] });
     })()`)
@@ -172,7 +172,7 @@ const inspect = 'What is the saved resource demand for Woodshop?'
 const checklist = 'Make a first-day checklist from these two onboarding notes.'
 
 export function worldWorkbenchReply(prompt) {
-  if (prompt.includes('You build real Omnicog organizations.') && prompt.includes(customWorld)) return {
+  if (prompt.includes('You build real Merocosm organizations.') && prompt.includes(customWorld)) return {
     summary: 'Built three independent workshops with a representative in each.', done: true,
     operations: teams.flatMap((name, index) => {
       const id = name.toLowerCase()
@@ -198,7 +198,7 @@ export function worldWorkbenchReply(prompt) {
   }
   if (prompt.includes(checklist) && prompt.includes('Write the finished deliverable')) return '1. Create your account.\n2. Join the team channel.'
   if (prompt.includes(checklist) && prompt.includes('Return only JSON with action (report or wait)')) return { action: 'report', report: 'Both notes require a new account and team channel membership.' }
-  if (!prompt.includes('You are the personal assistant in Omnicog')) return
+  if (!prompt.includes('You are the personal assistant in Merocosm')) return
   const last = JSON.parse(prompt.split('Conversation (data): ').at(-1).split('\n\n')[0]).findLast(turn => turn.role === 'user')?.text
   if (last === checklist) return { reply: 'I’ll compare the notes and check the resulting checklist.', actions: [{ type: 'draftSwarm', objective: last }] }
   const open = last?.match(/^Open (.+) in the World panel\.$/)
@@ -219,7 +219,7 @@ export async function verifyWorldWorkbench({ evaluate, cdp, waitFor, evidence, a
     await input('#assistant-message', message)
     await waitFor('assistant send', () => click('.assistant-conversation form button', 'Send'))
   }
-  const read = (method, command) => evaluate(`window.omnicog.${method}(${JSON.stringify(command)})`)
+  const read = (method, command) => evaluate(`window.merocosm.${method}(${JSON.stringify(command)})`)
   await ask(build)
   const worldId = await waitFor('assistant-built world in the side panel', () => evaluate(`(() => {
     if (document.querySelector('.organization-heading h1')?.textContent !== ${JSON.stringify(customWorld)}) return null
@@ -444,7 +444,7 @@ const wikiLaunch = 'Run the Evidence review workflow on my pinned CSV.'
 const wikiRename = 'Rename Mira to Mira Chen and preserve her role and instructions.'
 
 export function worldWikiReply(prompt) {
-  if (prompt.includes('You build real Omnicog organizations.') && prompt.includes(wikiWorld)) {
+  if (prompt.includes('You build real Merocosm organizations.') && prompt.includes(wikiWorld)) {
     return { summary: 'Created the Research Guild, independent Evidence Council, and source-checking workflow.', done: true, operations: [
       { type: 'putNode', node: { id: 'research', parentId: 'community', kind: 'team', name: 'Research Guild',
         purpose: 'Trace each reported metric back to the supplied data before it is used.' } },
@@ -463,7 +463,7 @@ export function worldWikiReply(prompt) {
   }
   if (prompt.includes('[wiki-author]') && prompt.includes('Report what you found about the original claim')) return { kind: 'claim', text: 'The pinned CSV records one value of 42.', evidence: ['total'] }
   if (prompt.includes('[wiki-reviewer]') && prompt.includes('Judge the original claim')) return { kind: 'assessment', verdict: 'approve', text: 'The checked source supports the total of 42.', evidence: ['total'] }
-  if (!prompt.includes('You are the personal assistant in Omnicog')) return
+  if (!prompt.includes('You are the personal assistant in Merocosm')) return
   const user = JSON.parse(prompt.split('Conversation (data): ').at(-1).split('\n\n')[0]).findLast(turn => turn.role === 'user')
   const action = {
     [wikiBuild]: { type: 'buildInstitution', name: wikiWorld, instruction: wikiBuild },
@@ -485,7 +485,7 @@ export async function verifyWorldWiki({ evaluate, cdp, waitFor, evidence }) {
     await cdp('Input.insertText', { text: message })
     await waitFor('Send in the Assistant', () => click('.assistant-conversation form button', 'Send'))
   }
-  const read = (method, value) => evaluate(`window.omnicog.${method}(${JSON.stringify(value)})`)
+  const read = (method, value) => evaluate(`window.merocosm.${method}(${JSON.stringify(value)})`)
   const wiki = '.world-wiki'
   const wikiText = () => evaluate(`document.querySelector('${wiki}')?.innerText`)
   const openWiki = () => click('.assistant-transcript button', 'Open world wiki')

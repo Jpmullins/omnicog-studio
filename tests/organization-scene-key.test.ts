@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { organizationSceneKey } from "@omnicog/worlds/ui/organization-scene-key"
+import { organizationSceneKey } from "@merocosm/worlds/ui/organization-scene-key"
 import { societyNode } from '../src/shared/society.js'
 import type { SocietyNode } from '../src/shared/society.js'
 const options = { scopeId: 'world:room', interior: true, landscape: 'city' }

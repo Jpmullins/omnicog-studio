@@ -24,7 +24,7 @@ export function GuidanceComposer({ title = 'Swarm guidance', recipient = 'coordi
   const target = mode === 'coordinator' ? { id: 'coordinator', name: 'Coordinator' } : selected
   const draft = target && drafts.get(target.id)
   const message = draft?.text.trim()
-  const unavailable = !access ? 'Guidance is available in the desktop app for active Omnicog swarms.'
+  const unavailable = !access ? 'Guidance is available in the desktop app for active Merocosm swarms.'
     : !access.active ? 'This swarm has ended.'
     : replay ? 'Return to live to send guidance.'
     : !target ? 'Select an agent on the map or roster.'

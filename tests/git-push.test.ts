@@ -11,7 +11,7 @@ const execute = promisify(execFile)
 const branchRef = 'refs/heads/main'
 
 async function repository(t: TestContext) {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-push-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-push-'))
   t.after(() => rm(directory, { recursive: true, force: true }))
   const env = {
     PATH: process.env.PATH, GIT_CONFIG_GLOBAL: join(directory, 'gitconfig'), GIT_CONFIG_NOSYSTEM: '1',

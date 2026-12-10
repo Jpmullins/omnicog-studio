@@ -4,10 +4,10 @@ import test from 'node:test'
 import { Box3, Color, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Vector3 } from 'three'
 import type { Group } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { makeSurveyFleet, makeSurveySignals, selectSurveyDetail, surveyDetailLimit } from "@omnicog/worlds/ui/luma-survey-fleet"
-import type { SurveyDronePose } from "@omnicog/worlds/ui/luma-survey-fleet"
-import { surveyAirframes } from "@omnicog/worlds/ui/luma-airframes"
-import { sectorLiveries, surveyLiveries, surveyLiveryIds } from "@omnicog/worlds/shared/luma-survey-liveries"
+import { makeSurveyFleet, makeSurveySignals, selectSurveyDetail, surveyDetailLimit } from "@merocosm/worlds/ui/luma-survey-fleet"
+import type { SurveyDronePose } from "@merocosm/worlds/ui/luma-survey-fleet"
+import { surveyAirframes } from "@merocosm/worlds/ui/luma-airframes"
+import { sectorLiveries, surveyLiveries, surveyLiveryIds } from "@merocosm/worlds/shared/luma-survey-liveries"
 
 const loader = new GLTFLoader()
 async function model(name: string) {

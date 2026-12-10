@@ -4,7 +4,7 @@ import type { GitHubIssue, GitHubIssueComment, GitHubIssueComments } from '../sh
 import { issueSource } from '../shared/git-issue-source.js'
 import type { SwarmSource } from '../shared/protocol.js'
 import { renderDeliverableMarkdown } from './deliverable-markdown.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 const date = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' })
 const errorMessage = (cause: unknown) => (cause as Error).message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '')

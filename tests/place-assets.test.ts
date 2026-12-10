@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import test from 'node:test'
-import { defaultPlaceAsset, placeAssetIds, resolvePlaceAsset } from "@omnicog/worlds/shared/place-assets"
-import { isModularFacade } from "@omnicog/worlds/shared/luma-architecture-kit"
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
+import { defaultPlaceAsset, placeAssetIds, resolvePlaceAsset } from "@merocosm/worlds/shared/place-assets"
+import { isModularFacade } from "@merocosm/worlds/shared/luma-architecture-kit"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
 import { societyNode } from '../src/shared/society.js'
 
 test('Saved facade aliases resolve to bundled LUMA scenes without shipping the old catalog', async () => {
@@ -31,7 +31,7 @@ test('Place appearances admit only bundled models and keep stable choices across
 })
 
 test('Outposts and tram stations retain their model in the full map and district overviews', async () => {
-  const { requiredPlaceAssets } = await import("@omnicog/worlds/ui/organization-place-models")
+  const { requiredPlaceAssets } = await import("@merocosm/worlds/ui/organization-place-models")
   const district = societyNode.parse({ kind: 'community', id: 'district', name: 'District' })
   const places = (['luma/field-outpost', 'luma/tram-station'] as const).map((asset, index) => {
     const node = societyNode.parse({ kind: 'team', id: 'place-' + index, parentId: district.id, name: asset, appearance: { asset } })
@@ -45,7 +45,7 @@ test('Outposts and tram stations retain their model in the full map and district
 
 test('The LUMA habitat uses bundled models and instanced furnishings at room scale', async () => {
   const { BoxGeometry, MeshStandardMaterial, Matrix4 } = await import('three')
-  const { makePlaceInstances } = await import("@omnicog/worlds/ui/organization-place-models")
+  const { makePlaceInstances } = await import("@merocosm/worlds/ui/organization-place-models")
   const geometry = new BoxGeometry()
   const material = new MeshStandardMaterial()
   const library = new Map()
@@ -106,7 +106,7 @@ test('The LUMA habitat uses bundled models and instanced furnishings at room sca
 
 test('Shared architecture templates release GPU resources only after the last map leaves', async () => {
   const { BoxGeometry, MeshStandardMaterial, Texture } = await import('three')
-  const { retainPlaceLibrary } = await import("@omnicog/worlds/ui/organization-place-models")
+  const { retainPlaceLibrary } = await import("@merocosm/worlds/ui/organization-place-models")
   const geometry = new BoxGeometry(); const texture = new Texture(); const material = new MeshStandardMaterial({ map: texture }); let released = 0
   geometry.addEventListener('dispose', () => released++); material.addEventListener('dispose', () => released++); texture.addEventListener('dispose', () => released++)
   const library = new Map([['luma/studio-hall' as const, [{ geometry, material, width: 1, height: 1, depth: 1 }]]])
@@ -118,7 +118,7 @@ test('Shared architecture templates release GPU resources only after the last ma
 })
 
 test('An expanded campus only requests models used in the current view', async () => {
-  const { requiredPlaceAssets } = await import("@omnicog/worlds/ui/organization-place-models")
+  const { requiredPlaceAssets } = await import("@merocosm/worlds/ui/organization-place-models")
   const greenhouse = societyNode.parse({ id: 'growing-house', name: 'Growing house', kind: 'team', appearance: { asset: 'luma/greenhouse', roomStyle: 'habitat-lab' } })
   const depot = societyNode.parse({ id: 'supply', name: 'Depot', kind: 'team', appearance: { asset: 'luma/supply-depot' } })
   const heights = new Map(), contents = new Map()
@@ -131,7 +131,7 @@ test('An expanded campus only requests models used in the current view', async (
 
 test('Room rotation moves its actual furnishings together and districts summarize only existing places', async () => {
   const { BoxGeometry, MeshStandardMaterial, Matrix4, Vector3 } = await import('three')
-  const { makePlaceInstances } = await import("@omnicog/worlds/ui/organization-place-models")
+  const { makePlaceInstances } = await import("@merocosm/worlds/ui/organization-place-models")
   const geometry = new BoxGeometry(); const material = new MeshStandardMaterial(); const library = new Map(Object.keys(lumaAssetFiles).map(id => [id as keyof typeof lumaAssetFiles, [{ geometry, material, width: 1, height: 1, depth: 1 }]]))
   const office = societyNode.parse({ id: 'office', name: 'Office', kind: 'office', appearance: { rotation: 1, roomStyle: 'office' } })
   const room = makePlaceInstances([office], new Map(), new Map(), library, false, true); room.transform(office.id, { x: 5, z: 6, floor: 2 })

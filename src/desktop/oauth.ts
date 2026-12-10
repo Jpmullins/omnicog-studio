@@ -22,13 +22,13 @@ export async function oauthCallback(signal: AbortSignal, options?: LoopbackOptio
       request.headers.host === url.host && url.searchParams.getAll('state').length === 1 &&
       url.searchParams.get('state') === state && request.method === 'GET'
     if (!match || !url) {
-      response.writeHead(404, { 'content-type': 'text/plain' }).end('No pending Omnicog callback.')
+      response.writeHead(404, { 'content-type': 'text/plain' }).end('No pending Merocosm callback.')
       return
     }
     response.writeHead(200, {
       'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store',
       'content-security-policy': "default-src 'none'",
-    }).end('You may return to Omnicog and close this tab.')
+    }).end('You may return to Merocosm and close this tab.')
     success(url)
   })
   const abort = () => failure(new Error(signal.aborted ? 'Sign-in canceled.' : 'Sign-in timed out.'))
@@ -64,7 +64,7 @@ export async function authorize(build: AuthorizationUrl, signal: AbortSignal, op
     if (url.protocol !== 'https:') throw new Error('Sign-in requires an HTTPS authorization service.')
     loopback.signal.throwIfAborted()
     try { await open(url.href) }
-    catch { throw new Error('Omnicog could not open the system browser for sign-in.') }
+    catch { throw new Error('Merocosm could not open the system browser for sign-in.') }
     return { url: await loopback.callback, nonce, verifier, redirectUri }
   } finally {
     loopback.close()

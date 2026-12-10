@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
 import { createSurveyRange } from '../src/shared/survey-campus.js'
-import type { SurveyDock, SurveyDockMode } from "@omnicog/worlds/ui/luma-flight-yard"
-import { dispatchBoard, dispatchDrumCount, dispatchDrumName } from "@omnicog/worlds/ui/luma-survey-dispatch"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { campusLayout } from "@omnicog/worlds/ui/organization-landscape"
+import type { SurveyDock, SurveyDockMode } from "@merocosm/worlds/ui/luma-flight-yard"
+import { dispatchBoard, dispatchDrumCount, dispatchDrumName } from "@merocosm/worlds/ui/luma-survey-dispatch"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { campusLayout } from "@merocosm/worlds/ui/organization-landscape"
 
 test('The published dispatch board preserves its 24 Blender pivots and the range places one overlook outside each apron', async () => {
   const source = await readFile('public/luma-assets/' + lumaAssetFiles[dispatchBoard])

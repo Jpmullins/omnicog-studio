@@ -38,7 +38,7 @@ export const calibrationAuditSchema = z.strictObject({ payload: auditPayload, si
 type Audit = z.infer<typeof calibrationAuditSchema>
 
 function signingBytes(payload: Audit['payload']) {
-  return Buffer.from(canonicalJson({ kind: 'omnicog-calibration-audit', payload }))
+  return Buffer.from(canonicalJson({ kind: 'merocosm-calibration-audit', payload }))
 }
 
 export function signCalibrationAudit(input: unknown, key: KeyObject): Audit {

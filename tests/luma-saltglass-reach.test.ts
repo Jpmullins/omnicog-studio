@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Euler, InstancedMesh, Matrix4, Mesh, SpotLight, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import saltglass from "@omnicog/worlds/shared/luma-saltglass.json" with { type: 'json' }
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
+import { lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import saltglass from "@merocosm/worlds/shared/luma-saltglass.json" with { type: 'json' }
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
 import { createSaltglassReach } from '../src/shared/survey-campus.js'
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { canalWaterCuts, sitePropElevation, siteWaterCuts } from "@omnicog/worlds/ui/luma-site-layout"
-import { coastalFlightRoutes, coastalTern, sampleCoastalFlight } from "@omnicog/worlds/ui/luma-coastal-flock"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { canalWaterCuts, sitePropElevation, siteWaterCuts } from "@merocosm/worlds/ui/luma-site-layout"
+import { coastalFlightRoutes, coastalTern, sampleCoastalFlight } from "@merocosm/worlds/ui/luma-coastal-flock"
 
 const lighthouse = 'luma/saltglass-lighthouse'
 

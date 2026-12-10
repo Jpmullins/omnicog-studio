@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { DesktopBridge } from '../shared/protocol.js'
 import { auditReviewLimit } from "../shared/audit-review.js"
 import type { AuditSummary, AuditDetail } from "../shared/audit-review.js"
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 export type AuditRequest = { key: string; name: string; text?: string }
 const label = (value: string) => ({ approved: 'Approved', rejected: 'Rejected', inconclusive: 'Inconclusive', complete: 'Complete', 'not-started': 'Not started', 'awaiting-adjudication': 'Awaiting a human ruling', running: 'In progress', paused: 'Paused', canceled: 'Canceled', blocked: 'Needs attention', interrupted: 'Interrupted', 'budget-breached': 'Budget exceeded' })[value] ?? value
 const visibility = (value: string) => ({ 'self-only': 'no shared drafts', 'anonymized-claims': 'anonymous claims', 'evidence-only': 'evidence references only', 'evidence-packets': 'checked evidence packets' })[value] ?? value
@@ -22,7 +22,7 @@ export function WorkflowAuditReader({ desktop, initial, consumed, close }: { des
     stop();const current = generation.current, id = crypto.randomUUID();active.current = id
     setName(fileName);setSummary(undefined);setDetail(undefined);setSelected('');setExpectedHash('');setQuery('');setSearch('');setPage(0);setError('');setLoading(true)
     try {
-      if (!api.current) throw new Error('Open the latest Omnicog desktop app to review audit files.')
+      if (!api.current) throw new Error('Open the latest Merocosm desktop app to review audit files.')
       const text = await read();if (current !== generation.current) return
       const reply = await api.current({ type: 'open', id, text });if (current !== generation.current || reply.canceled) return
       if (!reply.summary) throw new Error('The audit reader returned no verified snapshot.')
@@ -51,7 +51,7 @@ export function WorkflowAuditReader({ desktop, initial, consumed, close }: { des
     <div className="audit-reader">
       <div className="audit-reader-open"><button type="button" className="quiet" disabled={!api.current} onClick={() => fileInput.current?.click()}>Open an audit file</button><input ref={fileInput} hidden type="file" aria-label="Open workflow audit file" accept=".json,application/json" disabled={!api.current} onChange={event => {
         const file = event.currentTarget.files?.[0];event.currentTarget.value = ''
-        if (file) void openDocument(file.name, async () => { if (!file.size || file.size > auditReviewLimit) throw new Error('Choose an Omnicog workflow audit up to 64 MiB.');return file.text() })
+        if (file) void openDocument(file.name, async () => { if (!file.size || file.size > auditReviewLimit) throw new Error('Choose an Merocosm workflow audit up to 64 MiB.');return file.text() })
       }} /><span>{name}</span></div>
       <p className="muted">Read-only, on this Mac. Opening an audit does not import its organization, contact a model, or run agents.</p>
       <p role="status">{loading ? 'Verifying this snapshot… You can close this window to cancel.' : summary ? `Record checks passed. ${summary.units.length} workflow steps available to review.` : ''}</p>

@@ -12,7 +12,7 @@ const desktopOutput = join(root, 'build', 'worker')
 const desktop = process.argv.includes('--desktop')
 const npmCli = process.env.npm_execpath
 if (!npmCli) throw new Error('Run npm run package:worker to build the worker package.')
-const staging = await mkdtemp(join(tmpdir(), 'omnicog-worker-package-'))
+const staging = await mkdtemp(join(tmpdir(), 'merocosm-worker-package-'))
 
 try {
   const app = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
@@ -36,9 +36,9 @@ try {
   }
 
   const manifest = {
-    name: '@omnicog/worker', version: app.version, description: 'Headless A2A worker for Omnicog swarms',
+    name: '@merocosm/worker', version: app.version, description: 'Headless A2A worker for Merocosm swarms',
     license: app.license, homepage: app.homepage, engines: app.engines,
-    bin: { 'omnicog-worker': 'worker.mjs' }, files: [...files, 'LICENSE'], dependencies,
+    bin: { 'merocosm-worker': 'worker.mjs' }, files: [...files, 'LICENSE'], dependencies,
     bundleDependencies: Object.keys(dependencies),
   }
   lock.name = manifest.name
@@ -56,7 +56,7 @@ try {
   execFileSync(process.execPath, [join(staging, 'worker.mjs'), '--help'], { cwd: staging, stdio: 'ignore' })
   const archive = execFileSync(process.execPath, [npmCli, 'pack', '--ignore-scripts', '--quiet', '--pack-destination', desktop ? staging : release],
     { cwd: staging, encoding: 'utf8' }).trim()
-  if (desktop) await copyFile(join(staging, archive), join(desktopOutput, 'omnicog-worker.tgz'))
+  if (desktop) await copyFile(join(staging, archive), join(desktopOutput, 'merocosm-worker.tgz'))
   else console.log(join(release, archive))
 } finally {
   await rm(staging, { recursive: true, force: true })

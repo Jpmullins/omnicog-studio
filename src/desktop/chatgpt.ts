@@ -228,7 +228,7 @@ export class ChatgptPlan {
           scope: 'openid profile email offline_access resource.invoke ' + usageScope,
           resource, state, nonce, code_challenge_method: 'S256', code_challenge: challenge,
         }).toString()
-        if (!account) url.searchParams.set('agent_name_hint', 'Omnicog')
+        if (!account) url.searchParams.set('agent_name_hint', 'Merocosm')
         else {
           if (account.profile?.identity) url.searchParams.set('id_token_hint', account.profile.identity)
           if (account.profile?.identity && !hasPlan(account.profile.scope) && account.profile.expiresAt > 0) url.searchParams.set('prompt', 'consent')
@@ -342,7 +342,7 @@ export class ChatgptPlan {
       const disconnected = profile ? { ...profile, access: undefined, refresh: undefined, identity: undefined, scope: '', expiresAt: 0 } : undefined
       account.profile = disconnected
       await this.deps.vault.update(account.id, disconnected ? JSON.stringify(disconnected) : '')
-      message = remotelyRevoked ? 'Signed out of this ChatGPT account.' : 'Signed out locally. Remote revocation was not confirmed. You can disconnect Omnicog in ChatGPT settings.'
+      message = remotelyRevoked ? 'Signed out of this ChatGPT account.' : 'Signed out locally. Remote revocation was not confirmed. You can disconnect Merocosm in ChatGPT settings.'
     }
     return { accounts: this.list(), message, models }
   }

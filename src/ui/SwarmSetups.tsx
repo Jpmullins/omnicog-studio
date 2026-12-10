@@ -4,7 +4,7 @@ import { ArrowRight, Pencil, Trash2, UsersRound } from 'lucide-react'
 import type { Command, Provider, Result } from '../shared/protocol.js'
 import type { SwarmSetup } from "../shared/swarm-setup.js"
 import { swarmTopologies } from "../shared/topology.js"
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 export type SetupAction = { type: 'save'; runId: string; name: string } | { type: 'rename' | 'remove'; setup: SwarmSetup }
 

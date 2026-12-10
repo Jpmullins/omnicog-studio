@@ -18,7 +18,7 @@ import { sample } from '../src/shared/templates.js'
 import { exampleWorkspace } from "../src/shared/workspace.js"
 
 async function createDaemon(t: TestContext) {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-mcp-share-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-mcp-share-'))
   const daemon = await serve(directory)
   t.after(async () => {
     await daemon.mcpShare.close()

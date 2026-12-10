@@ -3,10 +3,10 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { societyNode } from '../src/shared/society.js'
-import { lumaGrounds } from "@omnicog/worlds/ui/luma-grounds"
-import { freightCargoMount, planLumaRover, roverScale } from "@omnicog/worlds/ui/luma-rover-route"
-import { assembleLumaRover } from "@omnicog/worlds/ui/luma-rover"
-import { createCampusFreight, freightShelf } from "@omnicog/worlds/ui/luma-campus-freight"
+import { lumaGrounds } from "@merocosm/worlds/ui/luma-grounds"
+import { freightCargoMount, planLumaRover, roverScale } from "@merocosm/worlds/ui/luma-rover-route"
+import { assembleLumaRover } from "@merocosm/worlds/ui/luma-rover"
+import { createCampusFreight, freightShelf } from "@merocosm/worlds/ui/luma-campus-freight"
 import { createLivingCampus } from '../src/shared/survey-campus.js'
 
 const loader = new GLTFLoader()

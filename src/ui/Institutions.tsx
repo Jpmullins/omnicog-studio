@@ -5,7 +5,7 @@ import { observationAt } from "../shared/observation.js"
 import type { Observation } from "../shared/observation.js"
 import type { DesktopBridge } from '../shared/protocol.js'
 import { Institution } from './Institution.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 import { Observe } from './Observe.js'
 
 type Send = DesktopBridge['institutionControl']

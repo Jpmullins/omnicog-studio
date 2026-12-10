@@ -3,16 +3,16 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, BoxGeometry, Group, MeshBasicMaterial, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { createAssetCharacter } from "@omnicog/worlds/ui/agent-character-assets"
-import type { CharacterLibrary } from "@omnicog/worlds/ui/agent-character-assets"
-import { canopyDriftClip, lumaAssetFiles, lumaConservatoryFiles, lumaRoomForPlace, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import type { LumaAssetId } from "@omnicog/worlds/shared/luma-assets"
-import { roomFurnishingCatalog } from "@omnicog/worlds/shared/room-furnishing-catalog"
-import { intersectsFurniture, routeAcrossRoom } from "@omnicog/worlds/ui/luma-room-routing"
-import { makeLumaRoomWork } from "@omnicog/worlds/ui/luma-room-work"
-import { roomLayoutForPlace } from "@omnicog/worlds/ui/luma-room-layout"
-import { makePlaceInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { createAssetCharacter } from "@merocosm/worlds/ui/agent-character-assets"
+import type { CharacterLibrary } from "@merocosm/worlds/ui/agent-character-assets"
+import { canopyDriftClip, lumaAssetFiles, lumaConservatoryFiles, lumaRoomForPlace, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import type { LumaAssetId } from "@merocosm/worlds/shared/luma-assets"
+import { roomFurnishingCatalog } from "@merocosm/worlds/shared/room-furnishing-catalog"
+import { intersectsFurniture, routeAcrossRoom } from "@merocosm/worlds/ui/luma-room-routing"
+import { makeLumaRoomWork } from "@merocosm/worlds/ui/luma-room-work"
+import { roomLayoutForPlace } from "@merocosm/worlds/ui/luma-room-layout"
+import { makePlaceInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 import { createArcadeDistrict } from '../src/shared/survey-campus.js'
 import { societyNode } from '../src/shared/society.js'
 

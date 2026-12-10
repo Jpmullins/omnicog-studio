@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, Mesh, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
 import { createTransitGarden } from '../src/shared/survey-campus.js'
-import { finchBirdbath, gardenFinch, gardenFinchClip, gardenFinchLimit, makeGardenFinches } from "@omnicog/worlds/ui/luma-garden-finches"
-import { sitePropElevation } from "@omnicog/worlds/ui/luma-site-layout"
+import { finchBirdbath, gardenFinch, gardenFinchClip, gardenFinchLimit, makeGardenFinches } from "@merocosm/worlds/ui/luma-garden-finches"
+import { sitePropElevation } from "@merocosm/worlds/ui/luma-site-layout"
 
 test('Transit Garden places two reusable birdbaths clear of the pedestrian deck', () => {
   const world = createTransitGarden('Transit Garden', 'test-finch-bath')

@@ -20,12 +20,12 @@ export function openCodeConfig(kind: Provider['kind'], model: string, allowEdits
     autoupdate: false,
     snapshot: false,
     formatter: false,
-    model: 'omnicog/assigned',
+    model: 'merocosm/assigned',
     agents: { build: { steps: 20 } },
     providers: {
-      omnicog: {
-        name: 'Omnicog',
-        env: ['OMNICOG_RELAY_KEY'],
+      merocosm: {
+        name: 'Merocosm',
+        env: ['MEROCOSM_RELAY_KEY'],
         package: packages[kind],
         settings: { baseURL: 'http://127.0.0.1:8765' + (kind === 'gemini' ? '/v1beta' : '/v1') },
         models: {
@@ -39,7 +39,7 @@ export function openCodeConfig(kind: Provider['kind'], model: string, allowEdits
     },
     policies: [
       { action: 'provider.use', resource: '*', effect: 'deny' },
-      { action: 'provider.use', resource: 'omnicog', effect: 'allow' },
+      { action: 'provider.use', resource: 'merocosm', effect: 'allow' },
       ...['plugin.use', 'mcp.use', 'skill.use', 'websearch.use', 'integration.connect'].map(action => ({ action, resource: '*', effect: 'deny' })),
       ...(!allowEdits ? [{ action: 'tool.use', resource: 'edit:*', effect: 'deny' }] : []),
     ],
@@ -123,11 +123,11 @@ export async function runOpenCode(binary: string, options: {
       'End with one JSON object matching this schema: ' + JSON.stringify(options.schema),
     ].join('\n'),
     environment: [
-      'OMNICOG_RELAY_KEY=omnicog-relay', 'OPENCODE_DISABLE_PROJECT_CONFIG=1', 'OPENCODE_CONFIG_PROJECT_DISABLE=1',
+      'MEROCOSM_RELAY_KEY=merocosm-relay', 'OPENCODE_DISABLE_PROJECT_CONFIG=1', 'OPENCODE_CONFIG_PROJECT_DISABLE=1',
       'OPENCODE_DISABLE_MODELS_FETCH=1', 'OPENCODE_DISABLE_FREE_MODELS=1', 'OPENCODE_DISABLE_AUTOUPDATE=1',
       'OPENCODE_EXPERIMENTAL_DISABLE_LSP=1',
     ],
-    args: ['run', '--standalone', '--format', 'json', '--archived', '--model', 'omnicog/assigned'],
+    args: ['run', '--standalone', '--format', 'json', '--archived', '--model', 'merocosm/assigned'],
     read: openCodeEventReader(options.event),
   })
 }

@@ -5,13 +5,13 @@ import { fileURLToPath } from 'node:url'
 
 const studio = fileURLToPath(new URL('..', import.meta.url))
 const staging = join(studio, '.dependencies')
-const core = resolve(process.env.OMNICOG_CORE_DIR ?? join(studio, '../omnicog'))
-const worlds = resolve(process.env.OMNICOG_WORLDS_DIR ?? join(studio, '../omnicog-worlds'))
+const core = resolve(process.env.MEROCOSM_CORE_DIR ?? join(studio, '../merocosm'))
+const worlds = resolve(process.env.MEROCOSM_WORLDS_DIR ?? join(studio, '../merocosm-worlds'))
 const frozenLock = process.argv.includes('--frozen-lock')
 const npm = (cwd, ...args) => execFileSync(process.execPath, [process.env.npm_execpath, ...args], { cwd, stdio: 'inherit' })
 const dependencies = [
-  { directory: core, name: '@omnicog/core', build: 'build' },
-  { directory: worlds, name: '@omnicog/worlds', build: 'build:library' },
+  { directory: core, name: '@merocosm/core', build: 'build' },
+  { directory: worlds, name: '@merocosm/worlds', build: 'build:library' },
 ]
 const packages = []
 
@@ -31,14 +31,14 @@ for (const { directory, name, build } of dependencies) {
   })
 }
 
-// Link the 3D LUMA asset tree from OmniCog Worlds into Studio's public/ directory.
+// Link the 3D LUMA asset tree from Merocosm Worlds into Studio's public/ directory.
 const worldsPublic = await realpath(join(worlds, 'public'))
 const studioPublic = join(studio, 'public')
 const existing = await lstat(studioPublic).catch(error => {
   if (error.code !== 'ENOENT') throw error
 })
 if (existing) {
-  if (!existing.isSymbolicLink()) throw new Error('Move the existing Studio public folder before linking OmniCog Worlds assets.')
+  if (!existing.isSymbolicLink()) throw new Error('Move the existing Studio public folder before linking Merocosm Worlds assets.')
   if (resolve(studio, await readlink(studioPublic)) !== worldsPublic) {
     await unlink(studioPublic)
     await symlink(worldsPublic, studioPublic, 'junction')

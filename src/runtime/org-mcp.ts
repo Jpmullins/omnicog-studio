@@ -20,7 +20,7 @@ export async function organizationMcpServer(manifestPath: string, read: Reader) 
   const manifest = manifestSchema.parse(JSON.parse(await read(manifestPath, 256 * 1024)))
   const grants = new Map(manifest.runs.map(({ id, head, archive }) => [id, { head, path: resolve(dirname(manifestPath), archive) }]))
   if (grants.size !== manifest.runs.length) throw new Error('The institution grant includes duplicate run IDs.')
-  const server = new McpServer({ name: 'omnicog-institution', version: '0.1.0' })
+  const server = new McpServer({ name: 'merocosm-institution', version: '0.1.0' })
 
   async function inspect(id: string, head: string) {
     const pin = grants.get(id)

@@ -9,7 +9,7 @@ This exercise covers the additional metrology estimators and their actual model 
 ```sh
 node build/src/daemon/cli.js org probe \
   --input research/experiments/paired-context-probes/plan.json \
-  --report /tmp/omnicog-paired-context-probes.json
+  --report /tmp/merocosm-paired-context-probes.json
 ```
 
 ## Local model results

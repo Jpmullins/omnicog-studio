@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { generatedDesignPart,generatedObject } from "@omnicog/worlds/shared/generated-design"
-import type { GeneratedWater } from "@omnicog/worlds/shared/generated-design"
-import { readWorldObject,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"
-import { changePartShape } from "@omnicog/worlds/ui/generated-asset-design"
-import { generatedWaterGeometry } from "@omnicog/worlds/ui/generated-water"
-import { makeGeneratedAssetFigure,makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
-import { makeWorldWalkSpace,moveWorldWalk } from "@omnicog/worlds/ui/world-walk"
+import { generatedDesignPart,generatedObject } from "@merocosm/worlds/shared/generated-design"
+import type { GeneratedWater } from "@merocosm/worlds/shared/generated-design"
+import { readWorldObject,writeWorldObject } from "@merocosm/worlds/shared/world-object-file"
+import { changePartShape } from "@merocosm/worlds/ui/generated-asset-design"
+import { generatedWaterGeometry } from "@merocosm/worlds/ui/generated-water"
+import { makeGeneratedAssetFigure,makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
+import { makeWorldWalkSpace,moveWorldWalk } from "@merocosm/worlds/ui/world-walk"
 
 const water:GeneratedWater = {
   shape:'water',material:'water',outline:[[-.5,0],[0,-.5],[.5,0],[0,.5]],at:[0,.14,0],size:[6,.04,4],

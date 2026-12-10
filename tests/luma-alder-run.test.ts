@@ -3,16 +3,16 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, Matrix4, MeshStandardMaterial, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import alder from "@omnicog/worlds/shared/luma-alder-run.json" with { type: 'json' }
-import walkways from "@omnicog/worlds/shared/luma-walkways.json" with { type: 'json' }
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
-import { makeWalkwaySnap, walkwayPorts } from "@omnicog/worlds/shared/luma-walkways"
+import alder from "@merocosm/worlds/shared/luma-alder-run.json" with { type: 'json' }
+import walkways from "@merocosm/worlds/shared/luma-walkways.json" with { type: 'json' }
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
+import { makeWalkwaySnap, walkwayPorts } from "@merocosm/worlds/shared/luma-walkways"
 import { createAlderCanopy, createAlderRun } from '../src/shared/survey-campus.js'
-import { makeEnvironmentFinishes, isChannelWater } from "@omnicog/worlds/ui/luma-environment-finishes"
-import { canalWaterCuts, cutLandRects, siteWaterCuts, sitePropElevation } from "@omnicog/worlds/ui/luma-site-layout"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { makeEnvironmentFinishes, isChannelWater } from "@merocosm/worlds/ui/luma-environment-finishes"
+import { canalWaterCuts, cutLandRects, siteWaterCuts, sitePropElevation } from "@merocosm/worlds/ui/luma-site-layout"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 test('Alder Run cuts one continuous 20-meter channel and supports a raised walking route under rotation', () => {
   const { sites } = createAlderRun('Alder Run', 'alder-test').nodes[0].appearance!

@@ -35,7 +35,7 @@ export function workerAddress(value: string): URL {
   return url
 }
 
-const pairingCodePrefix = 'omnicog-worker:v1:'
+const pairingCodePrefix = 'merocosm-worker:v1:'
 export const workerPairingCodeLimit = 4096
 export const workerToken = z.string().regex(/^[\x21-\x7e]{24,256}$/)
 const workerPairing = z.strictObject({ url: workerSchema.shape.baseUrl, token: workerToken })
@@ -62,8 +62,8 @@ export const workerInfoSchema = z.object({
   model: z.string().trim().min(1).max(200),
   slots: z.number().int().min(1).max(32),
 })
-export const workerExtension = 'urn:omnicog:a2a:inference:1'
-export const workerMeteredExtension = 'urn:omnicog:a2a:metered-inference:1'
+export const workerExtension = 'urn:merocosm:a2a:inference:1'
+export const workerMeteredExtension = 'urn:merocosm:a2a:metered-inference:1'
 export const workerMeteredRequest = z.strictObject({
   system: z.string().min(1).max(32_000),
   maxOutputTokens: z.number().int().min(1).max(1_000_000),
@@ -80,7 +80,7 @@ export const workerMeteredReceipt = z.strictObject({
 })
 export type WorkerMeteredRequest = z.infer<typeof workerMeteredRequest>
 export type WorkerMeteredReceipt = z.infer<typeof workerMeteredReceipt>
-export const workerSkill = 'omnicog-inference'
+export const workerSkill = 'merocosm-inference'
 
 export type WorkerProfile = WorkerConfig & z.infer<typeof workerInfoSchema> & { name: string }
 export type WorkerStatus = WorkerProfile & { online: boolean; active: number; error?: string }

@@ -1,46 +1,46 @@
 const { contextBridge, ipcRenderer } = require('electron') as typeof import('electron')
 
-contextBridge.exposeInMainWorld('omnicog', {
-  auditReview: (command: unknown) => ipcRenderer.invoke('omnicog:audit-review', command),
-  society: (command: unknown) => ipcRenderer.invoke('omnicog:society', command),
-  world: (command: unknown) => ipcRenderer.invoke('omnicog:world', command),
-  worldWork: (command: unknown) => ipcRenderer.invoke('omnicog:world-work', command),
-  worldEvolution: (command: unknown) => ipcRenderer.invoke('omnicog:world-evolution', command),
-  assistant: (command: unknown) => ipcRenderer.invoke('omnicog:assistant', command),
-  snapshot: () => ipcRenderer.invoke('omnicog:snapshot'),
-  workbench: (command: unknown) => ipcRenderer.invoke('omnicog:workbench', command),
-  institutionControl: (command: unknown) => ipcRenderer.invoke('omnicog:institution-control', command),
-  command: (command: unknown, researchTab?: unknown) => ipcRenderer.invoke('omnicog:command', command, researchTab),
-  connect: (provider: unknown, key: string) => ipcRenderer.invoke('omnicog:connect', provider, key),
-  providerModels: (route: unknown, key: string) => ipcRenderer.invoke('omnicog:provider-models', route, key),
-  savedProvider: (command: unknown) => ipcRenderer.invoke('omnicog:saved-provider', command),
-  connectWorker: (worker: unknown, token: string) => ipcRenderer.invoke('omnicog:connect-worker', worker, token),
-  sshWorker: (command: unknown) => ipcRenderer.invoke('omnicog:ssh-worker', command),
-  browser: (command?: unknown) => ipcRenderer.invoke('omnicog:browser', command),
-  git: (command: unknown) => ipcRenderer.invoke('omnicog:git', command),
-  sshModelEndpoints: (host: string) => ipcRenderer.invoke('omnicog:ssh-model-endpoints', host),
-  sshHosts: () => ipcRenderer.invoke('omnicog:ssh-hosts'),
-  chatgpt: (command: unknown) => ipcRenderer.invoke('omnicog:chatgpt', command),
-  exportPlugin: (grant?: unknown) => ipcRenderer.invoke('omnicog:export-plugin', grant),
-  openPlugin: () => ipcRenderer.invoke('omnicog:open-plugin'),
-  observe: (command: unknown) => ipcRenderer.invoke('omnicog:observe', command),
-  mcpApps: (command: unknown) => ipcRenderer.invoke('omnicog:mcp-apps', command),
-  mcpShare: (command: unknown) => ipcRenderer.invoke('omnicog:mcp-share', command),
+contextBridge.exposeInMainWorld('merocosm', {
+  auditReview: (command: unknown) => ipcRenderer.invoke('merocosm:audit-review', command),
+  society: (command: unknown) => ipcRenderer.invoke('merocosm:society', command),
+  world: (command: unknown) => ipcRenderer.invoke('merocosm:world', command),
+  worldWork: (command: unknown) => ipcRenderer.invoke('merocosm:world-work', command),
+  worldEvolution: (command: unknown) => ipcRenderer.invoke('merocosm:world-evolution', command),
+  assistant: (command: unknown) => ipcRenderer.invoke('merocosm:assistant', command),
+  snapshot: () => ipcRenderer.invoke('merocosm:snapshot'),
+  workbench: (command: unknown) => ipcRenderer.invoke('merocosm:workbench', command),
+  institutionControl: (command: unknown) => ipcRenderer.invoke('merocosm:institution-control', command),
+  command: (command: unknown, researchTab?: unknown) => ipcRenderer.invoke('merocosm:command', command, researchTab),
+  connect: (provider: unknown, key: string) => ipcRenderer.invoke('merocosm:connect', provider, key),
+  providerModels: (route: unknown, key: string) => ipcRenderer.invoke('merocosm:provider-models', route, key),
+  savedProvider: (command: unknown) => ipcRenderer.invoke('merocosm:saved-provider', command),
+  connectWorker: (worker: unknown, token: string) => ipcRenderer.invoke('merocosm:connect-worker', worker, token),
+  sshWorker: (command: unknown) => ipcRenderer.invoke('merocosm:ssh-worker', command),
+  browser: (command?: unknown) => ipcRenderer.invoke('merocosm:browser', command),
+  git: (command: unknown) => ipcRenderer.invoke('merocosm:git', command),
+  sshModelEndpoints: (host: string) => ipcRenderer.invoke('merocosm:ssh-model-endpoints', host),
+  sshHosts: () => ipcRenderer.invoke('merocosm:ssh-hosts'),
+  chatgpt: (command: unknown) => ipcRenderer.invoke('merocosm:chatgpt', command),
+  exportPlugin: (grant?: unknown) => ipcRenderer.invoke('merocosm:export-plugin', grant),
+  openPlugin: () => ipcRenderer.invoke('merocosm:open-plugin'),
+  observe: (command: unknown) => ipcRenderer.invoke('merocosm:observe', command),
+  mcpApps: (command: unknown) => ipcRenderer.invoke('merocosm:mcp-apps', command),
+  mcpShare: (command: unknown) => ipcRenderer.invoke('merocosm:mcp-share', command),
   onMcpApps: (listener: (servers: unknown) => void) => {
     const handler = (_event: unknown, servers: unknown) => listener(servers)
-    ipcRenderer.on('omnicog:mcp-apps-state', handler)
-    return () => ipcRenderer.removeListener('omnicog:mcp-apps-state', handler)
+    ipcRenderer.on('merocosm:mcp-apps-state', handler)
+    return () => ipcRenderer.removeListener('merocosm:mcp-apps-state', handler)
   },
-  agUi: (command: unknown) => ipcRenderer.invoke('omnicog:ag-ui', command),
-  chooseCodingRepository: () => ipcRenderer.invoke('omnicog:choose-coding-repository'),
+  agUi: (command: unknown) => ipcRenderer.invoke('merocosm:ag-ui', command),
+  chooseCodingRepository: () => ipcRenderer.invoke('merocosm:choose-coding-repository'),
   watchState: (listener: () => void) => {
     const wrapped = () => listener()
-    ipcRenderer.on('omnicog:state', wrapped)
-    return () => ipcRenderer.removeListener('omnicog:state', wrapped)
+    ipcRenderer.on('merocosm:state', wrapped)
+    return () => ipcRenderer.removeListener('merocosm:state', wrapped)
   },
   onBrowser: (listener: (state: unknown) => void) => {
     const wrapped = (_event: Electron.IpcRendererEvent, state: unknown) => listener(state)
-    ipcRenderer.on('omnicog:browser-update', wrapped)
-    return () => ipcRenderer.removeListener('omnicog:browser-update', wrapped)
+    ipcRenderer.on('merocosm:browser-update', wrapped)
+    return () => ipcRenderer.removeListener('merocosm:browser-update', wrapped)
   },
 })

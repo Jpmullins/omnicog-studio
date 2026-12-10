@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { makePackingSnap, packingInlet, packingOutfeed, packingStations, packingTray, planPackingLines, samplePackingTray } from "@omnicog/worlds/shared/luma-orchard-packing"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { makePackingSnap, packingInlet, packingOutfeed, packingStations, packingTray, planPackingLines, samplePackingTray } from "@merocosm/worlds/shared/luma-orchard-packing"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import { createOrchard } from '../src/shared/survey-campus.js'
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 const washer = 'luma/orchard-packing-washer', grader = 'luma/orchard-packing-grader'
 const itemsFor = (rotation: 0 | 1 | 2 | 3 = 0) => stampSitePreset('orchard-packing-line', rotation, 0, 0, 'line', 20)!

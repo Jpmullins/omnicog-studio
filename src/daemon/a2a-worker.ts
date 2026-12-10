@@ -88,7 +88,7 @@ export async function serveA2aWorker(options: WorkerOptions) {
     async cancelTask(id) { active.get(id)?.abort() },
   }
   const card: AgentCard = {
-    name: options.name.trim().slice(0, 100) || 'Omnicog worker', description: 'Execute a text inference assignment using this worker’s locally configured model.',
+    name: options.name.trim().slice(0, 100) || 'Merocosm worker', description: 'Execute a text inference assignment using this worker’s locally configured model.',
     version: '0.1.0', provider: undefined,
     supportedInterfaces: [{ url: '', protocolBinding: 'JSONRPC', tenant: '', protocolVersion: A2A_PROTOCOL_VERSION }],
     capabilities: { streaming: true, extensions: [

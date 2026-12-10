@@ -49,7 +49,7 @@ type Routes = z.infer<typeof controlRoutesSchema>
 export const controlGrantsSchema = z.strictObject({
   version: z.literal(1),
   operators: z.array(z.strictObject({
-    id: identifier, organization: identifier, credentialEnv: z.string().max(128).regex(/^OMNICOG_CIE_OPERATOR_[A-Z][A-Z0-9_]*$/),
+    id: identifier, organization: identifier, credentialEnv: z.string().max(128).regex(/^MEROCOSM_CIE_OPERATOR_[A-Z][A-Z0-9_]*$/),
     permissions: z.array(institutionPermissionSchema).min(1).max(5).refine(values => new Set(values).size === values.length, 'Use unique permissions.'),
   })).min(1).max(64).refine(values => new Set(values.map(operator => operator.id)).size === values.length, 'Use unique operator IDs.'),
 })
@@ -97,10 +97,10 @@ export async function startOrganizationControl(options: {
   let web: { index: string; assets: string } | undefined
   if (options.webDirectory) {
     const index = await readFile(join(options.webDirectory, 'index.html'), 'utf8').catch(() => {
-      throw new Error('Build the Omnicog web app before starting the service with --web.')
+      throw new Error('Build the Merocosm web app before starting the service with --web.')
     })
     web = {
-      index: index.replace('</head>', '<meta name="omnicog-institution-service" content="same-origin" /></head>'),
+      index: index.replace('</head>', '<meta name="merocosm-institution-service" content="same-origin" /></head>'),
       assets: join(options.webDirectory, 'assets'),
     }
   }

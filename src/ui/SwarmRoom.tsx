@@ -15,7 +15,7 @@ import { researchUrl } from "../shared/research.js"
 import { csvInputSchema, datasetLimits, readDataset } from "../shared/dataset.js"
 import type { CsvInput } from "../shared/dataset.js"
 import { ResearchSettings, researchLinks } from './Research.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 import { ExecutionSettings } from './ExecutionSettings.js'
 import { AssignmentModelSettings } from './AssignmentModelSettings.js'
 import { assignmentProvider, assignmentWorkers, laneRoute } from "../shared/assignment-models.js"
@@ -335,7 +335,7 @@ export function SwarmRoom({ run, providers, workers, command, onRun, onConnect, 
         {starting && !busy && <div className="room-intro">
           <span><WandSparkles size={25} strokeWidth={1.7} /></span>
           <h3>What would you like to get done?</h3>
-          <p>Describe the result you want. Omnicog builds the team, divides the work, and checks the result.</p>
+          <p>Describe the result you want. Merocosm builds the team, divides the work, and checks the result.</p>
           <ol className="swarm-start-steps" aria-label="Get started">
             <li><strong>1. Choose your AI</strong><span>{selectedModel ? selectedModel.model : 'Connect ChatGPT or a local model once.'}</span>{!selectedModel && <button type="button" className="quiet" onClick={() => onConnect(message)}>Connect an AI</button>}</li>
             <li><strong>2. Add context if needed</strong><span>Google files, a spreadsheet, or a repository.</span>{onGoogleWorkspace && <button type="button" className="quiet" onClick={onGoogleWorkspace}>Browse Google Drive</button>}</li>

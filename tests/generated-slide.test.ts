@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Matrix4 } from 'three'
-import { generatedObject } from "@omnicog/worlds/shared/generated-design"
-import { advanceSlide,slideTranslation } from "@omnicog/worlds/shared/generated-slide"
+import { generatedObject } from "@merocosm/worlds/shared/generated-design"
+import { advanceSlide,slideTranslation } from "@merocosm/worlds/shared/generated-slide"
 import { initialSociety,applySocietyOperations } from '../src/shared/society.js'
-import { linkedWorldMotion } from "@omnicog/worlds/shared/world-motion"
-import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
-import { makeWorldWalkSpace,moveWorldWalk } from "@omnicog/worlds/ui/world-walk"
-import { readWorldObject,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"
-import { fitAssetBounds } from "@omnicog/worlds/ui/generated-asset-design"
+import { linkedWorldMotion } from "@merocosm/worlds/shared/world-motion"
+import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
+import { makeWorldWalkSpace,moveWorldWalk } from "@merocosm/worlds/ui/world-walk"
+import { readWorldObject,writeWorldObject } from "@merocosm/worlds/shared/world-object-file"
+import { fitAssetBounds } from "@merocosm/worlds/ui/generated-asset-design"
 
 const door = generatedObject.parse({
   id:'gate',x:0,z:0,rotation:0,motionInputs:{travel:'open'},

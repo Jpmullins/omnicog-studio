@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Matrix4 } from 'three'
-import { generatedDistrictObjects } from "@omnicog/worlds/shared/generated-design"
-import { realizeGeneratedScene } from "@omnicog/worlds/shared/generated-scene"
+import { generatedDistrictObjects } from "@merocosm/worlds/shared/generated-design"
+import { realizeGeneratedScene } from "@merocosm/worlds/shared/generated-scene"
 import { applySocietyOperations,initialSociety } from '../src/shared/society.js'
 import type { SiteLayout,SocietyOperation } from '../src/shared/society.js'
-import { linkedWorldMotion } from "@omnicog/worlds/shared/world-motion"
+import { linkedWorldMotion } from "@merocosm/worlds/shared/world-motion"
 import { instantiateWorldScene,readWorldScene,writeWorldScene } from '../src/shared/world-scene-file.js'
-import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
+import { generatedSiteGeometryKey,makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
 
 const [paving,station,mechanism] = generatedDistrictObjects('Garden promenade')
 const receiver = { ...mechanism,id:'receiver' }

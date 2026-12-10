@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { canonicalJson } from "@omnicog/core/sdk/canonical-json"
+import { canonicalJson } from "@merocosm/core/sdk/canonical-json"
 
 const hash = data => createHash('sha256').update(data).digest('hex')
 
@@ -49,7 +49,7 @@ function verify(caseData, source, expectedRevision, digest) {
   const completed = entries.find(entry => entry.kind === 'mechanismApplied')
   const node = source.manifest.graph.nodes[recordedView.node].action
   assert.equal(node.kind, 'applyMechanism')
-  assert.equal(hash(canonicalJson({ adapter: 'omnicog-model-worker-v1', instruction: source.instructions[recordedView.node],
+  assert.equal(hash(canonicalJson({ adapter: 'merocosm-model-worker-v1', instruction: source.instructions[recordedView.node],
     scope: node.mechanism.scope, parameters: node.mechanism.parameters })), node.mechanism.implementationDigest)
   assert.equal(recordedView.implementationDigest, node.mechanism.implementationDigest)
   assert.equal(recordedView.viewDigest, hash(JSON.stringify({ ...recordedView, viewDigest: '' })))

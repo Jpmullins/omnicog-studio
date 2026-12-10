@@ -3,16 +3,16 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Matrix4 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
 import { createWindwardStation } from '../src/shared/survey-campus.js'
-import { campusSurveyLoopLimit, planCampusSurvey, surveySites } from "@omnicog/worlds/ui/luma-campus-survey"
-import { flightConditions } from "@omnicog/worlds/ui/luma-flight-weather"
-import { flightYardLayout } from "@omnicog/worlds/ui/luma-flight-yard"
-import { createSurveyRelay } from "@omnicog/worlds/ui/luma-survey-relay"
-import { samplingTargets } from "@omnicog/worlds/ui/luma-survey-samples"
-import { nearestSurveyUplink, surveyUplinkAsset, surveyUplinkClip } from "@omnicog/worlds/ui/luma-survey-uplink"
-import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { campusSurveyLoopLimit, planCampusSurvey, surveySites } from "@merocosm/worlds/ui/luma-campus-survey"
+import { flightConditions } from "@merocosm/worlds/ui/luma-flight-weather"
+import { flightYardLayout } from "@merocosm/worlds/ui/luma-flight-yard"
+import { createSurveyRelay } from "@merocosm/worlds/ui/luma-survey-relay"
+import { samplingTargets } from "@merocosm/worlds/ui/luma-survey-samples"
+import { nearestSurveyUplink, surveyUplinkAsset, surveyUplinkClip } from "@merocosm/worlds/ui/luma-survey-uplink"
+import { makeSiteInstances, retainPlaceLibrary, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 test('Windward routes the simulated uplink through its Blender tracking station and recovers after loss of the link', async () => {
   const world = createWindwardStation('Uplink exercise', 'uplink-exercise')

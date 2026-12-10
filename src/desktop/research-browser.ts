@@ -52,7 +52,7 @@ export class ResearchBrowser {
 
   private async parser() {
     if (!this.view || this.view.webContents.isDestroyed()) {
-      const isolated = session.fromPartition('omnicog-research-' + randomUUID())
+      const isolated = session.fromPartition('merocosm-research-' + randomUUID())
       isolated.setPermissionRequestHandler((_contents, _permission, respond) => respond(false))
       isolated.setPermissionCheckHandler(() => false)
       isolated.webRequest.onBeforeRequest({ urls: ['<all_urls>'] }, (_details, respond) => respond({ cancel: true }))

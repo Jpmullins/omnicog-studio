@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { advancePedestrianRoute, pedestrianBeltSpeed, planWalkwayRoutes, samplePedestrianRoute } from "@omnicog/worlds/shared/luma-pedestrian-route"
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
+import { advancePedestrianRoute, pedestrianBeltSpeed, planWalkwayRoutes, samplePedestrianRoute } from "@merocosm/worlds/shared/luma-pedestrian-route"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
 import { createTransitGarden } from '../src/shared/survey-campus.js'
 import type { SiteLayout } from '../src/shared/society.js'
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 
 test('A saved branching promenade connects its three real landings through its curve and main junction', () => {
   const items = stampSitePreset('canopied-promenade',0,0,0,'walk',20)!

@@ -37,7 +37,7 @@ test('Coding relays scope requests to one authenticated model and preserve strea
   await new Promise<void>(resolve => upstream.listen(0, '127.0.0.1', resolve))
   const address = upstream.address()
   assert.ok(address && typeof address !== 'string')
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-relay-test-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-relay-test-'))
   const claudeSocket = join(directory, 'messages.sock')
   const codexSocket = join(directory, 'responses.sock')
   const openCodeSocket = join(directory, 'completions.sock')
@@ -190,15 +190,15 @@ test('OpenCode command receipts require recorded exits and only a terminal stop 
 
 test('OpenCode configuration binds the selected model and prevents a verifier from using edit tools', () => {
   const config = openCodeConfig('gemini', 'models/gemini', false)
-  assert.equal(config.model, 'omnicog/assigned')
-  assert.equal(config.providers.omnicog.models.assigned.modelID, 'gemini')
-  assert.equal(config.providers.omnicog.settings.baseURL, 'http://127.0.0.1:8765/v1beta')
+  assert.equal(config.model, 'merocosm/assigned')
+  assert.equal(config.providers.merocosm.models.assigned.modelID, 'gemini')
+  assert.equal(config.providers.merocosm.settings.baseURL, 'http://127.0.0.1:8765/v1beta')
   assert.ok(config.policies.some(rule => rule.action === 'tool.use' && rule.resource === 'edit:*' && rule.effect === 'deny'))
   assert.ok(!config.permissions.some(rule => rule.action === 'edit' && rule.effect === 'allow'))
 })
 
 test('OpenCode routes each cloud protocol through the daemon with the account credential', async context => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-opencode-protocols-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-opencode-protocols-'))
   const controller = new AbortController()
   const calls: { url: string; headers: Headers; data: Record<string, unknown> }[] = []
   const providers = [

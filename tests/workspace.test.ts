@@ -111,7 +111,7 @@ test('The portable A2UI document uses the published result and omits it during e
   assert.match(current, /\/deliverables\/document\/display/)
   assert.match(current, /Publication history/)
   assert.match(current, /HistoryZtime.*UTC/)
-  assert.match(current, /"component":"Text","text":"Send guidance from the Omnicog desktop app."/)
+  assert.match(current, /"component":"Text","text":"Send guidance from the Merocosm desktop app."/)
   const renderable = JSON.parse(current).content.a2ui_operations.at(-1).updateDataModel.value.deliverables.document
   assert.equal(renderable.body, draft)
   assert.match(new MarkdownIt().render(renderable.display), /<li>\[Cedar\]: 741<\/li>/)
@@ -119,7 +119,7 @@ test('The portable A2UI document uses the published result and omits it during e
 })
 
 test('Retries invalid generated layouts and saves view definitions across daemon restarts', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-workspace-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-workspace-'))
   const prompts: string[] = []
   const view = { ...exampleWorkspace, name: 'Review station' }
   const provider = createServer(async (request, response) => {

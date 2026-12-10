@@ -31,7 +31,7 @@ function approvalChoices(field: z.infer<typeof fields>) {
 export async function openGoogleWorkspaceService(service: GoogleWorkspaceService, authorization: GoogleWorkspaceOAuth,
   review: ReviewWorkspace, signal: AbortSignal) {
   const url = new URL(googleWorkspaceEndpoints[service])
-  const client = new Client({ name: 'Omnicog', version: '0.1.0' }, {
+  const client = new Client({ name: 'Merocosm', version: '0.1.0' }, {
     capabilities: { elicitation: { form: {} } }, versionNegotiation: { mode: { pin: protocolVersion } },
     inputRequired: { maxRounds: 3 }, listMaxPages: 20,
   })

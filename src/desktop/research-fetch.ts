@@ -51,7 +51,7 @@ export async function requestResearchResource(url: URL, signal: AbortSignal, opt
           signal, agent: false, family: selected.family, method: options.form ? 'POST' : options.method,
           headers: {
             accept: options.accept ?? 'text/html,application/xhtml+xml,text/plain', 'accept-encoding': 'identity',
-            'user-agent': options.userAgent ?? 'Omnicog/0.1',
+            'user-agent': options.userAgent ?? 'Merocosm/0.1',
             ...(options.cookie ? { cookie: options.cookie } : {}),
             ...(options.form && { 'content-type': 'application/x-www-form-urlencoded', 'content-length': options.form.body.length, origin: options.form.origin }),
           },

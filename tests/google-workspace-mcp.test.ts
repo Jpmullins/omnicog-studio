@@ -14,7 +14,7 @@ import type { GoogleWorkspaceService } from "../src/shared/mcp-apps.js"
 const protocol = '2026-07-28'
 const scope = 'https://www.googleapis.com/auth/drive.readonly'
 const toolNames = { Drive: 'search_files', Docs: 'read_doc', Sheets: 'get_values' }
-const client = { id: 'omnicog-qa.apps.googleusercontent.com', secret: 'fixture-local-secret' }
+const client = { id: 'merocosm-qa.apps.googleusercontent.com', secret: 'fixture-local-secret' }
 const actionChoices = ['ALLOW_ONCE', 'ALLOW_OWNER_ALWAYS', 'DENY_ONCE']
 const choiceLabels = ['Allow once', 'Always allow this owner', 'Do not allow']
 
@@ -49,7 +49,7 @@ test('one Google grant connects Drive, Docs, and Sheets, including stateless app
       return
     }
     assert.equal(parameters._meta['io.modelcontextprotocol/protocolVersion'], protocol)
-    assert.equal(parameters._meta['io.modelcontextprotocol/clientInfo'].name, 'Omnicog')
+    assert.equal(parameters._meta['io.modelcontextprotocol/clientInfo'].name, 'Merocosm')
     assert.deepEqual(parameters._meta['io.modelcontextprotocol/clientCapabilities'].elicitation, { form: {} })
     if (message.method === 'tools/list') {
       send({ resultType: 'complete', ttlMs: 60000, cacheScope: 'private', tools: [toolNames[name], 'trash_file', 'update_values'].map(name => ({
@@ -117,7 +117,7 @@ test('one Google grant connects Drive, Docs, and Sheets, including stateless app
     }
     return Response.json({ access_token: access, refresh_token: refresh, expires_in: 3600, token_type: 'Bearer', scope })
   })
-  const dir = await mkdtemp(join(tmpdir(), 'omnicog-google-'))
+  const dir = await mkdtemp(join(tmpdir(), 'merocosm-google-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
   const metadata = join(dir, 'mcp-profiles.json')
   const secrets = new Map<string, string>()

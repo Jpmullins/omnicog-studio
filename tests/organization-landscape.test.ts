@@ -1,20 +1,20 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFile } from 'node:fs/promises'
-import { landscapeLayout, makeLandscape } from "@omnicog/worlds/ui/organization-landscape"
+import { landscapeLayout, makeLandscape } from "@merocosm/worlds/ui/organization-landscape"
 import { societyNode } from '../src/shared/society.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { makePlaceInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { makePlaceInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 import { Box3, BoxGeometry, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Raycaster, Vector3 } from 'three'
-import { lumaGrounds } from "@omnicog/worlds/ui/luma-grounds"
-import { greenbeltGround, makeGreenbelt } from "@omnicog/worlds/ui/luma-greenbelt"
-import { greenbeltOverviewFiles } from "@omnicog/worlds/shared/luma-greenbelt"
+import { lumaGrounds } from "@merocosm/worlds/ui/luma-grounds"
+import { greenbeltGround, makeGreenbelt } from "@merocosm/worlds/ui/luma-greenbelt"
+import { greenbeltOverviewFiles } from "@merocosm/worlds/shared/luma-greenbelt"
 import { createEstuary } from '../src/shared/survey-campus.js'
-import { canalWaterCuts, siteLayoutBounds, turfSurfaceHeight } from "@omnicog/worlds/ui/luma-site-layout"
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
+import { canalWaterCuts, siteLayoutBounds, turfSurfaceHeight } from "@merocosm/worlds/ui/luma-site-layout"
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import type { GreenbeltOverviewAsset } from "@omnicog/worlds/shared/luma-greenbelt"
-import type { SiteKitAsset } from "@omnicog/worlds/shared/luma-site-kit"
+import type { GreenbeltOverviewAsset } from "@merocosm/worlds/shared/luma-greenbelt"
+import type { SiteKitAsset } from "@merocosm/worlds/shared/luma-site-kit"
 
 const building = (id: string, x: number, z: number, floor = 0) => societyNode.parse({ id, name: id, kind: 'company', position: { x, z, floor } })
 

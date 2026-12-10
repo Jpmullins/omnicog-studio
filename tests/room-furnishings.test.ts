@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { applySocietyOperations, initialSociety, roomFurnishings, societyNode, societyOperation } from '../src/shared/society.js'
-import { roomLayoutForPlace } from "@omnicog/worlds/ui/luma-room-layout"
-import { organizationSceneKey } from "@omnicog/worlds/ui/organization-scene-key"
+import { roomLayoutForPlace } from "@merocosm/worlds/ui/luma-room-layout"
+import { organizationSceneKey } from "@merocosm/worlds/ui/organization-scene-key"
 
 const optics = { id: 'scope', asset: 'luma/optics-station', x: 1.2, z: -1.5, rotation: 1, scale: 1.25 } as const
 

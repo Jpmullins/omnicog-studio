@@ -1,17 +1,17 @@
 import { initialSociety, roomFurnishing, siteProp, societySchema } from './society.js'
 import type { SiteProp, SocietyNode } from './society.js'
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
-import type { SitePresetId, SiteTurn } from "@omnicog/worlds/shared/luma-site-presets"
-import type { PlaceAssetId } from "@omnicog/worlds/shared/place-assets"
-import type { LumaRoomStyle } from "@omnicog/worlds/shared/luma-assets"
-import type { CampusWeather } from "@omnicog/worlds/shared/luma-weather"
-import type { CampusLighting } from "@omnicog/worlds/shared/luma-lighting"
-import { sitePropLimit } from "@omnicog/worlds/shared/luma-site-kit"
-import livingCampus from "@omnicog/worlds/shared/luma-living-campus.json" with { type: 'json' }
-import surveyRange from "@omnicog/worlds/shared/luma-survey-range.json" with { type: 'json' }
-import coastalLabRoom from "@omnicog/worlds/shared/luma-coastal-lab-room.json" with { type: 'json' }
-import windwardAirRoom from "@omnicog/worlds/shared/luma-windward-air-room.json" with { type: 'json' }
-import skyGarden from "@omnicog/worlds/shared/luma-sky-garden.json" with { type: 'json' }
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
+import type { SitePresetId, SiteTurn } from "@merocosm/worlds/shared/luma-site-presets"
+import type { PlaceAssetId } from "@merocosm/worlds/shared/place-assets"
+import type { LumaRoomStyle } from "@merocosm/worlds/shared/luma-assets"
+import type { CampusWeather } from "@merocosm/worlds/shared/luma-weather"
+import type { CampusLighting } from "@merocosm/worlds/shared/luma-lighting"
+import { sitePropLimit } from "@merocosm/worlds/shared/luma-site-kit"
+import livingCampus from "@merocosm/worlds/shared/luma-living-campus.json" with { type: 'json' }
+import surveyRange from "@merocosm/worlds/shared/luma-survey-range.json" with { type: 'json' }
+import coastalLabRoom from "@merocosm/worlds/shared/luma-coastal-lab-room.json" with { type: 'json' }
+import windwardAirRoom from "@merocosm/worlds/shared/luma-windward-air-room.json" with { type: 'json' }
+import skyGarden from "@merocosm/worlds/shared/luma-sky-garden.json" with { type: 'json' }
 
 type Stop = {
   id: string; name: string; asset: PlaceAssetId; x: number; z: number; rotation?: SiteTurn; roomStyle?: LumaRoomStyle; purpose: string

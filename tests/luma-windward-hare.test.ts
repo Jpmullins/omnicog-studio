@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, SkinnedMesh, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import published from "@omnicog/worlds/shared/luma-published-assets.json" with { type: 'json' }
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import published from "@merocosm/worlds/shared/luma-published-assets.json" with { type: 'json' }
 import type { SiteLayout } from '../src/shared/society.js'
 import { createWindwardStation } from '../src/shared/survey-campus.js'
-import { hareRefuge, makeMeadowHares, meadowHare, meadowHareLimit } from "@omnicog/worlds/ui/luma-meadow-hares"
+import { hareRefuge, makeMeadowHares, meadowHare, meadowHareLimit } from "@merocosm/worlds/ui/luma-meadow-hares"
 
 async function loadHare() {
   const bytes = await readFile('public/luma-assets/' + lumaAssetFiles[meadowHare])

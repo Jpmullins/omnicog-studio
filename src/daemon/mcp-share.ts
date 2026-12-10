@@ -79,7 +79,7 @@ export class McpShare {
     const connection = { url: '', runId, workspaceId, token, resource: oauth?.resource, acceptDrafts }
     const server = createServer({ requestTimeout: 15_000 }, (request, response) => {
       void this.request(session, request, response).catch(() => {
-        if (!response.headersSent) json(response, 500, { error: 'Omnicog could not complete the MCP request.' })
+        if (!response.headersSent) json(response, 500, { error: 'Merocosm could not complete the MCP request.' })
         else response.destroy()
       })
     })

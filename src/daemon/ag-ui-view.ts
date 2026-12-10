@@ -19,7 +19,7 @@ function text(id: string, value: TextComponent['text'], variant?: TextComponent[
 }
 
 export function swarmSurface(runId: string, components: object[], data: object): AGUIEvent {
-  const surfaceId = 'omnicog_' + runId.replaceAll('-', '_')
+  const surfaceId = 'merocosm_' + runId.replaceAll('-', '_')
   return {
     type: EventType.ACTIVITY_SNAPSHOT, messageId: runId + ':surface', activityType: 'a2ui-surface', replace: true,
     content: { a2ui_operations: [
@@ -109,7 +109,7 @@ export function portableWorkspace(workspace: Workspace, observation: Observation
       case 'GuidanceComposer': {
         const detail = 'GuidanceZ' + item.id
         group(item.id, item.title ?? 'Swarm guidance', detail)
-        components.push(text(detail, 'Send guidance from the Omnicog desktop app.', 'caption'))
+        components.push(text(detail, 'Send guidance from the Merocosm desktop app.', 'caption'))
         break
       }
       case 'SourceEvidence': {
@@ -142,7 +142,7 @@ export function portableWorkspace(workspace: Workspace, observation: Observation
         break
       }
       case 'McpApp':
-        components.push(text(item.id, (item.title ? item.title + ' · ' : '') + 'Open this MCP App in Omnicog.'))
+        components.push(text(item.id, (item.title ? item.title + ' · ' : '') + 'Open this MCP App in Merocosm.'))
         break
     }
   }

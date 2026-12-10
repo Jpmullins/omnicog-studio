@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PerspectiveCamera, Vector3 } from 'three'
-import { fitOrganizationCamera, nodePosition } from "@omnicog/worlds/ui/organization-map-layout"
+import { fitOrganizationCamera, nodePosition } from "@merocosm/worlds/ui/organization-map-layout"
 import type { SocietyNode } from '../src/shared/society.js'
 
 test('Spatial edits work on a copy rather than mutating the authoritative organization snapshot', () => {
@@ -37,7 +37,7 @@ test('Allowed opposite-edge placements remain framed without clipping the far pl
 })
 
 test('Zoom detail is bounded, view-dependent and prioritizes a selected agent beyond the first records', async () => {
-  const { organizationDetailSelection } = await import("@omnicog/worlds/ui/organization-map-layout")
+  const { organizationDetailSelection } = await import("@merocosm/worlds/ui/organization-map-layout")
   const points = Array.from({ length: 10000 }, (_, index) => ({ id: 'agent-' + index, agent: true, visible: true, heightPixels: 2, centerDistance: index / 10000 }))
   let result = organizationDetailSelection(points, 'agent-9999')
   assert.deepEqual(result.agents, ['agent-9999']); assert.deepEqual(result.labels, ['agent-9999'])
@@ -52,7 +52,7 @@ test('Zoom detail is bounded, view-dependent and prioritizes a selected agent be
 })
 
 test('Overlapping place labels move into bounded callout lanes while staying inside the viewport', async () => {
-  const { placeOrganizationLabel } = await import("@omnicog/worlds/ui/organization-map-layout")
+  const { placeOrganizationLabel } = await import("@merocosm/worlds/ui/organization-map-layout")
   const anchor = { x: 10, y: 100, w: 160, h: 40 }; const occupied: { x: number; y: number; w: number; h: number }[] = []
   for (let index = 0; index < 5; index++) {
     const next = placeOrganizationLabel(anchor, occupied, 400, 400); assert.ok(next)

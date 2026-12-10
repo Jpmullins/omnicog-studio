@@ -3,16 +3,16 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Box3, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { createCampusSurvey, createSurveyTeams, planCampusSurvey, surveySites } from "@omnicog/worlds/ui/luma-campus-survey"
-import type { SurveyStatus } from "@omnicog/worlds/ui/luma-campus-survey"
+import { createCampusSurvey, createSurveyTeams, planCampusSurvey, surveySites } from "@merocosm/worlds/ui/luma-campus-survey"
+import type { SurveyStatus } from "@merocosm/worlds/ui/luma-campus-survey"
 import { societyNode } from '../src/shared/society.js'
-import { flightApronHeight, flightApronSurface, flightYardLayout, newFlightYardPosition, newSurveyHubPosition, surveyHubApronHeight, surveyPadHeight } from "@omnicog/worlds/ui/luma-flight-yard"
-import { lumaGrounds } from "@omnicog/worlds/ui/luma-grounds"
-import { fitOrganizationCamera } from "@omnicog/worlds/ui/organization-map-layout"
-import { flightConditions, groundSpeed } from "@omnicog/worlds/ui/luma-flight-weather"
-import { createSurveyRelay } from "@omnicog/worlds/ui/luma-survey-relay"
-import { createSectorSurvey, planSectorSurvey } from "@omnicog/worlds/ui/luma-sector-survey"
-import { surveyHubSize } from "@omnicog/worlds/shared/luma-assets"
+import { flightApronHeight, flightApronSurface, flightYardLayout, newFlightYardPosition, newSurveyHubPosition, surveyHubApronHeight, surveyPadHeight } from "@merocosm/worlds/ui/luma-flight-yard"
+import { lumaGrounds } from "@merocosm/worlds/ui/luma-grounds"
+import { fitOrganizationCamera } from "@merocosm/worlds/ui/organization-map-layout"
+import { flightConditions, groundSpeed } from "@merocosm/worlds/ui/luma-flight-weather"
+import { createSurveyRelay } from "@merocosm/worlds/ui/luma-survey-relay"
+import { createSectorSurvey, planSectorSurvey } from "@merocosm/worlds/ui/luma-sector-survey"
+import { surveyHubSize } from "@merocosm/worlds/shared/luma-assets"
 
 const loader = new GLTFLoader()
 async function bounds(name: string) {

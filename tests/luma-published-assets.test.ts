@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { AnimationMixer, Box3, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { findGalleryAssets } from "@omnicog/worlds/shared/luma-gallery"
-import { publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import published from "@omnicog/worlds/shared/luma-published-assets.json" with { type: 'json' }
+import { findGalleryAssets } from "@merocosm/worlds/shared/luma-gallery"
+import { publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import published from "@merocosm/worlds/shared/luma-published-assets.json" with { type: 'json' }
 import { roomFurnishing, siteProp } from '../src/shared/society.js'
-import { templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 test('Published room assets keep their measured scale and animate the authored carousel joint', async () => {
   for (const [id, record] of Object.entries(published.furnishings)) {

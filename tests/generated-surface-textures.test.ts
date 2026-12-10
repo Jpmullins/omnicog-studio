@@ -2,13 +2,13 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { BoxGeometry,Matrix4 } from 'three'
 import { canonicalJson } from "../src/kernel/canonical.js"
-import { generatedDesignPart,generatedObject,generatedPartTexture } from "@omnicog/worlds/shared/generated-design"
-import type { GeneratedPart } from "@omnicog/worlds/shared/generated-design"
-import { readWorldObject,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"
-import { changePartShape } from "@omnicog/worlds/ui/generated-asset-design"
-import { generatedMaterialTile,mapGeneratedSurface } from "@omnicog/worlds/ui/generated-surface-textures"
-import { generatedSweepGeometry } from "@omnicog/worlds/ui/generated-sweep-mesh"
-import { makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
+import { generatedDesignPart,generatedObject,generatedPartTexture } from "@merocosm/worlds/shared/generated-design"
+import type { GeneratedPart } from "@merocosm/worlds/shared/generated-design"
+import { readWorldObject,writeWorldObject } from "@merocosm/worlds/shared/world-object-file"
+import { changePartShape } from "@merocosm/worlds/ui/generated-asset-design"
+import { generatedMaterialTile,mapGeneratedSurface } from "@merocosm/worlds/ui/generated-surface-textures"
+import { generatedSweepGeometry } from "@merocosm/worlds/ui/generated-sweep-mesh"
+import { makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
 
 const plank:GeneratedPart = { shape:'panel',material:'wood',size:[4,.2,2],at:[0,.15,0] }
 

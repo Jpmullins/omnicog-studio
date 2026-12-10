@@ -112,7 +112,7 @@ function SshWorkerForm({ worker, start, sshHosts, done, close }: {
         <label>SSH host<input name="host" list="start-worker-hosts" value={host} onChange={event => setHost(event.target.value)}
           placeholder="Host from SSH config" required disabled={working} /></label>
         <datalist id="start-worker-hosts">{hosts.map(alias => <option key={alias} value={alias} />)}</datalist>
-        <p className="muted">Omnicog starts the worker with your SSH identity and detects a compatible model on the host. It reconnects when you reopen the app.</p>
+        <p className="muted">Merocosm starts the worker with your SSH identity and detects a compatible model on the host. It reconnects when you reopen the app.</p>
         <details open={saved?.provider ? true : undefined}>
           <summary>Worker options</summary>
           <label>Name<input name="name" defaultValue={saved?.name} maxLength={100} placeholder="Use the remote hostname" disabled={working} /></label>
@@ -167,7 +167,7 @@ function PairForm({ worker, connect, sshHosts, close }: {
     <form onSubmit={pair}>
       <div className="provider-form">
         {!manual && <label>Pairing code<input type="password" autoComplete="off" spellCheck={false} maxLength={workerPairingCodeLimit}
-          value={code} placeholder="omnicog-worker:v1:…" required onChange={event => { setCode(event.target.value); setError('') }} /></label>}
+          value={code} placeholder="merocosm-worker:v1:…" required onChange={event => { setCode(event.target.value); setError('') }} /></label>}
         <label>Connection<select disabled={saving} value={overSsh ? 'ssh' : 'direct'} onChange={event => { setOverSsh(event.target.value === 'ssh'); setError('') }}><option value="direct">Worker URL</option><option value="ssh">SSH tunnel</option></select></label>
         {overSsh ? <>
           <label>SSH host<input name="host" list="worker-ssh-hosts" defaultValue={worker?.ssh?.host} placeholder="Host from SSH config" required /></label>

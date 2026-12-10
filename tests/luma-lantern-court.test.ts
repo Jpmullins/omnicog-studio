@@ -3,14 +3,14 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Color, MeshStandardMaterial, PointLight, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
-import { resolveSiteFinish, siteFinishPalette } from "@omnicog/worlds/shared/luma-site-kit"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
+import { resolveSiteFinish, siteFinishPalette } from "@merocosm/worlds/shared/luma-site-kit"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import { createLanternCourt } from '../src/shared/survey-campus.js'
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { practicalLightStrength } from "@omnicog/worlds/ui/luma-site-lighting"
-import { sitePropElevation } from "@omnicog/worlds/ui/luma-site-layout"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { practicalLightStrength } from "@merocosm/worlds/ui/luma-site-lighting"
+import { sitePropElevation } from "@merocosm/worlds/ui/luma-site-layout"
 
 test('The Lantern Court carries its finishes and lighting from the Blender kit into a walkable world', () => {
   const court = createLanternCourt('Lantern Court', 'lantern-test')

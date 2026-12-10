@@ -1,4 +1,4 @@
-import { plantLandscape } from "@omnicog/worlds/ui/luma-meadow-planting"
+import { plantLandscape } from "@merocosm/worlds/ui/luma-meadow-planting"
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { execFile } from 'node:child_process'
@@ -7,10 +7,10 @@ import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { contentHash } from "../build/src/kernel/canonical.js"
 import { replayJournal } from "../build/src/kernel/journal.js"
-import { sitePresetIds, sitePresets } from "@omnicog/worlds/shared/luma-site-presets"
-import { arcadeFacadeIds, facadeSlots, forumFacadeIds, marketFacadeIds } from "@omnicog/worlds/shared/luma-architecture-kit"
-import { siteLayoutBounds } from "@omnicog/worlds/ui/luma-site-layout"
-import { fitOrganizationCamera } from "@omnicog/worlds/ui/organization-map-layout"
+import { sitePresetIds, sitePresets } from "@merocosm/worlds/shared/luma-site-presets"
+import { arcadeFacadeIds, facadeSlots, forumFacadeIds, marketFacadeIds } from "@merocosm/worlds/shared/luma-architecture-kit"
+import { siteLayoutBounds } from "@merocosm/worlds/ui/luma-site-layout"
+import { fitOrganizationCamera } from "@merocosm/worlds/ui/organization-map-layout"
 import { PerspectiveCamera, Vector3 } from 'three'
 
 const exec = promisify(execFile)
@@ -34,7 +34,7 @@ export async function enableSceneTools({ evaluate, waitFor }) {
 }
 
 export function studioFixture(prompt, candidate) {
-  if (prompt.includes('You are the personal assistant in Omnicog') && prompt.includes('Arcade District')) return {
+  if (prompt.includes('You are the personal assistant in Merocosm') && prompt.includes('Arcade District')) return {
     reply: 'I will open the world and start the request.', memories: [],
     actions: [{ type: 'startProjectWork', deliverable: 'playable-browser', world: 'Arcade District',
       requester: 'Play Research', builder: 'Lantern Game Studio',
@@ -63,15 +63,15 @@ function restart(){fuel=3;cargo=0;draw()}document.querySelector('#restart').oncl
 }
 
 export async function verifyWorldWork({ evaluate, cdp, waitFor, evidence, debugOrigin, directory, live, resumeBuild, resumeReview }) {
-  await waitFor('the desktop assistant', () => evaluate(`!!window.omnicog?.worldWork && !!document.querySelector('#assistant-message')`))
-  assert.deepEqual(await evaluate(`(async () => (await window.omnicog.world({type:'list'})).worlds)()`), [])
+  await waitFor('the desktop assistant', () => evaluate(`!!window.merocosm?.worldWork && !!document.querySelector('#assistant-message')`))
+  assert.deepEqual(await evaluate(`(async () => (await window.merocosm.world({type:'list'})).worlds)()`), [])
   await evaluate(`document.querySelector('button[aria-label="Worlds"]').click()`)
   await waitFor('the clean Worlds page', () => evaluate(`document.querySelector('.organization-heading h1')?.textContent === 'Worlds'`))
   assert.equal(await evaluate(`document.body.innerText.includes('Lantern Game Studio') || document.body.innerText.includes('Commission a game') || !!document.querySelector('input[aria-label*="replay" i]')`), false)
   await evaluate(`document.querySelector('[aria-label="Close side panel"]').click()`)
   await waitFor('returning to the assistant from Worlds', () => evaluate(`!!document.querySelector('#assistant-message')`))
 
-  await evaluate(`(async () => { const state = await window.omnicog.assistant({ type:'list' });await window.omnicog.assistant({ type:'configure',preferences:{ ...state.preferences,providerId:'package-studio' } }) })()`)
+  await evaluate(`(async () => { const state = await window.merocosm.assistant({ type:'list' });await window.merocosm.assistant({ type:'configure',preferences:{ ...state.preferences,providerId:'package-studio' } }) })()`)
   await evaluate(`document.querySelector('#assistant-message').focus()`)
   await cdp('Input.insertText', { text: 'Create a fresh world called Arcade District with Play Research and Lantern Game Studio. Have Play Research write the brief and ask Lantern Game Studio to build and deliver Frostlight Dispatch, an original polished offline strategy game. The village starts with 5 heat and 2 wood. At each of four turns you can burn 1 wood for 6 heat or gather 2 wood. Then the storm takes 2, 3, 4, or 5 heat respectively. Survive all four turns to win. Burn, gather, burn, burn wins. Gathering twice loses when heat reaches zero. Test both paths and restart before release. Open the world so I can follow it.' })
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
@@ -89,22 +89,22 @@ export async function verifyWorldWork({ evaluate, cdp, waitFor, evidence, debugO
   })()`)
   await evaluate(`document.querySelector('.assistant-composer').requestSubmit()`)
   const world = await waitFor('the fresh world with two projects', () => evaluate(`(async () => {
-    const worlds = await window.omnicog.world({type:'list'})
+    const worlds = await window.merocosm.world({type:'list'})
     const world = worlds.worlds.find(world => world.name === 'Arcade District')
     if (!world) return null
-    const snapshot = (await window.omnicog.world({type:'read',worldId:world.id})).snapshot
+    const snapshot = (await window.merocosm.world({type:'read',worldId:world.id})).snapshot
     return snapshot.projects.length === 2 && snapshot
   })()`))
   assert.equal(world.projects[0].title, 'Play Research')
   assert.equal(world.projects[1].title, 'Lantern Game Studio')
   assert(world.projects.every(project => project.access === 'isolated'))
-  const commission = await waitFor('the saved commission', () => evaluate(`(async () => (await window.omnicog.worldWork({type:'list',worldId:${JSON.stringify(world.worldId)}})).commissions[0])()`))
+  const commission = await waitFor('the saved commission', () => evaluate(`(async () => (await window.merocosm.worldWork({type:'list',worldId:${JSON.stringify(world.worldId)}})).commissions[0])()`))
   if (resumeBuild) {
     await waitFor('the brief courier to depart before entering the studio', () => evaluate(`window.testCourierFlights.has('brief')`))
     const styleStudio = async asset => evaluate(`(async () => {
-      const data = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(world.worldId)} });
+      const data = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(world.worldId)} });
       const place = data.society.nodes.find(node => node.id === ${JSON.stringify(commission.to.rootId)});
-      await window.omnicog.society({ type: 'edit', id: data.society.id, revision: data.society.revision, operations: [{
+      await window.merocosm.society({ type: 'edit', id: data.society.id, revision: data.society.revision, operations: [{
         type: 'putNode', node: { ...place, appearance: { ...place.appearance, asset: ${JSON.stringify(asset)}, roomStyle: undefined } }
       }] });
     })()`)
@@ -135,28 +135,28 @@ export async function verifyWorldWork({ evaluate, cdp, waitFor, evidence, debugO
 }
 
 export async function verifySavedCandidate({ evaluate, cdp, waitFor, evidence, debugOrigin, directory }) {
-  await waitFor('the workbench and its bridge', () => evaluate(`!!window.omnicog?.worldWork && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the workbench and its bridge', () => evaluate(`!!window.merocosm?.worldWork && !!document.querySelector('button[aria-label="Worlds"]')`))
   const world = await evaluate(`(async () => {
-    const worlds = await window.omnicog.world({type:'list'})
+    const worlds = await window.merocosm.world({type:'list'})
     const entry = worlds.worlds.find(world => world.name === 'Arcade District')
-    return (await window.omnicog.world({type:'read',worldId:entry.id})).snapshot
+    return (await window.merocosm.world({type:'read',worldId:entry.id})).snapshot
   })()`)
-  const commission = await evaluate(`(async () => (await window.omnicog.worldWork({type:'list',worldId:${JSON.stringify(world.worldId)}})).commissions[0])()`)
+  const commission = await evaluate(`(async () => (await window.merocosm.worldWork({type:'list',worldId:${JSON.stringify(world.worldId)}})).commissions[0])()`)
   const existing = commission.commits.find(commit => commit.id.startsWith('550e1d640'))
   assert(existing, 'The exact previously committed Spark build is required.')
   if (commission.status === 'interrupted') {
-    await evaluate(`window.omnicog.worldWork({type:'continue',id:${JSON.stringify(commission.id)}})`)
-    await waitFor('reconciling the interrupted attempt', () => evaluate(`(async () => (await window.omnicog.worldWork({type:'read',id:${JSON.stringify(commission.id)}})).commission.status === 'failed')()`))
+    await evaluate(`window.merocosm.worldWork({type:'continue',id:${JSON.stringify(commission.id)}})`)
+    await waitFor('reconciling the interrupted attempt', () => evaluate(`(async () => (await window.merocosm.worldWork({type:'read',id:${JSON.stringify(commission.id)}})).commission.status === 'failed')()`))
   }
   await evaluate(`document.querySelector('button[aria-label="Worlds"]').click()`)
   await waitFor('the retained real-model world', () => evaluate(`document.querySelector('.organization-heading h1')?.textContent === 'Arcade District' && !!document.querySelector('[aria-label="Project work"]')`))
-  await evaluate(`window.omnicog.worldWork({type:'recheck',id:${JSON.stringify(commission.id)},commit:${JSON.stringify(existing.id)},win:['burn','gather','burn','burn'],lose:['gather','gather']})`)
-  await waitFor('the new playtest entering the world journal', () => evaluate(`(async () => {const result=await window.omnicog.worldWork({type:'read',id:${JSON.stringify(commission.id)}});return result.commission.status !== 'failed'})()`))
+  await evaluate(`window.merocosm.worldWork({type:'recheck',id:${JSON.stringify(commission.id)},commit:${JSON.stringify(existing.id)},win:['burn','gather','burn','burn'],lose:['gather','gather']})`)
+  await waitFor('the new playtest entering the world journal', () => evaluate(`(async () => {const result=await window.merocosm.worldWork({type:'read',id:${JSON.stringify(commission.id)}});return result.commission.status !== 'failed'})()`))
   return verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigin, directory, live: true, world, commission, reviewedCommit: existing.id })
 }
 
 async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigin, directory, live, world, commission, reviewedCommit, roverDelivery = false }) {
-  const read = `window.omnicog.worldWork({type:'read',id:${JSON.stringify(commission.id)}})`
+  const read = `window.merocosm.worldWork({type:'read',id:${JSON.stringify(commission.id)}})`
   await waitFor('the game commission visible next to the world map', () => evaluate(`!!document.querySelector('.organization-map canvas') && !!document.querySelector('[aria-label="Project work"]')`))
   const screenshot = async name => writeFile(join(evidence, name), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
   assert.equal(await evaluate(`document.body.innerText.includes('Commission a game') || !!document.querySelector('input[aria-label*="replay" i]')`), false)
@@ -198,7 +198,7 @@ async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigi
   await evaluate(`[...document.querySelectorAll('.world-commission button')].find(b => b.textContent === 'Messages').click()`)
   await evaluate(`document.querySelectorAll('.world-commission-log details').forEach(details => { details.open = true })`)
   await screenshot('studio-delivered.png')
-  const other = await evaluate(`window.omnicog.world({ type:'createWorld', requestId:crypto.randomUUID(), name:'Separate world check' })`)
+  const other = await evaluate(`window.merocosm.world({ type:'createWorld', requestId:crypto.randomUUID(), name:'Separate world check' })`)
   const switchWorld = async (id, title) => {
     await waitFor('switching Worlds to ' + title, () => evaluate(`(() => {
       const picker = document.querySelector('.organization-heading select')
@@ -225,8 +225,8 @@ async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigi
     await evaluate(`[...document.querySelectorAll('.organization-map-controls button')].find(button => button.textContent === 'Fit this view').click()`)
     await screenshot('flight-yard.png')
     await evaluate(`(async () => {
-      const { society } = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(other.snapshot.worldId)} });
-      await window.omnicog.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{
+      const { society } = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(other.snapshot.worldId)} });
+      await window.merocosm.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{
         type: 'putNode', node: { id: 'survey-field-lab', parentId: society.nodes.find(node => !node.parentId).id,
           name: 'Field lab', kind: 'team', appearance: { asset: 'luma/research-hall' }, position: { x: -23, z: -5, floor: 0 } }
       }] });
@@ -272,8 +272,8 @@ async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigi
     await evaluate(`(${recallFleet}).click()`)
     await waitFor('the recalled fleet returns without logging an unfinished scan', () => evaluate(`${flightStatus} === 'Recharged and ready' && ${countAirborne} === '0 / 4' && !document.querySelector('.campus-survey-visited')`))
     await evaluate(`(async () => {
-      const { society } = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(other.snapshot.worldId)} });
-      await window.omnicog.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{
+      const { society } = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(other.snapshot.worldId)} });
+      await window.merocosm.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{
         type: 'putNode', node: { id: 'survey-growing-house', parentId: society.nodes.find(node => !node.parentId).id,
           name: 'Growing house', kind: 'team', appearance: { asset: 'luma/greenhouse' }, position: { x: 23, z: -6, floor: 0 } }
       }] });
@@ -332,7 +332,7 @@ async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigi
         (${tramAction('Run tram')})?.disabled === false && tram?.status.phase === 'parked' && tram;
     })()`))
     const savedStops = await evaluate(`(async () => {
-      const { society } = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(other.snapshot.worldId)} });
+      const { society } = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(other.snapshot.worldId)} });
       return society.nodes.filter(node => node.appearance?.asset === 'luma/tram-station').map(node => node.name).sort();
     })()`)
     assert.deepEqual(savedStops, ['Tram stop 1', 'Tram stop 2'])
@@ -360,7 +360,7 @@ async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigi
       return stats.nodes === 6 && stats.fieldBeacons === 1 && stats.weatherStations === 2;
     })()`))
     const savedOutposts = await evaluate(`(async () => {
-      const { society } = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(other.snapshot.worldId)} });
+      const { society } = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(other.snapshot.worldId)} });
       return society.nodes.filter(node => node.appearance?.asset === 'luma/field-outpost').map(node => node.name);
     })()`)
     assert.deepEqual(savedOutposts, ['Field outpost'])
@@ -410,11 +410,11 @@ async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigi
   await screenshot('studio-governance.png')
   await evaluate(`document.querySelector('dialog[open] button[aria-label="Close dialog"]').click()`)
 
-  const review = await evaluate(`window.omnicog.society({type:'read',id:${JSON.stringify(world.worldId)},runId:${JSON.stringify(released.runId)}})`)
+  const review = await evaluate(`window.merocosm.society({type:'read',id:${JSON.stringify(world.worldId)},runId:${JSON.stringify(released.runId)}})`)
   const run = review.executions.find(run => run.id === released.runId)
   assert.equal(run.decision.verdict, 'approved')
   assert.equal(run.spent.inferenceCalls, 2)
-  const journal = await evaluate(`(async () => (await window.omnicog.society({ type:'journal', id:${JSON.stringify(world.worldId)}, runId:${JSON.stringify(released.runId)} })).journal)()`)
+  const journal = await evaluate(`(async () => (await window.merocosm.society({ type:'journal', id:${JSON.stringify(world.worldId)}, runId:${JSON.stringify(released.runId)} })).journal)()`)
   const replayed = replayJournal(journal.trim().split('\n').map(line => JSON.parse(line)), run.head)
   assert.equal(replayed.state.decision.verdict, 'approved')
   assert.equal(replayed.state.evidence.get('played-in-browser').checked, true)
@@ -422,7 +422,7 @@ async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigi
   const gameCommit = released.deliveredCommit ?? released.commits.findLast(commit => commit.files.includes('index.html')).id
   if (reviewedCommit) assert.equal(gameCommit, reviewedCommit)
   for (const project of [released.from, released.to]) {
-    const page = (await evaluate(`window.omnicog.world(${JSON.stringify({ type: 'wiki', worldId: world.worldId, nodeId: project.rootId })})`)).wiki
+    const page = (await evaluate(`window.merocosm.world(${JSON.stringify({ type: 'wiki', worldId: world.worldId, nodeId: project.rootId })})`)).wiki
     assert.equal(page.project.id, project.id)
     const documented = page.commissions.find(item => item.id === released.id)
     assert.equal(documented.status, 'delivered')
@@ -455,7 +455,7 @@ async function verifyWorkDelivery({ evaluate, cdp, waitFor, evidence, debugOrigi
       const result = await cdp('Runtime.evaluate', { returnByValue: true, expression: `!!document.querySelector('#game button[data-move]:enabled')` }, game)
       return result.result.value === true
     })
-    const result = await cdp('Runtime.evaluate', { returnByValue: true, expression: `(() => { const board = document.querySelector('#game');const before = board.innerHTML;board.querySelector('button[data-move]:enabled').click();return {changed: before !== board.innerHTML, outcome: document.querySelector('#status').dataset.outcome, bridge: !!window.omnicog, node: typeof require } })()` }, game)
+    const result = await cdp('Runtime.evaluate', { returnByValue: true, expression: `(() => { const board = document.querySelector('#game');const before = board.innerHTML;board.querySelector('button[data-move]:enabled').click();return {changed: before !== board.innerHTML, outcome: document.querySelector('#status').dataset.outcome, bridge: !!window.merocosm, node: typeof require } })()` }, game)
     assert.equal(result.result.value.changed, true)
     assert.equal(result.result.value.bridge, false)
     assert.equal(result.result.value.node, 'undefined')
@@ -479,7 +479,7 @@ export async function verifyCampusFreight({ evaluate, cdp, waitFor, evidence }) 
   const create = `document.querySelector('form[aria-label="Create a world"]')`
   const action = label => button('.campus-freight button', label)
   const capture = async name => writeFile(join(evidence, name), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  await waitFor('the desktop Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the desktop Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world action', () => evaluate(`!!(${newWorld})`))
   await click(newWorld)
@@ -493,7 +493,7 @@ export async function verifyCampusFreight({ evaluate, cdp, waitFor, evidence }) 
   const staged = await state('the two authored depots load a staged tote and an open-bed rover', `map.siteProps === 96 &&
     map.nodes === 12 && freight?.stage === 'ready' && !freight.cargoOnRover && (${action('Deliver field kit')})?.disabled === false`)
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(read)
   assert.equal(saved.revision, 0)
   assert.equal(saved.nodes.filter(node => node.appearance?.asset === 'luma/supply-depot').length, 2)
@@ -508,13 +508,13 @@ export async function verifyCampusFreight({ evaluate, cdp, waitFor, evidence }) 
   assert.deepEqual(held.cargo, staged.cargo)
   await evaluate('new Promise(resolve => setTimeout(resolve, 650))')
   assert.deepEqual(await evaluate(`(${stats}).freight`), held)
-  const recording = process.env.OMNICOG_FREIGHT_MOVIE
+  const recording = process.env.MEROCOSM_FREIGHT_MOVIE
   if (recording) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(30);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3900000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogFreightRecording = { stream, recorder, chunks };
+    window.merocosmFreightRecording = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await cdp('Emulation.setEmulatedMedia', { features: [] })
@@ -535,10 +535,10 @@ export async function verifyCampusFreight({ evaluate, cdp, waitFor, evidence }) 
   const returning = await state('the tote stays behind as the rover returns empty', 'freight?.stage === "returning" && freight.destinationStocked && !freight.cargoOnRover')
   if (recording) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogFreightRecording;
+      const { stream, recorder, chunks } = window.merocosmFreightRecording;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogFreightRecording;
+        delete window.merocosmFreightRecording;
         const file = new FileReader();
         file.onload = () => resolve(file.result.split(',')[1]);
         file.onerror = () => reject(file.error);
@@ -588,15 +588,15 @@ export async function verifyWoodland({ evaluate, cdp, waitFor, evidence }) {
     });
   })()`)
 
-  await waitFor('Worlds is available', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('Worlds is available', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
-  const { snapshot: created } = await evaluate(`window.omnicog.world({ type:'createWorld',requestId:crypto.randomUUID(),name:'Woodland workshop' })`)
+  const { snapshot: created } = await evaluate(`window.merocosm.world({ type:'createWorld',requestId:crypto.randomUUID(),name:'Woodland workshop' })`)
   const id = created.worldId
   const fixture = await evaluate(`(async () => {
     const id = ${JSON.stringify(id)};
-    const {society} = await window.omnicog.society({type:'read',id});
+    const {society} = await window.merocosm.society({type:'read',id});
     const root=society.nodes[0];
-    return (await window.omnicog.society({type:'edit',id,revision:society.revision,operations:[
+    return (await window.merocosm.society({type:'edit',id,revision:society.revision,operations:[
       {type:'putNode',node:{...root,appearance:{landscape:'garden',layout:'district',sites:[{floor:0,items:[
         {id:'existing-walk',asset:'luma/walkway-straight',x:0,z:13.2,rotation:1}
       ]}]}}},
@@ -604,7 +604,7 @@ export async function verifyWoodland({ evaluate, cdp, waitFor, evidence }) {
         position:{x:0,z:0,floor:0},appearance:{asset:'luma/studio-hall',rotation:0}}}
     ]})).society;
   })()`)
-  const read = `(async () => (await window.omnicog.society({type:'read',id:${JSON.stringify(id)}})).society)()`
+  const read = `(async () => (await window.merocosm.society({type:'read',id:${JSON.stringify(id)}})).society)()`
   const showWorld = async (world, name) => {
     await waitFor('the garden district can open', () => evaluate(`!!(${worldSelect})?.querySelector('option[value="${world}"]')`))
     await choose(worldSelect,world)
@@ -653,7 +653,7 @@ export async function verifyWoodland({ evaluate, cdp, waitFor, evidence }) {
   const population = Array.from({length:16},(_,index) => plantLandscape({ x:index%5*96, z:Math.floor(index/5)*96, floor:0 },
     recipe,'grove-'+index,240,[],[])).flat().slice(0,1200)
   assert.equal(population.length,1200)
-  await evaluate(`window.omnicog.society({type:'create',society:{version:1,id:${JSON.stringify(dense)},name:'Woodland density',revision:0,
+  await evaluate(`window.merocosm.society({type:'create',society:{version:1,id:${JSON.stringify(dense)},name:'Woodland density',revision:0,
     nodes:[{id:'root',kind:'community',name:'Woodland density',budget:${JSON.stringify(saved.nodes[0].budget)},
       appearance:{landscape:'garden',layout:'district',sites:[{floor:0,items:${JSON.stringify(population)}}]} }],links:[]}})`)
   await showWorld(dense, 'Woodland density')
@@ -677,15 +677,15 @@ export async function verifyMeadowBrush({ evaluate, cdp, waitFor, evidence }) {
   const outdoor = button('.organization-toolbar button', 'Outdoor kit')
   const save = button('.site-kit-editor footer button', 'Save outdoor layout')
   const place = button('.site-coordinates button', 'Place here')
-  await waitFor('Worlds is available', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('Worlds is available', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
-  const created = await evaluate(`window.omnicog.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Meadow workshop' })`)
+  const created = await evaluate(`window.merocosm.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Meadow workshop' })`)
   const id = created.snapshot.worldId
   const fixture = await evaluate(`(async () => {
     const id = ${JSON.stringify(id)};
-    const { society } = await window.omnicog.society({ type: 'read', id });
+    const { society } = await window.merocosm.society({ type: 'read', id });
     const [root] = society.nodes;
-    return (await window.omnicog.society({ type: 'edit', id, revision: society.revision, operations: [
+    return (await window.merocosm.society({ type: 'edit', id, revision: society.revision, operations: [
       { type: 'putNode', node: { ...root, appearance: { landscape: 'garden', layout: 'district' } } },
       { type: 'putNode', node: { id: 'meadow-studio', parentId: root.id, kind: 'team', name: 'Meadow Studio', purpose: '',
         position: { x: 0, z: 0, floor: 0 }, appearance: { asset: 'luma/studio-hall', rotation: 0 } } }
@@ -727,7 +727,7 @@ export async function verifyMeadowBrush({ evaluate, cdp, waitFor, evidence }) {
   })()`))
   await click(save)
   await waitFor('the brush placement remains rendered after saving', () => evaluate(`!document.querySelector('.site-kit-editor') && (${stats}).siteProps === ${count}`))
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society.nodes[0].appearance.sites[0])()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society.nodes[0].appearance.sites[0])()`
   const layout = await evaluate(read)
   assert.equal(layout.items.length, count)
   assert.equal(new Set(layout.items.map(item => item.id)).size, count)
@@ -747,7 +747,7 @@ export async function verifyMeadowBrush({ evaluate, cdp, waitFor, evidence }) {
   await waitFor('the meadow vegetation animates in Worlds', () => evaluate(`(${stats}).siteMotion > ${time} + .45`))
   assert.ok(!(await capture()).equals(first))
   await writeFile(join(evidence, 'meadow-brush-worlds.png'), first)
-  const recording = process.env.OMNICOG_MEADOW_BRUSH_MOVIE
+  const recording = process.env.MEROCOSM_MEADOW_BRUSH_MOVIE
   if (recording) {
     const video = await evaluate(`new Promise((resolve, reject) => {
       const stream = document.querySelector('.organization-map canvas').captureStream(30);
@@ -832,7 +832,7 @@ export async function verifyLivingCampus({ evaluate, cdp, waitFor, evidence }) {
   const parkTram = button('.campus-tram button', 'Park at next stop')
   const screenshot = async name => writeFile(join(evidence, name), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
 
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world action', () => evaluate(`!!(${newWorld})`))
   await click(newWorld)
@@ -852,7 +852,7 @@ export async function verifyLivingCampus({ evaluate, cdp, waitFor, evidence }) {
     state.renewables?.windCount === 1 && state.renewables?.solarCount === 1 && state.samplingStations === 2 &&
     state.pollinators >= 6 && state.siteWaterFinishes === 1 && (${start})?.disabled === false`)
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const readWorld = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const readWorld = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(readWorld)
   assert.equal(saved.revision, 0)
   assert.equal(saved.nodes.length, 13)
@@ -860,13 +860,13 @@ export async function verifyLivingCampus({ evaluate, cdp, waitFor, evidence }) {
   assert.ok(saved.nodes[0].appearance.sites[0].items.some(item => item.asset === 'luma/promenade-gate'))
   await click(fit)
   await screenshot('living-campus-overview.png')
-  const movie = process.env.OMNICOG_LIVING_CAMPUS_MOVIE
+  const movie = process.env.MEROCOSM_LIVING_CAMPUS_MOVIE
   if (movie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(30);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 4000000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogCampusFilm = { stream, recorder, chunks };
+    window.merocosmCampusFilm = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await click(start)
@@ -882,10 +882,10 @@ export async function verifyLivingCampus({ evaluate, cdp, waitFor, evidence }) {
   await screenshot('living-campus-promenade.png')
   if (movie) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogCampusFilm;
+      const { stream, recorder, chunks } = window.merocosmCampusFilm;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogCampusFilm;
+        delete window.merocosmCampusFilm;
         const file = new FileReader();
         file.onload = () => resolve(file.result.split(',')[1]);
         file.onerror = () => reject(file.error);
@@ -917,13 +917,13 @@ export async function verifyLivingCampus({ evaluate, cdp, waitFor, evidence }) {
   await state('the selected platform fills the camera near the open doors', `Math.abs(state.orbitCamera?.target[1] - 1.13) < .001 &&
     state.tramPlatforms.some(platform => platform.id === ${JSON.stringify(boardingId)} && platform.opening === 1)`)
   await screenshot('tram-platform-boarding.png')
-  const platformMovie = process.env.OMNICOG_TRAM_PLATFORM_MOVIE
+  const platformMovie = process.env.MEROCOSM_TRAM_PLATFORM_MOVIE
   if (platformMovie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(24);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 4200000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogPlatformFilm = { stream, recorder, chunks };
+    window.merocosmPlatformFilm = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await click(runTram)
@@ -943,10 +943,10 @@ export async function verifyLivingCampus({ evaluate, cdp, waitFor, evidence }) {
   await screenshot('tram-platform-parked.png')
   if (platformMovie) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogPlatformFilm;
+      const { stream, recorder, chunks } = window.merocosmPlatformFilm;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogPlatformFilm;
+        delete window.merocosmPlatformFilm;
         const file = new FileReader();
         file.onload = () => resolve(file.result.split(',')[1]);
         file.onerror = () => reject(file.error);
@@ -982,9 +982,9 @@ export async function verifyRenewables({ evaluate, cdp, waitFor, evidence }) {
   const mechanism = `(${stats}).renewables`
   const microgrid = `(${stats}).microgrid`
   const budget = `(${microgrid})?.floors[0]`
-  await waitFor('the desktop Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the desktop Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
-  const created = await evaluate(`window.omnicog.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Renewables study' })`)
+  const created = await evaluate(`window.merocosm.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Renewables study' })`)
   const id = created.snapshot.worldId
   await waitFor('the renewables study appears', () => evaluate(`!!document.querySelector(${JSON.stringify('.organization-heading option[value="' + id + '"]')})`))
   await evaluate(`(() => {
@@ -1018,7 +1018,7 @@ export async function verifyRenewables({ evaluate, cdp, waitFor, evidence }) {
   const daytimePower = await waitFor('the flywheel stores a surplus from the solar canopy and rotor', () => evaluate(
     `(${microgrid})?.stores === 1 && (${microgrid})?.consoles === 1 && (${budget}).solar > .45 &&
       (${budget}).wind > 0 && (${budget}).reserve > .45 && (${budget}).flow === 'storing' && (${budget})`))
-  const saved = await evaluate(`(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society.nodes[0].appearance.sites[0])()`)
+  const saved = await evaluate(`(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society.nodes[0].appearance.sites[0])()`)
   assert.deepEqual(saved.items.map(item => item.asset), sitePresets['renewables-courtyard'].items.map(item => item.asset))
   await click(button('.organization-map-controls button', 'Fit this view'))
   const clip = await evaluate(`(() => {
@@ -1039,13 +1039,13 @@ export async function verifyRenewables({ evaluate, cdp, waitFor, evidence }) {
     const select = ${sceneControl(`document.querySelector('.organization-map [aria-label="Campus lighting"]')`)};
     select.value = ${JSON.stringify(mode)}; select.dispatchEvent(new Event('change', { bubbles: true }));
   })()`)
-  const recording = process.env.OMNICOG_RENEWABLES_MOVIE
+  const recording = process.env.MEROCOSM_RENEWABLES_MOVIE
   if (recording) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(30);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3100000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogRenewablesClip = { stream, recorder, chunks };
+    window.merocosmRenewablesClip = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   if (recording) await evaluate('new Promise(resolve => setTimeout(resolve, 2400))')
@@ -1063,10 +1063,10 @@ export async function verifyRenewables({ evaluate, cdp, waitFor, evidence }) {
   await waitFor('the daylight pose returns', () => evaluate(`Math.abs((${mechanism}).solarTilt - ${ready.solarTilt}) < .01`))
   if (recording) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogRenewablesClip;
+      const { stream, recorder, chunks } = window.merocosmRenewablesClip;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogRenewablesClip;
+        delete window.merocosmRenewablesClip;
         const file = new FileReader();
         file.onload = () => resolve(file.result.split(',')[1]);
         file.onerror = () => reject(file.error);
@@ -1110,7 +1110,7 @@ export async function verifyGreenbelt({ evaluate, cdp, waitFor, evidence }) {
     })()`) : undefined
     await writeFile(join(evidence,name),Buffer.from((await cdp('Page.captureScreenshot', { format:'png', ...(clip && { clip }) })).data,'base64'))
   }
-  await waitFor('Worlds is available', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('Worlds is available', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world form can be opened', () => evaluate(`!!(${create})`))
   await click(create)
@@ -1167,7 +1167,7 @@ export async function verifyEstuary({ evaluate, cdp, waitFor, evidence }) {
     const crews = [...document.querySelectorAll('.survey-team-status li')];
     return (${condition}) && map;
   })()`), 55_000)
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world control', () => evaluate(`!!(${create})`))
   await click(create)
@@ -1186,7 +1186,7 @@ export async function verifyEstuary({ evaluate, cdp, waitFor, evidence }) {
     map.siteSurfaces?.includes('limestone') && map.siteSurfaces?.includes('porcelain') &&
     crews.map(crew => crew.dataset.airframe).join(',') === 'kingfisher,survey' && (${run})?.disabled === false`)
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(read)
   assert.equal(saved.revision, 0)
   const props = saved.nodes[0].appearance.sites[0].items
@@ -1244,7 +1244,7 @@ export async function verifyOrchard({ evaluate, cdp, waitFor, evidence }) {
     return (${condition}) && map;
   })()`), 55_000)
 
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world control', () => evaluate(`!!(${create})`))
   await click(create)
@@ -1262,7 +1262,7 @@ export async function verifyOrchard({ evaluate, cdp, waitFor, evidence }) {
     map.samplingStations === 2 && map.siteProps === 61 && map.packingLines?.lines === 1 && map.packingLines.visible === 1 && map.sitePlantFinishes >= 12 && map.siteWaterFinishes === 1 &&
     teams.length === 2 && teams.every(team => team.dataset.airframe === 'skylark') && (${run})?.disabled === false`)
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(read)
   assert.equal(saved.revision, 0)
   assert.equal(saved.nodes[0].appearance.sites[0].items.filter(item => item.asset === 'luma/orchard-scanner').length, 2)
@@ -1288,13 +1288,13 @@ export async function verifyOrchard({ evaluate, cdp, waitFor, evidence }) {
   await state('the Skylarks are visible on the blossom pads', 'map.selected === "blossom-yard" && map.detailedDrones >= 24 && map.sweepingOptics === 0')
   await screenshot('skylark-flight-yard.png')
 
-  const movie = process.env.OMNICOG_ORCHARD_MOVIE
+  const movie = process.env.MEROCOSM_ORCHARD_MOVIE
   if (movie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(30);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 4200000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogOrchardFilm = { stream, recorder, chunks };
+    window.merocosmOrchardFilm = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await click(run)
@@ -1314,10 +1314,10 @@ export async function verifyOrchard({ evaluate, cdp, waitFor, evidence }) {
     map.surveyDockModes?.ready === 48 && teams.every(team => team.dataset.stage === 'complete' && team.textContent.includes('100% charge'))`)
   if (movie) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogOrchardFilm;
+      const { stream, recorder, chunks } = window.merocosmOrchardFilm;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogOrchardFilm;
+        delete window.merocosmOrchardFilm;
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
         reader.onerror = () => reject(reader.error);
@@ -1358,7 +1358,7 @@ export async function verifyOrchard({ evaluate, cdp, waitFor, evidence }) {
   await click(packingMotion)
   await waitFor('the tray rises in the gallery', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 1.6`))
   await screenshot('orchard-packing-gallery.png')
-  if (process.env.OMNICOG_ORCHARD_PACKING_MOVIE) {
+  if (process.env.MEROCOSM_ORCHARD_PACKING_MOVIE) {
     await evaluate(`(() => {
       const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3400000 });
@@ -1381,7 +1381,7 @@ export async function verifyOrchard({ evaluate, cdp, waitFor, evidence }) {
       return !!window.orchardPackingRecording;
     })()`))
     const recording = await evaluate('window.orchardPackingRecording')
-    await writeFile(process.env.OMNICOG_ORCHARD_PACKING_MOVIE, Buffer.from(recording, 'base64'))
+    await writeFile(process.env.MEROCOSM_ORCHARD_PACKING_MOVIE, Buffer.from(recording, 'base64'))
   }
   return { packingLines: packingCycle.packingLines.lines, completedTrays: packingCycle.packingLines.completed, props: idle.siteProps, aircraft: airborne.surveySkylarks, aircraftDraws: airborne.droneDraws, sweepingOptics: observing.sweepingOptics,
     plantMaterials: idle.sitePlantFinishes, rillMaterials: idle.siteWaterFinishes,
@@ -1435,7 +1435,7 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
     return (${condition}) && map;
   })()`), 45_000)
 
-  await waitFor('the desktop Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the desktop Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world control', () => evaluate(`!!(${newWorld})`))
   await click(newWorld)
@@ -1456,7 +1456,7 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
     new Set(teams.map(team => team.dataset.livery)).size === 4 &&
     teams.every(team => team.textContent.includes('0/24 airborne')) && (${run})?.disabled === false`)
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(read)
   assert.equal(saved.revision, 0)
   assert.equal(saved.nodes.filter(node => node.appearance?.asset === 'luma/survey-hub').length, 4)
@@ -1497,13 +1497,13 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
   const parked = await state('the lead camera moves to the Birch airframe', `map.flightCamera?.formation === 'northwest-yard' &&
     map.flightCamera.perspective === 'lead' && document.querySelector('.formation-watch-status')?.dataset.livery === 'celadon' &&
     Math.abs(map.flightCamera.target[0] - ${sunrise.flightCamera.target[0]}) > 20`)
-  const movie = process.env.OMNICOG_SURVEY_RANGE_MOVIE
+  const movie = process.env.MEROCOSM_SURVEY_RANGE_MOVIE
   if (movie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(30);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3800000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogRangeFilm = { stream, recorder, chunks };
+    window.merocosmRangeFilm = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await click(watchRun)
@@ -1548,10 +1548,10 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
   assert.deepEqual(complete.flightAtlas.formationPoints, ready.flightAtlas.formationPoints)
   if (movie) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogRangeFilm;
+      const { stream, recorder, chunks } = window.merocosmRangeFilm;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogRangeFilm;
+        delete window.merocosmRangeFilm;
         const file = new FileReader();
         file.onload = () => resolve(file.result.split(',')[1]);
         file.onerror = () => reject(file.error);
@@ -1576,13 +1576,13 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
   await cdp('Emulation.setEmulatedMedia', { features: [] })
   await state('the camera and table resume following the live aircraft',
     `map.flightCamera?.target[1] > ${held.flightCamera.target[1]} + 2 && map.formationTable?.airborne > 0`)
-  if (process.env.OMNICOG_FORMATION_LIVE_MOVIE) {
+  if (process.env.MEROCOSM_FORMATION_LIVE_MOVIE) {
     await click(button('.formation-watch-controls button', 'Back to map'))
     await state('the map camera is restored before framing the table', '!!map.orbitCamera && !map.flightCamera')
     await click(focusTable)
     await state('the live table is framed for the recording',
       'Math.abs(map.orbitCamera?.target[0] - 5.3) < .001 && map.formationTable?.airborne > 0')
-    await recordGalleryMotion(process.env.OMNICOG_FORMATION_LIVE_MOVIE, 7500, '.organization-map canvas')
+    await recordGalleryMotion(process.env.MEROCOSM_FORMATION_LIVE_MOVIE, 7500, '.organization-map canvas')
     await click(watch)
     await waitFor('the formation flight controls return', () => evaluate(`!!(${watchRecall})`))
   }
@@ -1610,7 +1610,7 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
   await screenshot('grid-coverage-interrupted.png')
   await click(run)
   await state('a new run clears the previous grid readings', 'map.coverageGrid?.recorded === 0 && modes.away > 0')
-  const coverageMovie = process.env.OMNICOG_COVERAGE_GRID_MOVIE
+  const coverageMovie = process.env.MEROCOSM_COVERAGE_GRID_MOVIE
   if (coverageMovie) {
     await state('the aircraft approach the field before any tiles record', 'modes.away === 96 && map.coverageGrid?.recorded === 0')
     await recordGalleryMotion(coverageMovie, 14800, '.organization-map canvas')
@@ -1638,14 +1638,14 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
   await screenshot('flight-observation-gallery.png')
   await gallery.choose('Survey dispatch board', 'luma/survey-dispatch-board')
   await waitFor('the board has the authored 24-drum rehearsal', () => evaluate(`!!(${play})`))
-  const dispatchMovie = process.env.OMNICOG_SURVEY_DISPATCH_MOVIE
+  const dispatchMovie = process.env.MEROCOSM_SURVEY_DISPATCH_MOVIE
   if (dispatchMovie) await evaluate(`(() => {
     const canvas = document.querySelector('.luma-preview-canvas canvas') ?? document.querySelector('canvas.luma-preview-canvas');
     const stream = canvas.captureStream(24);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 2800000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogDispatchFilm = { stream, recorder, chunks };
+    window.merocosmDispatchFilm = { stream, recorder, chunks };
     recorder.start(100);
   })()`)
   await click(play)
@@ -1654,10 +1654,10 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
   if (dispatchMovie) {
     await waitFor('the board records a full rehearsal', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 8.05`))
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogDispatchFilm;
+      const { stream, recorder, chunks } = window.merocosmDispatchFilm;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogDispatchFilm;
+        delete window.merocosmDispatchFilm;
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
         reader.onerror = () => reject(reader.error);
@@ -1679,20 +1679,20 @@ export async function verifySurveyRange({ evaluate, cdp, waitFor, evidence }) {
   await click(play)
   await waitFor('the atlas rehearsal lifts the formation markers', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 1.8`))
   await screenshot('range-flight-atlas-gallery.png')
-  await recordGalleryMotion(process.env.OMNICOG_RANGE_ATLAS_MOVIE, 8000)
+  await recordGalleryMotion(process.env.MEROCOSM_RANGE_ATLAS_MOVIE, 8000)
   await gallery.choose('Formation rehearsal table', 'luma/formation-rehearsal-table')
   await waitFor('the table offers an authored rehearsal in the asset library', () => evaluate(`!!(${play})`))
   await click(play)
   await waitFor('all four miniature crews are above the table', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 3.6`))
   await screenshot('formation-rehearsal-gallery.png')
-  await recordGalleryMotion(process.env.OMNICOG_FORMATION_REHEARSAL_MOVIE, 9400)
+  await recordGalleryMotion(process.env.MEROCOSM_FORMATION_REHEARSAL_MOVIE, 9400)
   await gallery.choose('Survey return scanner', 'luma/survey-return-scanner')
   await waitFor('the receiving scanner exposes the inspection clip', () => evaluate(`!!(${play})`))
   await click(play)
   await waitFor('the scanning head passes over the received cassette', () =>
     evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 3.8`))
   await screenshot('survey-return-scanner-gallery.png')
-  await recordGalleryMotion(process.env.OMNICOG_RECEIVING_MOVIE, 8500)
+  await recordGalleryMotion(process.env.MEROCOSM_RECEIVING_MOVIE, 8500)
   return { crews: 4, aircraft: airborne.surveyDrones, aircraftDraws: airborne.droneDraws, liveries: airborne.surveyLiveries,
     frameP95Ms: airborne.frameP95Ms, leadClimb: climbing.flightCamera.target[1] - parked.flightCamera.target[1],
     watched: airborne.flightCamera.aircraft, restoredMap: true, reducedMotionHeld: true,
@@ -1746,20 +1746,20 @@ export async function verifySurveyHubs({ evaluate, cdp, waitFor, evidence }) {
   await choose('.campus-survey', '24')
   await click(addHub)
   await flightState('the second hub and legacy yards can coexist', 'state.surveyDocks === 64 && modes.ready === 24')
-  const saved = await evaluate(`(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(worldId)} })).society)()`)
+  const saved = await evaluate(`(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(worldId)} })).society)()`)
   const hubs = saved.nodes.filter(node => node.appearance?.asset === 'luma/survey-hub')
   assert.deepEqual(hubs.map(node => node.name).sort(), ['Survey hub', 'Survey hub 2'])
   await choose('.campus-survey', 'sectors')
   await choose('.campus-survey', hubs.find(hub => hub.name === 'Survey hub').id, undefined, 'Second yard')
   await flightState('48 survey aircraft are ready in two sectors', `state.surveyDrones === 48 && modes.ready === 48 && modes.standby === 16 && (${run})?.disabled === false`)
   await click(fit)
-  const record = process.env.OMNICOG_HUB_MOVIE
+  const record = process.env.MEROCOSM_HUB_MOVIE
   if (record) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(30);
     const recorder = new MediaRecorder(stream,{ mimeType:'video/webm',videoBitsPerSecond:3000000 });
     const chunks = [];
     recorder.addEventListener('dataavailable', event => { if (event.data.size) chunks.push(event.data); });
-    window.omnicogHubClip = { stream, recorder, chunks };
+    window.merocosmHubClip = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await click(run)
@@ -1770,10 +1770,10 @@ export async function verifySurveyHubs({ evaluate, cdp, waitFor, evidence }) {
   if (record) {
     await flightState('the airborne fleets reach a survey site', '!!document.querySelector(\'.campus-survey-visited\')?.textContent')
     const video = await evaluate(`new Promise((resolve,reject) => {
-      const { stream, recorder, chunks } = window.omnicogHubClip;
+      const { stream, recorder, chunks } = window.merocosmHubClip;
       recorder.addEventListener('stop', () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogHubClip;
+        delete window.merocosmHubClip;
         const file = new FileReader();
         file.onload = () => resolve(file.result.split(',')[1]);
         file.onerror = () => reject(file.error);
@@ -1796,7 +1796,7 @@ export async function verifySurveyHubs({ evaluate, cdp, waitFor, evidence }) {
 }
 
 export async function verifySurveyDocks({ evaluate, cdp, waitFor, evidence }) {
-  await waitFor('the desktop workbench', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the desktop workbench', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await evaluate(`document.querySelector('button[aria-label="Worlds"]').click()`)
   const button = (selector, caption) => `[...document.querySelectorAll(${JSON.stringify(selector)})].find(button => button.textContent === ${JSON.stringify(caption)})`
   const newWorld = button('.organization-heading button', 'New world')
@@ -1820,7 +1820,7 @@ export async function verifySurveyDocks({ evaluate, cdp, waitFor, evidence }) {
   })()`), 55_000)
   const worldId = await waitFor('the saved campus opens with both yards, tram and outdoor layouts', () => evaluate(`document.querySelector('.organization-heading h1')?.textContent === 'LUMA Survey Campus' &&
     (${stats}).surveyDocks === 16 && (${stats}).siteProps === 44 && (${stats}).pollinators === 6 && (${stats}).samplingStations === 1 && (${stats}).tramTracks > 0 && document.querySelector('.organization-heading select').value`))
-  const readCampus = `window.omnicog.society({ type: 'read', id: ${JSON.stringify(worldId)} })`
+  const readCampus = `window.merocosm.society({ type: 'read', id: ${JSON.stringify(worldId)} })`
   const saved = await evaluate(`(async () => (await ${readCampus}).society)()`)
   assert.equal(saved.revision, 0)
   assert.equal(saved.nodes.length, 10)
@@ -1965,7 +1965,7 @@ async function verifyCampusLighting({ evaluate, cdp, waitFor, screenshot, stats 
 }
 
 async function verifyRainwaterGarden({ evaluate, cdp, waitFor, evidence, stats, button }) {
-  const created = await evaluate(`window.omnicog.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Rainwater study' })`)
+  const created = await evaluate(`window.merocosm.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Rainwater study' })`)
   const id = created.snapshot.worldId
   await waitFor('the new rainwater study appears in Worlds', () => evaluate(`!!document.querySelector(${JSON.stringify('.organization-heading option[value="' + id + '"]')})`))
   await evaluate(`(() => {
@@ -2013,7 +2013,7 @@ async function verifyRainwaterGarden({ evaluate, cdp, waitFor, evidence, stats, 
   await gallery.choose('Biodiversity survey plot', 'biodiversity-plot')
   await checkAnimation('The sampling station', .8)
   await writeFile(join(evidence, 'asset-library-biodiversity.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  const samplingFrames = process.env.OMNICOG_SAMPLING_FRAMES
+  const samplingFrames = process.env.MEROCOSM_SAMPLING_FRAMES
   if (samplingFrames) {
     await mkdir(samplingFrames, { recursive: true })
     await evaluate(`(${play}).click()`)
@@ -2054,7 +2054,7 @@ async function verifyRainwaterGarden({ evaluate, cdp, waitFor, evidence, stats, 
   await waitFor('the flowing surface advances in the isolated garden', () => evaluate(`(${stats}).siteMotion > ${firstFlow} + .35`))
   assert.ok(!(await capture()).equals(frame), 'the live garden pixels change across frames')
   await writeFile(join(evidence, 'rainwater-garden-worlds.png'), frame)
-  const frameDir = process.env.OMNICOG_GARDEN_FRAMES
+  const frameDir = process.env.MEROCOSM_GARDEN_FRAMES
   if (frameDir) {
     await mkdir(frameDir, { recursive: true })
     for (let index = 0; index < 24; index++) {
@@ -2070,7 +2070,7 @@ async function verifyRainwaterGarden({ evaluate, cdp, waitFor, evidence, stats, 
   assert.ok((await capture()).equals(stillFrame), 'the isolated canvas remains still with reduced motion')
   await cdp('Emulation.setEmulatedMedia', { features: [] })
   await waitFor('normal motion resumes after changing the preference', () => evaluate(`(${stats}).siteMotion > ${steady} + .35`))
-  const saved = await evaluate(`(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society.nodes[0].appearance.sites[0])()`)
+  const saved = await evaluate(`(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society.nodes[0].appearance.sites[0])()`)
   assert.equal(saved.items.length, 8)
   assert.equal(saved.items.filter(item => item.asset === 'luma/wetland-planter').length, 4)
   return { parts: saved.items.length, surfaces, waterFinishes: 1, plantFinishes: 2, visibleMotion: true, honorsReducedMotion: true,
@@ -2078,7 +2078,7 @@ async function verifyRainwaterGarden({ evaluate, cdp, waitFor, evidence, stats, 
 }
 
 async function verifyPollinatorGarden({ evaluate, cdp, waitFor, evidence, stats, button }) {
-  const created = await evaluate(`window.omnicog.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Pollinator study' })`)
+  const created = await evaluate(`window.merocosm.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Pollinator study' })`)
   const id = created.snapshot.worldId
   await waitFor('the pollinator study appears in Worlds', () => evaluate(`!!document.querySelector(${JSON.stringify('.organization-heading option[value="' + id + '"]')})`))
   await evaluate(`(() => {
@@ -2119,7 +2119,7 @@ async function verifyPollinatorGarden({ evaluate, cdp, waitFor, evidence, stats,
   await waitFor('the meadow motion advances in the isolated garden', () => evaluate(`(${stats}).siteMotion > ${time} + .4`))
   assert.ok(!(await capture()).equals(first), 'the live meadow pixels change across frames')
   await writeFile(join(evidence, 'pollinator-garden-worlds.png'), first)
-  const frames = process.env.OMNICOG_MEADOW_FRAMES
+  const frames = process.env.MEROCOSM_MEADOW_FRAMES
   if (frames) {
     await mkdir(frames, { recursive: true })
     for (let index = 0; index < 60; index++) {
@@ -2134,7 +2134,7 @@ async function verifyPollinatorGarden({ evaluate, cdp, waitFor, evidence, stats,
   assert.ok((await capture()).equals(still), 'the meadow holds its exact pose with reduced motion')
   await cdp('Emulation.setEmulatedMedia', { features: [] })
   await waitFor('the placed meadow resumes motion', async () => !(await capture()).equals(still))
-  const saved = await evaluate(`(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society.nodes[0].appearance.sites[0])()`)
+  const saved = await evaluate(`(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society.nodes[0].appearance.sites[0])()`)
   assert.equal(saved.items.length, 9)
   return { props: saved.items.length, butterflies: 6, visibleMotion: true, honorsReducedMotion: true }
 }
@@ -2151,7 +2151,7 @@ export async function verifyPebbleCourt({ evaluate, cdp, waitFor, evidence }) {
   const form = `document.querySelector('form[aria-label="Create a world"]')`
   const media = reduced => cdp('Emulation.setEmulatedMedia',
     { features: reduced ? [{ name: 'prefers-reduced-motion', value: 'reduce' }] : [] })
-  await waitFor('Worlds is ready for the maintenance court', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('Worlds is ready for the maintenance court', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await media(true)
   const create = button('.organization-heading button', 'New world')
@@ -2180,13 +2180,13 @@ export async function verifyPebbleCourt({ evaluate, cdp, waitFor, evidence }) {
   await click(button('.organization-map-controls button', 'Focus sweep court'))
   await state('the court is framed in the orbit view', 'Math.abs(map.orbitCamera?.target[1] - .42) < .001')
   await screenshot('pebble-at-dock.png')
-  const movie = process.env.OMNICOG_PEBBLE_MOVIE
+  const movie = process.env.MEROCOSM_PEBBLE_MOVIE
   if (movie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(24);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 2900000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogPebbleClip = { stream, recorder, chunks };
+    window.merocosmPebbleClip = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await media(false)
@@ -2205,10 +2205,10 @@ export async function verifyPebbleCourt({ evaluate, cdp, waitFor, evidence }) {
   await screenshot('pebble-resumes-sweeping.png')
   if (movie) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogPebbleClip;
+      const { stream, recorder, chunks } = window.merocosmPebbleClip;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogPebbleClip;
+        delete window.merocosmPebbleClip;
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
         reader.onerror = () => reject(reader.error);
@@ -2265,7 +2265,7 @@ export async function verifyGeneratedWorld({ evaluate,cdp,waitFor,evidence }) {
   })()`))
   const capture = async file => writeFile(join(evidence,file),Buffer.from((await cdp('Page.captureScreenshot',{ format:'png' })).data,'base64'))
   await cdp('Emulation.setDeviceMetricsOverride',{ width:1500,height:1040,deviceScaleFactor:1,mobile:false })
-  await waitFor('the Assistant workbench offers its Create menu',()=>evaluate(`!!window.omnicog?.world && !!(${createMenu})`))
+  await waitFor('the Assistant workbench offers its Create menu',()=>evaluate(`!!window.merocosm?.world && !!(${createMenu})`))
   await click(createMenu)
   await click(newWorld)
   await waitFor('the local district generator is offered',()=>evaluate(`!!(${form})?.querySelector('option[value="generated-district"]')`))
@@ -2276,7 +2276,7 @@ export async function verifyGeneratedWorld({ evaluate,cdp,waitFor,evidence }) {
   const original = await state('the scene produces eight pieces of fresh geometry and an animated artifact stand',
     'map.generatedWorld?.count === 8 && map.generatedWorld.designs === 5 && map.generatedWorld.artifacts === 1 && map.generatedWorld.seconds > .3')
   const id = await evaluate(`(${worldSelect}).value`)
-  const read = `window.omnicog.society({type:'read',id:${JSON.stringify(id)}}).then(data=>data.society)`
+  const read = `window.merocosm.society({type:'read',id:${JSON.stringify(id)}}).then(data=>data.society)`
   const opened = await evaluate(read)
   assert.equal(opened.nodes[0].appearance.sites[0].items.length,0)
   assert.equal(opened.nodes[0].appearance.sites[0].generated[1].design.name,'Iris seed exchange')
@@ -2377,7 +2377,7 @@ export async function verifyGeneratedWorld({ evaluate,cdp,waitFor,evidence }) {
   await click(button('.world-artifact-surface button','Download JSON'))
   const exported = await waitFor('the world artifact exports readable JSON',async()=>
     JSON.parse(await readFile(join(evidence,'glacier-wayfinding-totem-notes.world-artifact.json'),'utf8')))
-  assert.equal(exported.format,'omnicog.world-artifact.v1')
+  assert.equal(exported.format,'merocosm.world-artifact.v1')
   assert.equal(exported.artifact.blocks[0].text,'Use the south entrance during the evening market.')
   await writeFile(join(evidence,'generated-district.json'),JSON.stringify(await evaluate(read),null,2)+'\n')
   await capture('generated-object-after-reopen.png')
@@ -2426,7 +2426,7 @@ export async function verifyGeneratedWorld({ evaluate,cdp,waitFor,evidence }) {
   const portable = await waitFor('the animated station and its revised panel export together',async()=>
     JSON.parse(await readFile(objectFile,'utf8')))
   const panel = await waitFor('the revised panel also exports independently',async()=>JSON.parse(await readFile(panelFile,'utf8')))
-  assert.equal(portable.format,'omnicog.world-object.v1')
+  assert.equal(portable.format,'merocosm.world-object.v1')
   assert.deepEqual(portable.object.artifact,panel.artifact)
   assert.deepEqual(portable.object.motionInputs,{ enabled:'drive',rate:'rate' })
   assert.ok(portable.object.design.parts.length>8)
@@ -2443,7 +2443,7 @@ export async function verifyGeneratedWorld({ evaluate,cdp,waitFor,evidence }) {
     return select?.selectedOptions[0]?.textContent==='Evening market annex' && select.value
   })()`))
   assert.notEqual(annexId,id)
-  const readAnnex = `window.omnicog.society({type:'read',id:${JSON.stringify(annexId)}}).then(data=>data.society)`
+  const readAnnex = `window.merocosm.society({type:'read',id:${JSON.stringify(annexId)}}).then(data=>data.society)`
   async function outdoorKit() {
     await enableSceneTools({ evaluate,waitFor })
     await click(sceneControl(button('.organization-toolbar button','Outdoor kit')))
@@ -2470,7 +2470,7 @@ export async function verifyGeneratedWorld({ evaluate,cdp,waitFor,evidence }) {
   await outdoorKit()
   await importFile(join(evidence,'generated-district.json'))
   await waitFor('a full raw world snapshot is rejected by the portable file importer',()=>evaluate(
-    `document.querySelector('.site-kit-editor [role=alert]')?.textContent.includes('Choose an Omnicog world artifact or world object')`))
+    `document.querySelector('.site-kit-editor [role=alert]')?.textContent.includes('Choose an Merocosm world artifact or world object')`))
   await importFile(panelFile)
   await placeImported('Celadon information stand',-2,0,1)
   const [stand] = (await evaluate(readAnnex)).nodes[0].appearance.sites[0].generated
@@ -2537,7 +2537,7 @@ export async function verifyTideFerry({ evaluate, cdp, waitFor, evidence }) {
   const newWorld = button('.organization-heading button','New world')
   const eye = button('.walkway-tour button','Walk at eye level')
   const status = `document.querySelector('.walkway-eye-controls output')?.textContent`
-  await waitFor('the packaged Worlds tab is ready', () => evaluate(`!!window.omnicog?.world && !!(${worlds})`))
+  await waitFor('the packaged Worlds tab is ready', () => evaluate(`!!window.merocosm?.world && !!(${worlds})`))
   await click(worlds)
   await waitFor('the Worlds starter control appears', () => evaluate(`!!(${newWorld})`))
   await click(newWorld)
@@ -2557,7 +2557,7 @@ export async function verifyTideFerry({ evaluate, cdp, waitFor, evidence }) {
   await state('the southern ramp is extended as the camera reaches the boarding deck',
     `map.walkCamera?.position[2] < 9 && map.walkCamera.position[2] > 7.9 && map.tideFerry.offset === 5.58 &&
       map.tideFerry.south === 1 && ${status} === 'Walking'`)
-  const movie = process.env.OMNICOG_TIDE_FERRY_MOVIE
+  const movie = process.env.MEROCOSM_TIDE_FERRY_MOVIE
   if (movie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(24)
     const recorder = new MediaRecorder(stream,{mimeType:'video/webm',videoBitsPerSecond:4600000})
@@ -2636,7 +2636,7 @@ export async function verifySkyGarden({ evaluate, cdp, waitFor, evidence }) {
   })()`))
   const screenshot = async file => writeFile(join(evidence, file), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
   const worlds = `document.querySelector('button[aria-label="Worlds"]')`
-  await waitFor('the packaged Worlds tab is ready', () => evaluate(`!!window.omnicog?.world && !!(${worlds})`))
+  await waitFor('the packaged Worlds tab is ready', () => evaluate(`!!window.merocosm?.world && !!(${worlds})`))
   await click(worlds)
   const create = button('.organization-heading button', 'New world')
   await waitFor('the new world action is visible', () => evaluate(`!!(${create})`))
@@ -2657,13 +2657,13 @@ export async function verifySkyGarden({ evaluate, cdp, waitFor, evidence }) {
   await click(eye)
   await state('the lower landing opens while the cabin is parked',
     'map.walkCamera?.position[2] > 3.4 && map.walkCamera.position[2] < 5.8 && map.skyLift.height === 0 && map.skyLift.lower > .98')
-  const movie = process.env.OMNICOG_SKY_GARDEN_MOVIE
+  const movie = process.env.MEROCOSM_SKY_GARDEN_MOVIE
   if (movie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(24)
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 4200000 })
     const chunks = []
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
-    window.omnicogSkyGarden = { stream, recorder, chunks }
+    window.merocosmSkyGarden = { stream, recorder, chunks }
     recorder.start(200)
   })()`)
   const ascent = await state('the cabin matches the passenger with all doors closed during ascent',
@@ -2696,8 +2696,8 @@ export async function verifySkyGarden({ evaluate, cdp, waitFor, evidence }) {
   await screenshot('sky-garden-terrace.png')
   if (movie) {
     const data = await evaluate(`new Promise((resolve, reject) => {
-      const { recorder, stream, chunks } = window.omnicogSkyGarden
-      delete window.omnicogSkyGarden
+      const { recorder, stream, chunks } = window.merocosmSkyGarden
+      delete window.merocosmSkyGarden
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop())
         const reader = new FileReader()
@@ -2743,7 +2743,7 @@ export async function verifyMovingPromenade({ evaluate, cdp, waitFor, evidence }
     return (${check}) && map;
   })()`))
   const screenshot = async file => writeFile(join(evidence, file), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  await waitFor('Worlds is ready', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('Worlds is ready', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   const create = button('.organization-heading button', 'New world')
   await waitFor('the new world action is available', () => evaluate(`!!(${create})`))
@@ -2763,21 +2763,21 @@ export async function verifyMovingPromenade({ evaluate, cdp, waitFor, evidence }
   await screenshot('transit-garden-overview.png')
   const saved = await evaluate(`(async () => {
     const id = document.querySelector('.organization-heading select').value;
-    return (await window.omnicog.society({ type: 'read', id })).society.nodes[0].appearance.sites[0].items;
+    return (await window.merocosm.society({ type: 'read', id })).society.nodes[0].appearance.sites[0].items;
   })()`)
   assert.deepEqual(saved.filter(item => item.asset === 'luma/promenade-moving-walk').map(item => item.finish), ['celadon', 'iris'])
   assert.equal(saved.filter(item => item.asset === 'luma/finch-birdbath').length, 2)
   await click(button('.organization-map-controls button', 'Focus birdbath'))
   await state('the camera focuses a reusable bath and loads its finch',
     'Math.abs(map.orbitCamera?.target[0] - 3.15) < .001 && map.gardenFinches?.visible === 2')
-  const finchMovie = process.env.OMNICOG_GARDEN_FINCH_MOVIE
+  const finchMovie = process.env.MEROCOSM_GARDEN_FINCH_MOVIE
   const finchStart = Date.now()
   if (finchMovie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(24)
     const recorder = new MediaRecorder(stream, {mimeType: 'video/webm', videoBitsPerSecond: 4000000})
     const chunks = []
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
-    window.omnicogFinchClip = {stream, recorder, chunks}
+    window.merocosmFinchClip = {stream, recorder, chunks}
     recorder.start(200)
   })()`)
   await state('the perched finch hops into the water', 'map.gardenFinches?.lead?.[1] > .75 && map.gardenFinches.lead[1] < .835')
@@ -2789,8 +2789,8 @@ export async function verifyMovingPromenade({ evaluate, cdp, waitFor, evidence }
   if (finchMovie) {
     await new Promise(resolve => setTimeout(resolve, Math.max(0, 12300 - (Date.now() - finchStart))))
     const movie = await evaluate(`new Promise((resolve, reject) => {
-      const {stream, recorder, chunks} = window.omnicogFinchClip
-      delete window.omnicogFinchClip
+      const {stream, recorder, chunks} = window.merocosmFinchClip
+      delete window.merocosmFinchClip
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop())
         const reader = new FileReader()
@@ -2803,7 +2803,7 @@ export async function verifyMovingPromenade({ evaluate, cdp, waitFor, evidence }
     await writeFile(finchMovie, Buffer.from(movie, 'base64'))
   }
   await click(button('.organization-map-controls button', 'Fit this view'))
-  const clip = process.env.OMNICOG_PROMENADE_MOVIE
+  const clip = process.env.MEROCOSM_PROMENADE_MOVIE
   await click(button('.campus-tram button', 'Run tram'))
   await click(walk)
   await state('the eye-level camera starts on the end landing', 'map.walkCamera?.position[2] > 9.5')
@@ -2812,7 +2812,7 @@ export async function verifyMovingPromenade({ evaluate, cdp, waitFor, evidence }
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 4200000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogPromenadeClip = { stream, recorder, chunks };
+    window.merocosmPromenadeClip = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   const forward = await state('the first belt carries the eye-level camera toward the shelter',
@@ -2842,10 +2842,10 @@ export async function verifyMovingPromenade({ evaluate, cdp, waitFor, evidence }
     `map.walkCamera?.position[2] < -9.85 && document.querySelector('.walkway-eye-controls output')?.textContent === 'Walk complete'`)
   if (clip) {
     const movie = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogPromenadeClip;
+      const { stream, recorder, chunks } = window.merocosmPromenadeClip;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogPromenadeClip;
+        delete window.merocosmPromenadeClip;
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
         reader.onerror = () => reject(reader.error);
@@ -2887,9 +2887,9 @@ export async function verifyWalkwayKit({ evaluate, cdp, waitFor, evidence,
   stats = `JSON.parse(document.querySelector('.organization-map')?.dataset.renderStats ?? '{}')`,
   button = (selector,caption) => `[...document.querySelectorAll(${JSON.stringify(selector)})].find(button => button.textContent === ${JSON.stringify(caption)})`,
 }) {
-  await waitFor('Worlds is available for a walkway study',() => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('Worlds is available for a walkway study',() => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   if (!await evaluate(`!!document.querySelector('.organization-heading')`)) await evaluate(`document.querySelector('button[aria-label="Worlds"]').click()`)
-  const created = await evaluate(`window.omnicog.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Walkway study' })`)
+  const created = await evaluate(`window.merocosm.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Walkway study' })`)
   const id = created.snapshot.worldId
   await waitFor('the walkway study appears in Worlds', () => evaluate(`!!document.querySelector(${JSON.stringify('.organization-heading option[value="' + id + '"]')})`))
   await evaluate(`(() => {
@@ -2948,7 +2948,7 @@ export async function verifyWalkwayKit({ evaluate, cdp, waitFor, evidence,
   const save = button('.site-kit-editor footer button', 'Save outdoor layout')
   await evaluate(`(${save}).click()`)
   await waitFor('the joined modules save through the outdoor editor', () => evaluate(`!document.querySelector('.site-kit-editor') && (${stats}).siteProps === 3`))
-  const read = `window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })`
+  const read = `window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })`
   const modules = await evaluate(`(async () => (await ${read}).society.nodes[0].appearance.sites[0].items)()`)
   assert.deepEqual(modules.map(({ asset, x, z, rotation }) => [asset, x, z, rotation]), [
     ['luma/walkway-straight', 0, 0, 0], ['luma/walkway-canopy', 0, 5, 0], ['luma/walkway-landing', .35, -3.8, 0],
@@ -3002,7 +3002,7 @@ async function verifyPedestrianPreview({ evaluate, cdp, waitFor, evidence, stats
   await action('Close preview')
   await waitFor('the preview character clears the map',() => evaluate(`!(${pose})`))
 
-  const movie = process.env.OMNICOG_WALK_MOVIE
+  const movie = process.env.MEROCOSM_WALK_MOVIE
   if (movie) await evaluate(`(() => {
     const canvas = document.querySelector('.organization-map canvas');
     const stream = canvas.captureStream(30);
@@ -3010,7 +3010,7 @@ async function verifyPedestrianPreview({ evaluate, cdp, waitFor, evidence, stats
     const recorder = new MediaRecorder(stream,{ mimeType,videoBitsPerSecond:2400000 });
     const chunks = [];
     recorder.addEventListener('dataavailable',event => { if (event.data.size) chunks.push(event.data) });
-    window.omnicogWalkRecording = { recorder,stream,chunks };
+    window.merocosmWalkRecording = { recorder,stream,chunks };
     recorder.start(200);
   })()`)
   await action('Preview walk')
@@ -3021,7 +3021,7 @@ async function verifyPedestrianPreview({ evaluate, cdp, waitFor, evidence, stats
     return { x,y,width:Math.floor(box.width),height:Math.floor(Math.min(innerHeight,box.bottom)-y),scale:1 };
   })()`)
   const capture = async () => Buffer.from((await cdp('Page.captureScreenshot',{ format:'png',clip })).data,'base64')
-  const frames = process.env.OMNICOG_WALK_FRAMES
+  const frames = process.env.MEROCOSM_WALK_FRAMES
   if (frames) {
     await mkdir(frames,{ recursive:true })
     for (let index = 0; index < 112; index++) {
@@ -3038,10 +3038,10 @@ async function verifyPedestrianPreview({ evaluate, cdp, waitFor, evidence, stats
   await writeFile(join(evidence,'pedestrian-arrival.png'),await capture())
   if (movie) {
     const video = await evaluate(`new Promise((resolve,reject) => {
-      const { recorder,stream,chunks } = window.omnicogWalkRecording;
+      const { recorder,stream,chunks } = window.merocosmWalkRecording;
       recorder.addEventListener('stop',() => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogWalkRecording;
+        delete window.merocosmWalkRecording;
         const file = new FileReader();
         file.addEventListener('load',() => resolve(file.result.split(',')[1]));
         file.addEventListener('error',() => reject(file.error));
@@ -3122,7 +3122,7 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
     document.querySelector('.walkway-eye-controls output')?.textContent === 'Walk paused'`)
   assert.ok(Math.abs(laterPass.walkCamera.metres - flockPass.walkCamera.metres) < .001)
   const sailing = await state('the skiff leaves the berth and gathers speed', 'map.skiffs?.stage === "outbound" && map.skiffs.speed > .025')
-  if (process.env.OMNICOG_SALTGLASS_MOVIE) {
+  if (process.env.MEROCOSM_SALTGLASS_MOVIE) {
     const movie = await evaluate(`new Promise((resolve, reject) => {
       const stream = (${root}).querySelector('canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3300000 });
@@ -3139,7 +3139,7 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
       recorder.start(200);
       setTimeout(() => recorder.stop(), 6200);
     })`)
-    await writeFile(process.env.OMNICOG_SALTGLASS_MOVIE, Buffer.from(movie, 'base64'))
+    await writeFile(process.env.MEROCOSM_SALTGLASS_MOVIE, Buffer.from(movie, 'base64'))
   }
 
   await select(lighting, 'daylight')
@@ -3183,8 +3183,8 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
   const lab = await state('the coastal lab loads all its furnishings and both moving Blender instruments',
     `map.roomStyle === 'habitat-coastal-lab' && map.architectureAssets >= 7 &&
     map.roomAmbience?.fixtures === 2 && map.roomAmbience.elapsed > 2.7`)
-  await screenshot('saltglass-field-lab-in-omnicog.png')
-  if (process.env.OMNICOG_FIELD_LAB_MOVIE) {
+  await screenshot('saltglass-field-lab-in-merocosm.png')
+  if (process.env.MEROCOSM_FIELD_LAB_MOVIE) {
     const video = await evaluate(`new Promise((resolve, reject) => {
       const stream = (${root}).querySelector('canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3100000 });
@@ -3201,7 +3201,7 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
       recorder.start(200);
       setTimeout(() => recorder.stop(), 8500);
     })`)
-    await writeFile(process.env.OMNICOG_FIELD_LAB_MOVIE, Buffer.from(video, 'base64'))
+    await writeFile(process.env.MEROCOSM_FIELD_LAB_MOVIE, Buffer.from(video, 'base64'))
   }
   const furnish = button('.organization-toolbar button', 'Furnish room')
   await waitFor('the installed instruments are editable', () => evaluate(`!!(${furnish}) && !(${furnish}).disabled`))
@@ -3221,13 +3221,13 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
   await gallery.choose('Saltglass tern', 'luma/saltglass-tern')
   const play = button('.luma-preview-controls button', 'Play motion')
   await waitFor('the tern preview has the authored flight action', () => evaluate(`!!(${play})`))
-  const ternMovie = process.env.OMNICOG_TERN_MOVIE
+  const ternMovie = process.env.MEROCOSM_TERN_MOVIE
   if (ternMovie) await evaluate(`(() => {
     const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 2600000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogTernFilm = { stream, recorder, chunks };
+    window.merocosmTernFilm = { stream, recorder, chunks };
     recorder.start(100);
   })()`)
   await click(play)
@@ -3242,10 +3242,10 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
   if (ternMovie) {
     await waitFor('the tern finishes two animation cycles', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 5.44`))
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogTernFilm;
+      const { stream, recorder, chunks } = window.merocosmTernFilm;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogTernFilm;
+        delete window.merocosmTernFilm;
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
         reader.onerror = () => reject(reader.error);
@@ -3267,7 +3267,7 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
   })()`)
   const skiffDetail = await cdp('Page.captureScreenshot', { format: 'png', clip: skiffClip })
   await writeFile(join(evidence, 'tideglass-skiff-gallery.png'), Buffer.from(skiffDetail.data, 'base64'))
-  if (process.env.OMNICOG_SKIFF_MOVIE) {
+  if (process.env.MEROCOSM_SKIFF_MOVIE) {
     const video = await evaluate(`new Promise((resolve, reject) => {
       const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 2800000 });
@@ -3284,7 +3284,7 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
       recorder.start(200);
       setTimeout(() => recorder.stop(), 5700);
     })`)
-    await writeFile(process.env.OMNICOG_SKIFF_MOVIE, Buffer.from(video, 'base64'))
+    await writeFile(process.env.MEROCOSM_SKIFF_MOVIE, Buffer.from(video, 'base64'))
   }
   await gallery.filter('wildlife')
   await gallery.choose('Saltglass harbor seal', 'luma/saltglass-harbor-seal')
@@ -3303,7 +3303,7 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
     view.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true }));
     requestAnimationFrame(() => requestAnimationFrame(resolve));
   })`)
-  if (process.env.OMNICOG_HARBOR_TRANSFER_MOVIE) await evaluate(`(() => {
+  if (process.env.MEROCOSM_HARBOR_TRANSFER_MOVIE) await evaluate(`(() => {
     const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3600000 });
     const chunks = [];
@@ -3324,12 +3324,12 @@ export async function verifySaltglassReach({ evaluate, cdp, waitFor, evidence })
   await waitFor('the cassette is carried across the berth in the gallery',
     () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 2.1`))
   await screenshot('saltglass-transfer-gallery.png')
-  if (process.env.OMNICOG_HARBOR_TRANSFER_MOVIE) {
+  if (process.env.MEROCOSM_HARBOR_TRANSFER_MOVIE) {
     await waitFor('the Saltglass handoff video is recorded', () => evaluate(`(() => {
       if (window.harborTransferRecordingError) throw new Error(window.harborTransferRecordingError);
       return !!window.harborTransferRecording;
     })()`))
-    await writeFile(process.env.OMNICOG_HARBOR_TRANSFER_MOVIE, Buffer.from(await evaluate('window.harborTransferRecording'), 'base64'))
+    await writeFile(process.env.MEROCOSM_HARBOR_TRANSFER_MOVIE, Buffer.from(await evaluate('window.harborTransferRecording'), 'base64'))
   }
   return { transferredCassettes: delivered.harborTransfers.completed, harborCuts: loaded.waterCuts, waterMaterials: loaded.siteWaterFinishes, activeBeams: loaded.siteBeams.active,
     activePracticalLights: loaded.siteLighting.active, seabirds: loaded.seabirds.count, seabirdDraws: loaded.seabirds.draws,
@@ -3428,7 +3428,7 @@ export async function verifyMeridianDeck({ evaluate, cdp, waitFor, evidence }) {
     for (const key of ['-', 'ArrowLeft']) preview.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
   })()`)
   await click(play)
-  if (process.env.OMNICOG_MOONWATCH_MOVIE) {
+  if (process.env.MEROCOSM_MOONWATCH_MOVIE) {
     const movie = await evaluate(`new Promise((resolve, reject) => {
       const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3500000 });
@@ -3445,7 +3445,7 @@ export async function verifyMeridianDeck({ evaluate, cdp, waitFor, evidence }) {
       recorder.start(200);
       setTimeout(() => recorder.stop(), 10400);
     })`)
-    await writeFile(process.env.OMNICOG_MOONWATCH_MOVIE, Buffer.from(movie, 'base64'))
+    await writeFile(process.env.MEROCOSM_MOONWATCH_MOVIE, Buffer.from(movie, 'base64'))
   }
   await waitFor('the authored camera and shutters move in the asset gallery', () => evaluate(`(() => {
     const seconds = Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) % 10;
@@ -3456,7 +3456,7 @@ export async function verifyMeridianDeck({ evaluate, cdp, waitFor, evidence }) {
   await gallery.choose('Meridian moonflower planter', 'luma/meridian-moonflower-planter')
   await waitFor('the planter exposes its night garden preview', () => evaluate(`!!(${play})`))
   await click(play)
-  const gardenMovie = process.env.OMNICOG_MERIDIAN_GARDEN_MOVIE
+  const gardenMovie = process.env.MEROCOSM_MERIDIAN_GARDEN_MOVIE
   if (gardenMovie) {
     const movie = await evaluate(`new Promise((resolve, reject) => {
       const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
@@ -3505,13 +3505,13 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
     if (!path) return
     await evaluate(`(() => {
       const stream = document.querySelector(${JSON.stringify(selector)}).captureStream(24);
-      if (window.omnicogChimeMedia?.context.state === 'running') {
-        const { mix } = window.omnicogChimeMedia;
+      if (window.merocosmChimeMedia?.context.state === 'running') {
+        const { mix } = window.merocosmChimeMedia;
         for (const track of mix.stream.getAudioTracks()) stream.addTrack(track);
       }
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3100000 });
       const chunks = [];
-      window.omnicogWindwardRecording = { stream, recorder, chunks };
+      window.merocosmWindwardRecording = { stream, recorder, chunks };
       recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
       recorder.start(200);
     })()`)
@@ -3519,8 +3519,8 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
   async function finishRecording(path) {
     if (!path) return
     const movie = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogWindwardRecording;
-      delete window.omnicogWindwardRecording;
+      const { stream, recorder, chunks } = window.merocosmWindwardRecording;
+      delete window.merocosmWindwardRecording;
       recorder.onerror = event => reject(event.error);
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
@@ -3578,7 +3578,7 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
       const analyser = this.createAnalyser()
       master.connect(analyser).connect(mix)
       const capture = { context: this, mix, analyser, starts: 0 }
-      window.omnicogChimeMedia = capture
+      window.merocosmChimeMedia = capture
       const createBufferSource = this.createBufferSource
       this.createBufferSource = function () {
         const source = createBufferSource.call(this)
@@ -3597,13 +3597,13 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
   await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', ...mouse })
   await waitFor('the four chime notes load after audio is enabled', () => evaluate(`(${chimeAudio})?.getAttribute('aria-pressed') === 'true'`))
   await screenshot('windward-listening-chimes.png')
-  const chimeMovie = process.env.OMNICOG_WINDWARD_CHIMES_MOVIE
+  const chimeMovie = process.env.MEROCOSM_WINDWARD_CHIMES_MOVIE
   await startRecording(chimeMovie, '.organization-map canvas')
   const recordingStarted = Date.now()
   let signal
   try {
     signal = await waitFor('a striker contact produces audible output at the camera', () => evaluate(`(() => {
-      const { analyser } = window.omnicogChimeMedia
+      const { analyser } = window.merocosmChimeMedia
       const audio = new Float32Array(analyser.fftSize)
       analyser.getFloatTimeDomainData(audio)
       const peak = Math.max(...audio.map(Math.abs))
@@ -3611,7 +3611,7 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
     })()`))
   } catch (cause) {
     const details = await evaluate(`(() => {
-      const { context, starts } = window.omnicogChimeMedia
+      const { context, starts } = window.merocosmChimeMedia
       const { chimes, orbitCamera } = JSON.parse(document.querySelector('.organization-map')?.dataset.renderStats ?? '{}')
       return { contextState: context.state, audioSeconds: context.currentTime, starts, chimes, camera: orbitCamera?.position }
     })()`)
@@ -3622,12 +3622,12 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
   await click(button('.organization-map-controls button', 'Fit this view'))
   const distant = await state('the fitted camera is out of chime range',
     'map.orbitCamera && Math.hypot(map.orbitCamera.position[0] - 3.32, map.orbitCamera.position[1] - 1.74, map.orbitCamera.position[2] - 6.9) > 18')
-  const stopped = await evaluate('window.omnicogChimeMedia.starts')
+  const stopped = await evaluate('window.merocosmChimeMedia.starts')
   await state('the sculpture keeps striking from beyond hearing range', `map.chimes?.strikes >= ${distant.chimes.strikes} + 2`)
-  assert.equal(await evaluate('window.omnicogChimeMedia.starts'), stopped)
+  assert.equal(await evaluate('window.merocosmChimeMedia.starts'), stopped)
   await click(chimeAudio)
-  await waitFor('turning off the chimes closes the audio context', () => evaluate(`window.omnicogChimeMedia.context.state === 'closed'`))
-  await evaluate('delete window.omnicogChimeMedia')
+  await waitFor('turning off the chimes closes the audio context', () => evaluate(`window.merocosmChimeMedia.context.state === 'closed'`))
+  await evaluate('delete window.merocosmChimeMedia')
   await click(walk)
   await state('the near meadow hare renders beside the weather walk',
     'map.walkCamera?.position[2] < 11.2 && map.walkCamera.position[2] > 9.2 && map.meadowHares?.visible === 2')
@@ -3673,7 +3673,7 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
   await state('the ground station frames up and is selected by the relay controller',
     `map.surveyUplink?.station === 'windward-uplink' && map.surveyUplink.phase === 'ready' &&
       Math.abs(map.orbitCamera?.target[0] - 43.4) < .001 && (${run})?.disabled === false`)
-  const uplinkMovie = process.env.OMNICOG_SURVEY_UPLINK_MOVIE
+  const uplinkMovie = process.env.MEROCOSM_SURVEY_UPLINK_MOVIE
   await startRecording(uplinkMovie, '.organization-map canvas')
   if (uplinkMovie) await new Promise(resolve => setTimeout(resolve, 900))
   await click(run)
@@ -3701,8 +3701,8 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
   const instrumentLab = await state('the lab loads the wind tunnel and plays all three Blender actions',
     `map.roomStyle === 'habitat-air-lab' && map.architectureAssets >= 8 &&
     map.roomAmbience?.fixtures === 3 && map.roomAmbience.elapsed > 2.7`)
-  await screenshot('windward-air-lab-in-omnicog.png')
-  await record(process.env.OMNICOG_WINDWARD_LAB_MOVIE, '.organization-map canvas', 12000)
+  await screenshot('windward-air-lab-in-merocosm.png')
+  await record(process.env.MEROCOSM_WINDWARD_LAB_MOVIE, '.organization-map canvas', 12000)
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await waitFor('the desktop reports Reduce Motion for the Windward lab', () => evaluate(`matchMedia('(prefers-reduced-motion: reduce)').matches`))
   const still = await evaluate(`new Promise((resolve, reject) => {
@@ -3739,11 +3739,11 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
   await click(play)
   await waitFor('the profile recorder follows its printed curve', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 2.6`))
   await screenshot('windward-profile-recorder-gallery.png')
-  await record(process.env.OMNICOG_WINDWARD_RECORDER_MOVIE, '.luma-preview-canvas canvas', 10000)
+  await record(process.env.MEROCOSM_WINDWARD_RECORDER_MOVIE, '.luma-preview-canvas canvas', 10000)
   await gallery.choose('Scout wind tunnel', 'luma/scout-wind-tunnel')
   await waitFor('the enclosed Scout exposes its air test cycle', () => evaluate(`!!(${play})`))
   await click(play)
-  const tunnelRecording = record(process.env.OMNICOG_SCOUT_TUNNEL_MOVIE, '.luma-preview-canvas canvas', 14200)
+  const tunnelRecording = record(process.env.MEROCOSM_SCOUT_TUNNEL_MOVIE, '.luma-preview-canvas canvas', 14200)
   await waitFor('the visor opens over the stationary Scout', () => evaluate(`(() => {
     const seconds = Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds)
     return seconds > 2.1 && seconds < 3.2
@@ -3763,13 +3763,13 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
   await click(play)
   await waitFor('both gimbal axes move in the gallery', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 1.8`))
   await screenshot('survey-uplink-gallery.png')
-  await record(process.env.OMNICOG_SURVEY_UPLINK_GALLERY_MOVIE, '.luma-preview-canvas canvas', 10000)
+  await record(process.env.MEROCOSM_SURVEY_UPLINK_GALLERY_MOVIE, '.luma-preview-canvas canvas', 10000)
   await gallery.choose('Windward weather aerostat', 'luma/windward-aerostat')
   await waitFor('the tether animation is available in the asset library', () => evaluate(`!!(${play})`))
   await click(play)
   await waitFor('the aerostat plays the tether and instrument clip', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 2`))
   await screenshot('windward-aerostat-gallery.png')
-  await record(process.env.OMNICOG_WINDWARD_MOVIE, '.luma-preview-canvas canvas', 10000)
+  await record(process.env.MEROCOSM_WINDWARD_MOVIE, '.luma-preview-canvas canvas', 10000)
   await gallery.filter('wildlife')
   await gallery.choose('Windward meadow hare', 'luma/windward-hare')
   await waitFor('the skinned hare has an authored clip in the library', () => evaluate(`!!(${play})`))
@@ -3779,7 +3779,7 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
     return time > 3.35 && time < 4.45;
   })()`))
   await screenshot('windward-hare-gallery.png')
-  await record(process.env.OMNICOG_WINDWARD_HARE_MOVIE, '.luma-preview-canvas canvas', 14000)
+  await record(process.env.MEROCOSM_WINDWARD_HARE_MOVIE, '.luma-preview-canvas canvas', 14000)
   await gallery.filter('layout')
   await gallery.choose('Windward weather walk', 'windward-weather-walk')
   await gallery.choose('Airfield wind observation strip', 'airfield-wind-strip')
@@ -3791,7 +3791,7 @@ export async function verifyWindwardStation({ evaluate, cdp, waitFor, evidence }
   await click(play)
   await waitFor('the textiles and dial move in the preview', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > .45`))
   await screenshot('airfield-wind-strip-gallery.png')
-  await record(process.env.OMNICOG_AIRFIELD_WIND_MOVIE, '.luma-preview-canvas canvas', 9400)
+  await record(process.env.MEROCOSM_AIRFIELD_WIND_MOVIE, '.luma-preview-canvas canvas', 9400)
   return { placedProps: loaded.siteProps, chimeAudioPeak: signal, ambientClips: loaded.outdoorAmbient.count, walkMetres: arrived.walkCamera.metres,
     aircraft: sampling.flightCamera.aircraft, samples: landed.sampling.recorded, readyDocks: landed.surveyDockModes.ready,
     windHold: true, crosswind: crosswind.airfieldWind, uplink: linked.surveyUplink, relayRecovery: true,
@@ -3866,7 +3866,7 @@ export async function verifyAlderCanopy({ evaluate, cdp, waitFor, evidence }) {
     document.querySelector('.walkway-eye-controls output')?.textContent === 'Walk paused'`)
   await screenshot('alder-cableway-beside-the-walk.png')
   await click(button('.walkway-eye-controls button', 'Resume walk'))
-  if (process.env.OMNICOG_ALDER_CANOPY_MOVIE) {
+  if (process.env.MEROCOSM_ALDER_CANOPY_MOVIE) {
     const video = await evaluate(`new Promise((resolve, reject) => {
       const stream = (${root}).querySelector('canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3800000 });
@@ -3883,7 +3883,7 @@ export async function verifyAlderCanopy({ evaluate, cdp, waitFor, evidence }) {
       recorder.start(200);
       setTimeout(() => recorder.stop(), 7000);
     })`)
-    await writeFile(process.env.OMNICOG_ALDER_CANOPY_MOVIE, Buffer.from(video, 'base64'))
+    await writeFile(process.env.MEROCOSM_ALDER_CANOPY_MOVIE, Buffer.from(video, 'base64'))
   }
   const arrived = await state('the eye-level walk reaches the viewing rail at the modeled height',
     `document.querySelector('.walkway-eye-controls output')?.textContent === 'Walk complete' &&
@@ -3918,7 +3918,7 @@ export async function verifyAlderCanopy({ evaluate, cdp, waitFor, evidence }) {
   })()`))
   const { data } = await cdp('Page.captureScreenshot', { format: 'png' })
   await writeFile(join(evidence, 'alder-damselfly-gallery.png'), Buffer.from(data, 'base64'))
-  if (process.env.OMNICOG_ALDER_DAMSELFLY_MOVIE) {
+  if (process.env.MEROCOSM_ALDER_DAMSELFLY_MOVIE) {
     const movie = await evaluate(`new Promise((resolve, reject) => {
       const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3100000 });
@@ -3935,7 +3935,7 @@ export async function verifyAlderCanopy({ evaluate, cdp, waitFor, evidence }) {
       recorder.start(200);
       setTimeout(() => recorder.stop(), 10000);
     })`)
-    await writeFile(process.env.OMNICOG_ALDER_DAMSELFLY_MOVIE, Buffer.from(movie, 'base64'))
+    await writeFile(process.env.MEROCOSM_ALDER_DAMSELFLY_MOVIE, Buffer.from(movie, 'base64'))
   }
   await gallery.filter('layout')
   await gallery.choose('Alder backwater habitat', 'alder-backwater-habitat')
@@ -3949,7 +3949,7 @@ export async function verifyAlderCanopy({ evaluate, cdp, waitFor, evidence }) {
   await gallery.filter('prop')
   await gallery.choose('Alder canopy cableway', 'luma/alder-cableway')
   await waitFor('both cabins are available in the cableway preview', () => evaluate(`!!(${play})`))
-  const cableFilm = process.env.OMNICOG_ALDER_CABLE_MOVIE
+  const cableFilm = process.env.MEROCOSM_ALDER_CABLE_MOVIE
   if (cableFilm) await evaluate(`(() => {
     const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3100000 });
@@ -4064,7 +4064,7 @@ export async function verifyAlderRun({ evaluate, cdp, waitFor, evidence }) {
   await waitFor('the gallery plays the stream current and foam', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 1.8`))
   const { data } = await cdp('Page.captureScreenshot', { format: 'png' })
   await writeFile(join(evidence, 'alder-run-gallery.png'), Buffer.from(data, 'base64'))
-  if (process.env.OMNICOG_ALDER_RUN_MOVIE) {
+  if (process.env.MEROCOSM_ALDER_RUN_MOVIE) {
     const movie = await evaluate(`new Promise((resolve, reject) => {
       const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 2800000 });
@@ -4081,7 +4081,7 @@ export async function verifyAlderRun({ evaluate, cdp, waitFor, evidence }) {
       recorder.start(200);
       setTimeout(() => recorder.stop(), 5000);
     })`)
-    await writeFile(process.env.OMNICOG_ALDER_RUN_MOVIE, Buffer.from(movie, 'base64'))
+    await writeFile(process.env.MEROCOSM_ALDER_RUN_MOVIE, Buffer.from(movie, 'base64'))
   }
   await gallery.choose('Alder heron shallows', 'alder-heron-shallows')
   await waitFor('the shallows preview contains the animated bird', () =>
@@ -4091,7 +4091,7 @@ export async function verifyAlderRun({ evaluate, cdp, waitFor, evidence }) {
     for (const key of ['+', '+', 'ArrowRight']) view.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
     requestAnimationFrame(() => requestAnimationFrame(resolve));
   })`)
-  if (process.env.OMNICOG_ALDER_HERON_MOVIE) await evaluate(`(() => {
+  if (process.env.MEROCOSM_ALDER_HERON_MOVIE) await evaluate(`(() => {
     const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3500000 });
     const chunks = [];
@@ -4112,12 +4112,12 @@ export async function verifyAlderRun({ evaluate, cdp, waitFor, evidence }) {
   await waitFor('the heron reaches the strike in the asset gallery',
     () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 4`))
   await writeFile(join(evidence, 'alder-heron-gallery.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  if (process.env.OMNICOG_ALDER_HERON_MOVIE) {
+  if (process.env.MEROCOSM_ALDER_HERON_MOVIE) {
     await waitFor('the heron animation video is recorded', () => evaluate(`(() => {
       if (window.alderHeronRecordingError) throw new Error(window.alderHeronRecordingError);
       return !!window.alderHeronRecording;
     })()`))
-    await writeFile(process.env.OMNICOG_ALDER_HERON_MOVIE, Buffer.from(await evaluate('window.alderHeronRecording'), 'base64'))
+    await writeFile(process.env.MEROCOSM_ALDER_HERON_MOVIE, Buffer.from(await evaluate('window.alderHeronRecording'), 'base64'))
   }
   await gallery.choose('Alder minnow shoal', 'alder-minnow-shoal')
   await waitFor('the full shoal opens in the interactive asset preview', () =>
@@ -4131,7 +4131,7 @@ export async function verifyAlderRun({ evaluate, cdp, waitFor, evidence }) {
   await waitFor('the gallery plays the school and current together', () =>
     evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > .5`))
   await writeFile(join(evidence, 'alder-minnow-shoal-gallery.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  if (process.env.OMNICOG_ALDER_SHOAL_MOVIE) {
+  if (process.env.MEROCOSM_ALDER_SHOAL_MOVIE) {
     const movie = await evaluate(`new Promise((resolve, reject) => {
       const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 4000000 });
@@ -4148,7 +4148,7 @@ export async function verifyAlderRun({ evaluate, cdp, waitFor, evidence }) {
       recorder.start(200);
       setTimeout(() => recorder.stop(), 10500);
     })`)
-    await writeFile(process.env.OMNICOG_ALDER_SHOAL_MOVIE, Buffer.from(movie, 'base64'))
+    await writeFile(process.env.MEROCOSM_ALDER_SHOAL_MOVIE, Buffer.from(movie, 'base64'))
   }
   return { herons: strike.herons.visible, strikeRipples: strike.herons.rings, minnows: strike.shoals.fish,
     minnowsScattered: strike.shoals.alarmed, minnowDraws: strike.shoals.draws, placedProps: loaded.siteProps, channelCuts: loaded.waterCuts, waterFinishes: loaded.siteWaterFinishes,
@@ -4191,7 +4191,7 @@ export async function verifyLanternCourt({ evaluate, cdp, waitFor, evidence }) {
     map.siteLighting?.fixtures === 8 && map.siteLighting?.active === 8 &&
     map.outdoorAmbient.seconds > .4 && map.siteProps === 23 && !!(${start})`)
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const original = await evaluate(read)
   const kiosks = original.nodes[0].appearance.sites[0].items.filter(item => item.asset === 'luma/lantern-kiosk')
   assert.deepEqual(kiosks.map(item => item.finish), ['celadon', 'apricot', 'iris'])
@@ -4304,7 +4304,7 @@ export async function verifyRainGarden({ evaluate, cdp, waitFor, evidence }) {
     map.nurseryRills.wetSurfaces >= 6 && map.nurseryRills.gateSeconds >= 2.2 &&
     map.outdoorAmbient.rainSeconds > .55 && !!(${start})`)
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(read)
   assert.equal(saved.nodes[0].appearance.weather, 'rain')
   assert.equal(saved.revision, 0)
@@ -4316,7 +4316,7 @@ export async function verifyRainGarden({ evaluate, cdp, waitFor, evidence }) {
   const [paused, stillPaused] = await snapshots()
   assert.equal(paused.metres, stillPaused.metres)
   await screenshot('rain-garden-eye-level.png', true)
-  const movie = process.env.OMNICOG_RAIN_GARDEN_MOVIE
+  const movie = process.env.MEROCOSM_RAIN_GARDEN_MOVIE
   if (movie) {
     const video = await evaluate(`new Promise((resolve, reject) => {
       const stream = (${map}).querySelector('canvas').captureStream(30);
@@ -4369,7 +4369,7 @@ export async function verifyRainGarden({ evaluate, cdp, waitFor, evidence }) {
   await gallery.filter('layout')
   await gallery.choose('Forked nursery waterworks', 'nursery-rill-fork')
   await waitFor('the irrigation layout offers motion playback', () => evaluate(`!!(${play})`))
-  const irrigationMovie = process.env.OMNICOG_NURSERY_RILL_MOVIE
+  const irrigationMovie = process.env.MEROCOSM_NURSERY_RILL_MOVIE
   if (irrigationMovie) {
     await waitFor('the irrigation preview canvas is sized', () => evaluate(`document.querySelector('.luma-preview-canvas canvas')?.width > 300`))
     await evaluate(`new Promise(resolve => {
@@ -4452,7 +4452,7 @@ export async function verifyTrailhead({ evaluate, cdp, waitFor, evidence }) {
   const initial = await state('the woodland route and shared outdoor Blender clip load',
     `map.siteProps === 21 && map.outdoorAmbient?.count === 1 && map.outdoorAmbient.mixers === 1 && map.outdoorAmbient.seconds > .5 && !!(${start})`)
   const worldId = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(worldId)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(worldId)} })).society)()`
   const saved = await evaluate(read)
   assert.equal(saved.revision, 0)
   await screenshot('trailhead-overview.png')
@@ -4505,7 +4505,7 @@ export async function verifyWaterfront({ evaluate, cdp, waitFor, evidence }) {
   })()`)
   const delay = () => evaluate('new Promise(resolve => setTimeout(resolve, 650))')
 
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world control', () => evaluate(`!!(${newWorld})`))
   await click(newWorld)
@@ -4517,7 +4517,7 @@ export async function verifyWaterfront({ evaluate, cdp, waitFor, evidence }) {
   await state('one joined waterway, three floating instruments, and a complete walking route load at revision zero',
     `map.waterCuts === 1 && map.siteWaterFinishes === 2 && map.tideSamplers?.floating === 3 && map.siteProps === 38 && (${play})?.disabled === false`)
   const worldId = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(worldId)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(worldId)} })).society)()`
   const saved = await evaluate(read)
   assert.equal(saved.revision, 0)
   await click(fit)
@@ -4532,13 +4532,13 @@ export async function verifyWaterfront({ evaluate, cdp, waitFor, evidence }) {
 
   const actorChoice = `document.querySelector('.walkway-tour select:has(option[value="luma-courier"])')`
   await select(actorChoice, 'luma-courier')
-  const movie = process.env.OMNICOG_WATERFRONT_MOVIE
+  const movie = process.env.MEROCOSM_WATERFRONT_MOVIE
   if (movie) await evaluate(`(() => {
     const stream = document.querySelector('.organization-map canvas').captureStream(30);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 4000000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogWaterfrontFilm = { stream, recorder, chunks };
+    window.merocosmWaterfrontFilm = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await click(play)
@@ -4552,10 +4552,10 @@ export async function verifyWaterfront({ evaluate, cdp, waitFor, evidence }) {
     map.pedestrian?.motion === 'Hold cargo'`)
   if (movie) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogWaterfrontFilm;
+      const { stream, recorder, chunks } = window.merocosmWaterfrontFilm;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogWaterfrontFilm;
+        delete window.merocosmWaterfrontFilm;
         const file = new FileReader();
         file.onload = () => resolve(file.result.split(',')[1]);
         file.onerror = () => reject(file.error);
@@ -4625,7 +4625,7 @@ export async function verifyMarketQuarter({ evaluate, cdp, waitFor, evidence }) 
   })()`)
   const form = `document.querySelector('form[aria-label="Create a world"]')`
   const create = button('.organization-heading button', 'New world')
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world action is visible', () => evaluate(`!!(${create})`))
   await click(create)
@@ -4638,14 +4638,14 @@ export async function verifyMarketQuarter({ evaluate, cdp, waitFor, evidence }) 
     map.modularBatches > 0 && map.campusConnections === 2 && map.siteProps === 12 &&
     map.outdoorAmbient?.count === 2 && map.outdoorAmbient.mixers === 2 && map.outdoorAmbient.seconds > .6 && map.pollinators > 0`)
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(read)
   assert.deepEqual(saved.nodes.slice(1).map(place => place.appearance.asset).sort(), [...marketFacadeIds].sort())
   assert.deepEqual(saved.nodes.slice(1).map(place => place.appearance.facadeFinish), ['kiln', 'canal', 'iris'])
   await click(button('.organization-map-controls button', 'Fit this view'))
   await screenshot('market-quarter.png')
 
-  const movie = process.env.OMNICOG_MARKET_MOVIE
+  const movie = process.env.MEROCOSM_MARKET_MOVIE
   await click(button('.walkway-tour button', 'Walk at eye level'))
   await state('the eye-level walk opens on the south landing', 'map.walkCamera?.position[2] > 7')
   if (movie) await evaluate(`(() => {
@@ -4653,7 +4653,7 @@ export async function verifyMarketQuarter({ evaluate, cdp, waitFor, evidence }) 
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3900000 });
     const chunks = [];
     recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    window.omnicogMarketClip = { stream, recorder, chunks };
+    window.merocosmMarketClip = { stream, recorder, chunks };
     recorder.start(200);
   })()`)
   await state('the camera approaches the turning market mobile',
@@ -4663,10 +4663,10 @@ export async function verifyMarketQuarter({ evaluate, cdp, waitFor, evidence }) 
     `map.walkCamera?.position[2] < -5.8 && document.querySelector('.walkway-eye-controls output')?.textContent === 'Walk complete'`)
   if (movie) {
     const video = await evaluate(`new Promise((resolve, reject) => {
-      const { stream, recorder, chunks } = window.omnicogMarketClip;
+      const { stream, recorder, chunks } = window.merocosmMarketClip;
       recorder.onstop = () => {
         stream.getTracks().forEach(track => track.stop());
-        delete window.omnicogMarketClip;
+        delete window.merocosmMarketClip;
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result.split(',')[1]);
         reader.onerror = () => reject(reader.error);
@@ -4754,7 +4754,7 @@ export async function verifyForum({ evaluate, cdp, waitFor, evidence }) {
   })()`)
   const form = `document.querySelector('form[aria-label="Create a world"]')`
   const newWorld = button('.organization-heading button', 'New world')
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world control', () => evaluate(`!!(${newWorld})`))
   await click(newWorld)
@@ -4789,7 +4789,7 @@ export async function verifyForum({ evaluate, cdp, waitFor, evidence }) {
 
   const worldSelect = `document.querySelector('.organization-heading select')`
   const id = await evaluate(`(${worldSelect}).value`)
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(read)
   assert.equal(saved.revision, 0)
   assert.deepEqual(saved.nodes.slice(1).map(node => node.appearance.asset).sort(), [...forumFacadeIds].sort())
@@ -4861,7 +4861,7 @@ export async function verifyForum({ evaluate, cdp, waitFor, evidence }) {
     for (let i = 0; i < 2; i++) view.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true }));
     requestAnimationFrame(() => requestAnimationFrame(resolve));
   })`)
-  if (process.env.OMNICOG_FORUM_SHADE_MOVIE) await evaluate(`(() => {
+  if (process.env.MEROCOSM_FORUM_SHADE_MOVIE) await evaluate(`(() => {
     const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(24);
     const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3500000 });
     const chunks = [];
@@ -4882,12 +4882,12 @@ export async function verifyForum({ evaluate, cdp, waitFor, evidence }) {
   await waitFor('the gallery plays the opening and closing sequence', () =>
     evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > 8.25`))
   await screenshot('forum-shade-gallery.png')
-  if (process.env.OMNICOG_FORUM_SHADE_MOVIE) {
+  if (process.env.MEROCOSM_FORUM_SHADE_MOVIE) {
     await waitFor('the Forum shade video is recorded', () => evaluate(`(() => {
       if (window.forumShadeRecordingError) throw new Error(window.forumShadeRecordingError);
       return !!window.forumShadeRecording;
     })()`))
-    await writeFile(process.env.OMNICOG_FORUM_SHADE_MOVIE, Buffer.from(await evaluate('window.forumShadeRecording'), 'base64'))
+    await writeFile(process.env.MEROCOSM_FORUM_SHADE_MOVIE, Buffer.from(await evaluate('window.forumShadeRecording'), 'base64'))
   }
   await gallery.filter('building')
   await gallery.choose('Meridian observatory', 'luma/meridian-observatory')
@@ -4908,7 +4908,7 @@ export async function verifyForum({ evaluate, cdp, waitFor, evidence }) {
     return asset === slot.asset ? [] : [{ column: slot.column, level: slot.level, asset }]
   }))
   assert.equal(new Set(configurations.map(modules => JSON.stringify(modules))).size, 1024)
-  await evaluate(`window.omnicog.society({type:'create', society:{ version:1, id:${JSON.stringify(dense)}, name:'Shared facade density', revision:0,
+  await evaluate(`window.merocosm.society({type:'create', society:{ version:1, id:${JSON.stringify(dense)}, name:'Shared facade density', revision:0,
     nodes:[{id:'root',kind:'community',name:'Shared facade density',budget:${JSON.stringify(saved.nodes[0].budget)},
       appearance:{landscape:'garden',layout:'district'}},
       ...${JSON.stringify(configurations)}.map((facadeModules,index) => ({id:'forum-density-'+(index+1),name:'Building '+(index+1),kind:'team',parentId:'root',
@@ -4940,7 +4940,7 @@ export async function verifyArcadeDistrict({ evaluate, cdp, waitFor, evidence })
     const input = (${locator}); input.value = ${JSON.stringify(value)}; input.dispatchEvent(new Event('change', { bubbles: true }));
   })()`)
 
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the new world control', () => evaluate(`!!(${newWorld})`))
   await click(newWorld)
@@ -4955,7 +4955,7 @@ export async function verifyArcadeDistrict({ evaluate, cdp, waitFor, evidence })
   await state('the planted district keeps its landscape motion', `map.siteMotion > ${district.siteMotion} + .3 && map.renewables?.rotorAngle > 0`)
   await screenshot('arcade-district-worlds.png')
   const id = await evaluate(`document.querySelector('.organization-heading select').value`)
-  const readWorld = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
+  const readWorld = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(id)} })).society)()`
   const saved = await evaluate(readWorld)
   assert.deepEqual(saved.nodes.slice(1).map(node => node.appearance.asset).sort(), [...arcadeFacadeIds].sort())
   assert.equal(saved.nodes.find(node => node.id === 'arcade-terraces').appearance.roomStyle, 'habitat-seed-lab')
@@ -5009,8 +5009,8 @@ export async function verifyArcadeDistrict({ evaluate, cdp, waitFor, evidence })
   const seedlingGallery = await openAssetGallery({ evaluate, waitFor, button })
   await seedlingGallery.filter('furnishing')
   for (const [name, asset, clipTime, movie] of [
-    ['Seedling propagation wheel', 'luma/seedling-propagator', 1.8, process.env.OMNICOG_PROPAGATION_WHEEL_MOVIE],
-    ['Seedling inspection bench', 'luma/seedling-inspection-bench', 3.4, process.env.OMNICOG_SEEDLING_BENCH_MOVIE],
+    ['Seedling propagation wheel', 'luma/seedling-propagator', 1.8, process.env.MEROCOSM_PROPAGATION_WHEEL_MOVIE],
+    ['Seedling inspection bench', 'luma/seedling-inspection-bench', 3.4, process.env.MEROCOSM_SEEDLING_BENCH_MOVIE],
   ]) {
     const play = button('.luma-preview-controls button', 'Play motion')
     await seedlingGallery.choose(name, asset)
@@ -5058,7 +5058,7 @@ export async function verifyArcadeDistrict({ evaluate, cdp, waitFor, evidence })
     graph.nodes.find(node => node.id === 'arcade-sunroom').appearance.asset === 'luma/skybridge-studios'))()`))
 
   const denseId = 'arcade-density-check'
-  await evaluate(`window.omnicog.society({type:'create', society:{ version:1, id:${JSON.stringify(denseId)}, name:'Arcade density check', revision:0,
+  await evaluate(`window.merocosm.society({type:'create', society:{ version:1, id:${JSON.stringify(denseId)}, name:'Arcade density check', revision:0,
     nodes:[{id:'root',kind:'community',name:'Arcade density check',budget:${JSON.stringify(saved.nodes[0].budget)},
       appearance:{landscape:'garden',layout:'district'}},
       ...Array.from({length:1024}, (_,index) => ({id:'arcade-building-'+(index+1),name:'Building '+(index+1),kind:'team',parentId:'root',
@@ -5080,14 +5080,14 @@ export async function verifyPublishedAssets({ evaluate, cdp, waitFor, evidence }
   const click = locator => evaluate(`(${locator}).click()`)
   const screenshot = async name => writeFile(join(evidence, name), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
   const stats = `JSON.parse(document.querySelector('.organization-map')?.dataset.renderStats ?? '{}')`
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
-  const created = await evaluate(`window.omnicog.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Field service pack' })`)
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  const created = await evaluate(`window.merocosm.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Field service pack' })`)
   await click(`document.querySelector('button[aria-label="Worlds"]')`)
   await waitFor('the field service world', () => evaluate(`document.querySelector('.organization-heading h1')?.textContent === 'Field service pack'`))
-  const read = `window.omnicog.society({ type: 'read', id: ${JSON.stringify(created.snapshot.worldId)} })`
+  const read = `window.merocosm.society({ type: 'read', id: ${JSON.stringify(created.snapshot.worldId)} })`
   await evaluate(`(async () => {
     const { society } = await ${read};
-    await window.omnicog.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{
+    await window.merocosm.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{
       type: 'putNode', node: { id: 'field-studio', parentId: society.nodes.find(node => !node.parentId).id,
         name: 'Field calibration studio', kind: 'office', appearance: { roomStyle: 'habitat-review' }, position: { x: 8, z: -8, floor: 0 } }
     }] });
@@ -5121,7 +5121,7 @@ export async function verifyPublishedAssets({ evaluate, cdp, waitFor, evidence }
   await click(play)
   await waitFor('the standalone preview advances through the clip', () => evaluate(`Number(document.querySelector('.luma-preview-canvas')?.dataset.motionSeconds) > .7`))
   await screenshot('lens-carousel-gallery.png')
-  if (process.env.OMNICOG_FIELD_SERVICE_MOVIE) {
+  if (process.env.MEROCOSM_FIELD_SERVICE_MOVIE) {
     const video = await evaluate(`new Promise((resolve, reject) => {
       const stream = document.querySelector('.luma-preview-canvas canvas').captureStream(30);
       const recorder = new MediaRecorder(stream, { mimeType: 'video/webm', videoBitsPerSecond: 3200000 });
@@ -5165,11 +5165,11 @@ export async function verifyConservatory({ evaluate, cdp, waitFor, evidence }) {
   })()`))
   const worldTab = `document.querySelector('button[aria-label="Worlds"]')`
   const enter = `document.querySelector('[aria-label="Enter Cedar commons"]')`
-  await waitFor('the packaged Worlds tab', () => evaluate(`!!(${worldTab}) && !!window.omnicog?.world`))
-  const created = await evaluate(`window.omnicog.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'LUMA Living Campus', template: 'living-campus' })`)
+  await waitFor('the packaged Worlds tab', () => evaluate(`!!(${worldTab}) && !!window.merocosm?.world`))
+  const created = await evaluate(`window.merocosm.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'LUMA Living Campus', template: 'living-campus' })`)
   await click(worldTab)
   await waitFor('the campus includes Cedar commons', () => evaluate(`!!(${enter})`))
-  const read = `(async () => (await window.omnicog.society({ type: 'read', id: ${JSON.stringify(created.snapshot.worldId)} })).society)()`
+  const read = `(async () => (await window.merocosm.society({ type: 'read', id: ${JSON.stringify(created.snapshot.worldId)} })).society)()`
   const original = await evaluate(read)
   assert.equal(original.nodes.find(node => node.id === 'commons').appearance.roomStyle, 'habitat-conservatory')
   await click(enter)
@@ -5210,15 +5210,15 @@ export async function verifyConservatory({ evaluate, cdp, waitFor, evidence }) {
 }
 
 export async function verifyRoomFurnishings({ evaluate, cdp, waitFor, evidence }) {
-  await waitFor('the desktop workbench', () => evaluate(`!!window.omnicog?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
-  const world = await evaluate(`window.omnicog.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Furnishing workshop' })`)
+  await waitFor('the desktop workbench', () => evaluate(`!!window.merocosm?.world && !!document.querySelector('button[aria-label="Worlds"]')`))
+  const world = await evaluate(`window.merocosm.world({ type: 'createWorld', requestId: crypto.randomUUID(), name: 'Furnishing workshop' })`)
   await evaluate(`document.querySelector('button[aria-label="Worlds"]').click()`)
   await waitFor('the furnishing workshop World', () => evaluate(`document.querySelector('.organization-heading h1')?.textContent === 'Furnishing workshop'`))
   const screenshot = async name => writeFile(join(evidence, name), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  const readRoomWorld = `window.omnicog.society({ type: 'read', id: ${JSON.stringify(world.snapshot.worldId)} })`
+  const readRoomWorld = `window.merocosm.society({ type: 'read', id: ${JSON.stringify(world.snapshot.worldId)} })`
   await evaluate(`(async () => {
     const { society } = await ${readRoomWorld};
-    await window.omnicog.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{
+    await window.merocosm.society({ type: 'edit', id: society.id, revision: society.revision, operations: [{
       type: 'putNode', node: { id: 'furnishing-studio', parentId: society.nodes.find(node => !node.parentId).id,
         name: 'Optics studio', kind: 'office', appearance: { roomStyle: 'habitat-review' }, position: { x: 0, z: 26, floor: 0 } }
     }] });

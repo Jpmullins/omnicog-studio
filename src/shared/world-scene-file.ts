@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { canonicalJson } from "../kernel/canonical.js"
-import { generatedObjectLimit } from "@omnicog/worlds/shared/generated-design"
-import { generatedDesignEntry,generatedDesignRegistry,referencedGeneratedObject,resolveGeneratedObject } from "@omnicog/worlds/shared/generated-design-library"
-import type { GeneratedDesignEntry } from "@omnicog/worlds/shared/generated-design-library"
+import { generatedObjectLimit } from "@merocosm/worlds/shared/generated-design"
+import { generatedDesignEntry,generatedDesignRegistry,referencedGeneratedObject,resolveGeneratedObject } from "@merocosm/worlds/shared/generated-design-library"
+import type { GeneratedDesignEntry } from "@merocosm/worlds/shared/generated-design-library"
 import { initialSociety,placeAppearance,siteLayout,societyNode,societySchema } from './society.js'
 import type { SiteLayout,Society } from './society.js'
 
@@ -26,7 +26,7 @@ export const worldSceneBlueprint = z.strictObject({
   designs:z.array(generatedDesignEntry),
 })
 export type WorldSceneBlueprint = z.infer<typeof worldSceneBlueprint>
-const worldSceneFile = z.strictObject({ format:z.literal('omnicog.world-scene.v1'),scene:worldSceneBlueprint })
+const worldSceneFile = z.strictObject({ format:z.literal('merocosm.world-scene.v1'),scene:worldSceneBlueprint })
 
 export function instantiateWorldScene(scene:WorldSceneBlueprint,name:string,worldId:string):Society {
   const library = generatedDesignRegistry(scene.designs)
@@ -63,7 +63,7 @@ export function writeWorldScene(world:Society) {
     return [{ id,parentId,kind,name,purpose,position,appearance:appearance && { ...visuals,sites:reference(sites),roomSites:reference(roomSites) } }]
   })
   const scene:WorldSceneBlueprint = { title:world.name,places,designs:[...byGeometry.values()] }
-  const text = JSON.stringify({ format:'omnicog.world-scene.v1',scene })+'\n'
+  const text = JSON.stringify({ format:'merocosm.world-scene.v1',scene })+'\n'
   if (new TextEncoder().encode(text).byteLength>worldSceneFileByteLimit) throw new Error('This scene exceeds the 16 MiB scene file limit.')
   return text
 }
@@ -74,14 +74,14 @@ export function readWorldScene(source:string):WorldSceneBlueprint {
   }
   let json:unknown
   try { json = JSON.parse(source) }
-  catch { throw new Error('Choose a readable Omnicog scene JSON file.') }
+  catch { throw new Error('Choose a readable Merocosm scene JSON file.') }
   try {
     const { scene } = worldSceneFile.parse(json)
     instantiateWorldScene(scene,scene.title,'preview-scene')
     return scene
   } catch (cause) {
     if (!(cause instanceof z.ZodError)) throw cause
-    if (cause.issues.some(issue=>issue.path[0]==='format')) throw new Error('Choose an Omnicog world scene export.')
+    if (cause.issues.some(issue=>issue.path[0]==='format')) throw new Error('Choose an Merocosm world scene export.')
     const issue = cause.issues[0]
     const path = issue?.path.join('.')
     throw new Error(path ? `${path} — ${issue.message}` : issue?.message ?? 'Review the scene file.')

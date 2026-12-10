@@ -20,7 +20,7 @@ function integer(value: string | undefined, fallback: number, min: number, max: 
   return number
 }
 
-export async function runWorker(args: string[], command = 'omnicog worker') {
+export async function runWorker(args: string[], command = 'merocosm worker') {
   const { values } = parseArgs({ args, options: {
     help: { type: 'boolean', short: 'h' }, name: { type: 'string' }, slots: { type: 'string' },
     port: { type: 'string' }, listen: { type: 'string' }, 'provider-url': { type: 'string' },
@@ -35,7 +35,7 @@ export async function runWorker(args: string[], command = 'omnicog worker') {
 
 By default the worker detects a local model endpoint and prints a private pairing code.
 Use --pair-url to give the desktop a reachable HTTPS URL when the local listen address is different.
-Set OMNICOG_WORKER_TOKEN to reuse a pairing token and OMNICOG_WORKER_MODEL_KEY for model API authentication.`)
+Set MEROCOSM_WORKER_TOKEN to reuse a pairing token and MEROCOSM_WORKER_MODEL_KEY for model API authentication.`)
     return
   }
   const kind = values['provider-kind'] ?? 'compatible'
@@ -50,12 +50,12 @@ Set OMNICOG_WORKER_TOKEN to reuse a pairing token and OMNICOG_WORKER_MODEL_KEY f
   const name = values.name?.trim() || hostname()
   const thinking = kind === 'compatible' && (values['direct-responses'] || (preset?.server === 'vllm' && /(?:^|[/_-])qwen3[.\d-]/i.test(model))) ? 'disabled' : undefined
   const provider = providerSchema.parse({ id: randomUUID(), kind, name, model, baseUrl, thinking })
-  const provisionedToken = process.env.OMNICOG_WORKER_TOKEN
+  const provisionedToken = process.env.MEROCOSM_WORKER_TOKEN
   const token = provisionedToken || randomBytes(32).toString('base64url')
   const pairUrl = values['pair-url'] ? workerAddress(values['pair-url']).href : undefined
   if (pairUrl && pairUrl.length > 2048) throw new Error('Use a pairing URL at most 2,048 characters long.')
   const worker = await serveA2aWorker({
-    provider, token, key: process.env.OMNICOG_WORKER_MODEL_KEY, name, tls, host: values.listen,
+    provider, token, key: process.env.MEROCOSM_WORKER_MODEL_KEY, name, tls, host: values.listen,
     slots: integer(values.slots, 2, 1, 32, '--slots'), port: integer(values.port, 0, 0, 65535, '--port'),
   })
   const endpoint = pairUrl ?? worker.url

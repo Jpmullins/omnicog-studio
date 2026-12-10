@@ -8,7 +8,7 @@ import type { FormReview } from './research-network.js'
 import type { ResearchSession } from './research-session.js'
 
 type PageControl = { element: HTMLElement; description: ResearchControl }
-type World = typeof globalThis & { omnicogControls?: Map<string, PageControl> }
+type World = typeof globalThis & { merocosmControls?: Map<string, PageControl> }
 
 // These functions run in an isolated Chromium world. The model receives labels and IDs, never selectors or a JavaScript entry point.
 function visible(element: HTMLElement) {
@@ -79,7 +79,7 @@ function readDocument(allowSubmit: boolean) {
     if (controls.size >= 32) break
   }
   const world = globalThis as World
-  world.omnicogControls = controls
+  world.merocosmControls = controls
   const text = (root?.innerText ?? '').trim().replace(/\n{3,}/g, '\n\n').slice(0, 14000)
   return {
     url: location.href, title: document.title.trim().slice(0, 240),
@@ -91,7 +91,7 @@ function readDocument(allowSubmit: boolean) {
 }
 
 function formFromControl(id: string, expected?: string) {
-  const control = (globalThis as World).omnicogControls?.get(id)
+  const control = (globalThis as World).merocosmControls?.get(id)
   const element = control?.element
   const target = element && control.description.kind === 'submit' && visible(element) && !element.matches(':disabled') ? formTarget(element) : undefined
   if (!target || (expected && target.url !== expected)) return { issue: 'The available form changed. Inspect the page again.' }
@@ -101,7 +101,7 @@ function formFromControl(id: string, expected?: string) {
 }
 
 function operate(step: Exclude<ResearchStep, { type: 'inspect' | 'submit' }>) {
-  const control = (globalThis as World).omnicogControls?.get(step.target)
+  const control = (globalThis as World).merocosmControls?.get(step.target)
   if (!control || control.description.kind !== step.type) return 'That control is no longer available. Inspect the page again.'
   const { element } = control
   if (!visible(element) || element.matches(':disabled, [readonly]')) return 'That control is no longer available. Inspect the page again.'
@@ -134,7 +134,7 @@ export class InteractiveResearch {
   constructor(private readonly scope: ResearchConfig, private readonly access?: ResearchSession, review?: FormReview) {
     this.network = interactiveResearchNetwork(scope, this.lifetime.signal, access, review)
     const network = this.network
-    const isolated = session.fromPartition('omnicog-interactive-' + randomUUID(), { cache: false })
+    const isolated = session.fromPartition('merocosm-interactive-' + randomUUID(), { cache: false })
     isolated.setPermissionCheckHandler(() => false)
     isolated.setPermissionRequestHandler((_contents, _purpose, respond) => respond(false))
     const denyDownload = (event: Electron.Event) => event.preventDefault()

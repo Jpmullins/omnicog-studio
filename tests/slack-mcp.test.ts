@@ -41,7 +41,7 @@ test('Slack uses a registered public client, restores a rotated token, and captu
   const address = service.address()
   assert.ok(address && typeof address !== 'string')
   const saved = new Map<string, string>()
-  const dir = await mkdtemp(join(tmpdir(), 'omnicog-slack-oauth-'))
+  const dir = await mkdtemp(join(tmpdir(), 'merocosm-slack-oauth-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
   const metadata = join(dir, 'profiles.json')
   const store = new McpConnectionStore(metadata, { available: () => true, get: async id => saved.get(id) ?? '',

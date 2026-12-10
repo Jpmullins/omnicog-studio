@@ -73,7 +73,7 @@ export class McpOAuth implements OAuthClientProvider {
 
   get clientMetadata() {
     return {
-      client_name: 'Omnicog', application_type: 'native',
+      client_name: 'Merocosm', application_type: 'native',
       redirect_uris: [this.redirectUrl], grant_types: ['authorization_code', 'refresh_token'],
       response_types: ['code'], token_endpoint_auth_method: 'none',
       scope: this.linearReadOnly ? 'read' : undefined,
@@ -190,7 +190,7 @@ export class McpOAuth implements OAuthClientProvider {
     this.signIn.listener.signal.throwIfAborted()
     this.browserOpened = true
     try { await this.signIn.open(address.href) }
-    catch { throw new Error('Omnicog could not open the system browser for MCP sign-in.') }
+    catch { throw new Error('Merocosm could not open the system browser for MCP sign-in.') }
   }
 
   async waitForCode() {

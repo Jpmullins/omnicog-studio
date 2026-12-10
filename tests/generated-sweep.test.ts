@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Matrix4,Vector3 } from 'three'
-import { generatedDesignPart,generatedObject } from "@omnicog/worlds/shared/generated-design"
-import type { GeneratedPart } from "@omnicog/worlds/shared/generated-design"
-import { sampleSweep } from "@omnicog/worlds/shared/generated-sweep"
-import { readWorldObject,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"
-import { generatedSweepGeometry } from "@omnicog/worlds/ui/generated-sweep-mesh"
-import { makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
-import { makeWorldWalkSpace,moveWorldWalk,worldWalkGroundHeight } from "@omnicog/worlds/ui/world-walk"
+import { generatedDesignPart,generatedObject } from "@merocosm/worlds/shared/generated-design"
+import type { GeneratedPart } from "@merocosm/worlds/shared/generated-design"
+import { sampleSweep } from "@merocosm/worlds/shared/generated-sweep"
+import { readWorldObject,writeWorldObject } from "@merocosm/worlds/shared/world-object-file"
+import { generatedSweepGeometry } from "@merocosm/worlds/ui/generated-sweep-mesh"
+import { makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
+import { makeWorldWalkSpace,moveWorldWalk,worldWalkGroundHeight } from "@merocosm/worlds/ui/world-walk"
 
 type SweepPart = Extract<GeneratedPart,{shape:'sweep'}>
 const arch:SweepPart = { shape:'sweep',material:'metal',at:[0,2.2,0],size:[4,4.4,.6],path:[

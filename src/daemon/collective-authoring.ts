@@ -1,12 +1,12 @@
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
 import { hashJson } from "../kernel/canonical.js"
-import { CollectiveRuntime, RuntimeError } from "@omnicog/core/sdk/collective"
-import type { Action, Job, Json, Manifest, MechanismInput, MechanismProposal, MemberSelector, Outcome, Run } from "@omnicog/core/sdk/collective"
-import { CollectivePackageError, CollectivePackageRunner, WorldFixtureMismatch, collectivePackageDigest, deployCollectivePackage, deployCollectiveWorld, extensionBytes, validateCollectivePackage, validateEvaluatorRevision } from "@omnicog/core/sdk/collective-package"
-import type { CollectivePackageResult, WorldEvaluatorRevision, WorldFixture, WorldFixtureReceipt } from "@omnicog/core/sdk/collective-package"
-import { portableMechanismExecutor, portableReplayExecutor, portableWorldExecutor } from "@omnicog/core/sdk/extension-executor"
-import { applyWorldReplayExpectations, worldReplayCase } from "@omnicog/core/sdk/world-fixture"
+import { CollectiveRuntime, RuntimeError } from "@merocosm/core/sdk/collective"
+import type { Action, Job, Json, Manifest, MechanismInput, MechanismProposal, MemberSelector, Outcome, Run } from "@merocosm/core/sdk/collective"
+import { CollectivePackageError, CollectivePackageRunner, WorldFixtureMismatch, collectivePackageDigest, deployCollectivePackage, deployCollectiveWorld, extensionBytes, validateCollectivePackage, validateEvaluatorRevision } from "@merocosm/core/sdk/collective-package"
+import type { CollectivePackageResult, WorldEvaluatorRevision, WorldFixture, WorldFixtureReceipt } from "@merocosm/core/sdk/collective-package"
+import { portableMechanismExecutor, portableReplayExecutor, portableWorldExecutor } from "@merocosm/core/sdk/extension-executor"
+import { applyWorldReplayExpectations, worldReplayCase } from "@merocosm/core/sdk/world-fixture"
 import { collectiveDeploymentDraftGrammar, collectiveExecutionFixtureDraft, collectiveGraphDraft, collectiveMechanismResult, collectiveRoleChangeDraftGrammar, collectiveRoleDraftGrammar, collectiveWorldDraft, collectiveWorldFixtures, suppliesAppointmentNomination } from '../shared/collective-authoring.js'
 import type {
   CollectiveAttempt, CollectiveAuthoringJob, CollectiveAuthoringStage, CollectiveBuildRequest, CollectiveDeployment,
@@ -14,7 +14,7 @@ import type {
 } from '../shared/collective-authoring.js'
 import { modelJson } from "./providers.js"
 import type { Store } from './store.js'
-import { CollectiveExtensionBuilder, ExtensionBuildDiagnostic } from "@omnicog/core/daemon/collective-extension-builder"
+import { CollectiveExtensionBuilder, ExtensionBuildDiagnostic } from "@merocosm/core/daemon/collective-extension-builder"
 
 type Reply = (providerId: string, prompt: string, signal: AbortSignal, schema?: object) => Promise<string>
 type Attempt = CollectiveAttempt & { input: Json; providerId?: string }
@@ -45,17 +45,17 @@ type RoleChange = { addRoles: string[]; removeRoles: string[] }
 const graphSchema = z.toJSONSchema(collectiveGraphDraft, { target: 'draft-7', io: 'input' })
 const worldsDraft = z.strictObject({ worlds: z.array(collectiveWorldDraft).min(1).max(8) })
 const worldSchema = z.toJSONSchema(worldsDraft, { target: 'draft-7', io: 'input' })
-const preludeImport = 'use omnicog_prelude::*;'
-const worldEntry = 'fn omnicog_world_entry(view: WorldEvaluation) -> Option<WorldFrameResult> {'
+const preludeImport = 'use merocosm_prelude::*;'
+const worldEntry = 'fn merocosm_world_entry(view: WorldEvaluation) -> Option<WorldFrameResult> {'
 const extensionSignatures = {
   mechanism: 'Define fn run(view: MechanismInput) -> Option<MechanismResult>.',
   world: 'Define fn initialize(view: &WorldEvaluation) -> Option<WorldFrameResult> and fn advance(view: &WorldEvaluation, state: &Value, moves: &[WorldMove]) -> Option<WorldFrameResult>.',
   replay: 'Define fn expect(case: ReplayCase) -> Option<ReplayExpectations>.',
 }
 const extensionImports = {
-  mechanism: 'pub use omnicog_extension_guest::mechanism::{MechanismInput, MechanismResult, InstitutionalEffect};',
-  world: 'pub use omnicog_extension_guest::world::{WorldClose, WorldEvaluation, WorldEvaluationInput, WorldFrameResult, WorldMove, WorldOpportunity, WorldStep};',
-  replay: 'pub use omnicog_extension_guest::replay::{ReplayCase, ReplayExpectations, FrameExpectation, FrameStatus};',
+  mechanism: 'pub use merocosm_extension_guest::mechanism::{MechanismInput, MechanismResult, InstitutionalEffect};',
+  world: 'pub use merocosm_extension_guest::world::{WorldClose, WorldEvaluation, WorldEvaluationInput, WorldFrameResult, WorldMove, WorldOpportunity, WorldStep};',
+  replay: 'pub use merocosm_extension_guest::replay::{ReplayCase, ReplayExpectations, FrameExpectation, FrameStatus};',
 }
 const jsonValue = z.json()
 const ballot = z.strictObject({ vote: z.enum(['approve', 'reject', 'abstain']), reason: z.string().optional() })
@@ -63,7 +63,7 @@ const errorText = (error: unknown) => (error instanceof Error ? error.message : 
 const unavailableRun = (error: unknown) => error instanceof RuntimeError && error.status === 404
 
 function priorWorldFunctions(code?: string): string | undefined {
-  if (!code?.startsWith('mod omnicog_prelude {')) return code
+  if (!code?.startsWith('mod merocosm_prelude {')) return code
   const start = code.indexOf('\n' + preludeImport + '\n')
   const end = code.lastIndexOf('\n' + worldEntry)
   return start >= 0 && end > start ? code.slice(start + preludeImport.length + 2, end) : code
@@ -164,7 +164,7 @@ function compileGraph(design: GraphDraft) {
         }
         action = { kind: 'applyMechanism', mechanism: {
           actor: proposed.actor, capability: proposed.capability, scope, parameters,
-          implementationDigest: hashJson({ adapter: 'omnicog-model-worker-v1', instruction: proposed.instruction, scope, parameters }),
+          implementationDigest: hashJson({ adapter: 'merocosm-model-worker-v1', instruction: proposed.instruction, scope, parameters }),
         } }
       }
       else if (proposed.kind === 'appointMember') action = { kind: 'appointMember', policy: proposed.policyId, nomination: proposed.nominationNodeId }
@@ -305,7 +305,7 @@ export class CollectiveAuthoring {
   }
 
   get executableAuthoring(): boolean {
-    return !!(process.env.OMNICOG_EXTENSION_BUILDER_IMAGE && process.env.OMNICOG_EXTENSION_WORKER)
+    return !!(process.env.MEROCOSM_EXTENSION_BUILDER_IMAGE && process.env.MEROCOSM_EXTENSION_WORKER)
   }
 
   authoringSummaries(sessionId: string): CollectiveAuthoringJob[] {
@@ -433,8 +433,8 @@ export class CollectiveAuthoring {
     }
     const previous = input.previousId ? this.get(input.sessionId, input.previousId) : undefined
     const previousFixture = previous && this.summaries(input.sessionId).find(attempt => attempt.projectId === previous.id && attempt.assessment)
-    const compiler = process.env.OMNICOG_EXTENSION_BUILDER_IMAGE
-    const executor = process.env.OMNICOG_EXTENSION_WORKER
+    const compiler = process.env.MEROCOSM_EXTENSION_BUILDER_IMAGE
+    const executor = process.env.MEROCOSM_EXTENSION_WORKER
     if ((input.build?.mechanisms || input.build?.worlds) && (!compiler || !executor)) {
       throw new Error('Configure the extension compiler image and native executor for executable authoring.')
     }
@@ -461,7 +461,7 @@ export class CollectiveAuthoring {
         deploymentHead: previousFixture.deploymentHead,
         output: previousFixture.output === undefined ? undefined : JSON.stringify(previousFixture.output).slice(0, 4000), error: previousFixture.error } })
     const prompt = [
-      'Author a runnable OmniCog collective. Return a JSON project design with id, title, actors, collectives, nodes, and output. Include institution when actions access scoped state.',
+      'Author a runnable Merocosm collective. Return a JSON project design with id, title, actors, collectives, nodes, and output. Include institution when actions access scoped state.',
       'Actors have an id and optional capability declarations. Each work or mechanism action declares the capability it requires from its actor. Collectives have id and members using {kind:"actor"|"collective",id}. Write each node as {id,dependencies,action}; dependencies are a property of the node alongside action. Use lowercase identifiers. Choose one node as output.',
       'Use only actions and rules needed by the request. For a routine that takes invocation input and writes a scoped record, an input node and one applyMechanism node can describe the entire workflow.',
       ...(compiler && executor ? [
@@ -496,7 +496,7 @@ export class CollectiveAuthoring {
       const correction = feedback ? '\nRevise the entire design using this validation feedback and the prior draft.\n'
         + JSON.stringify({ feedback, previousDraft }) : ''
       const request = repairWorkflow ? [
-        'Repair this OmniCog graph draft and return the entire corrected JSON object.',
+        'Repair this Merocosm graph draft and return the entire corrected JSON object.',
         'Follow the validation feedback for the named fields. Preserve correct action kinds, dependencies, and behavior.',
         'A node is {id,dependencies,action}. An appointMember action has kind, policyId, and nominationNodeId, all strings. Organization and fixture drafts are separate. An applyMechanism action carries scope and may carry parameters. The top-level institution contains declared initial records and accounts.',
         'When an action references a node by ID for required input, include that ID in the node dependencies. Remove unused rules or world-simulation steps from the invocation graph.',
@@ -682,7 +682,7 @@ export class CollectiveAuthoring {
         progress?.stage('environments')
         artifact = await this.authorWorldEvaluator(environment, builder, {
           world: id, definition, priorCode: priorWorldFunctions(extensions[worlds[id].implementationDigest].source?.code), priorComparisons,
-        }, 'Revise a Rust environment evaluator for this approved OmniCog world contract.')
+        }, 'Revise a Rust environment evaluator for this approved Merocosm world contract.')
         modules[key] = artifact
         progress?.save()
       }
@@ -719,7 +719,7 @@ export class CollectiveAuthoring {
       for (let attempt = 0, feedback = ''; attempt < 3; attempt++) {
         input.signal.throwIfAborted()
         const { implementationDigest, extension } = cached ?? await this.authorRust(input, builder, [
-          'Write a Rust replay oracle for the requested OmniCog evaluator change.',
+          'Write a Rust replay oracle for the requested Merocosm evaluator change.',
           'This offline program computes independent fixture assertions from the specification. The deployed evaluator will be authored separately.',
           'ReplayCase has scenario: Value, seed: String, initial: FrameExpectation, and steps: Vec<ReplayStep>. Each ReplayStep has moves: Vec<WorldMove> and expect: FrameExpectation containing pre-revision assertions. Each move has String fields seat, action, opportunity and participant_id, and a Value payload.',
           'ReplayExpectations has initial: FrameExpectation and steps: Vec<FrameExpectation>. FrameExpectation has state: Value, status: FrameStatus::Open or FrameStatus::Finished, and optional observations and feedback maps keyed by seat then signal. These structs already exist in the guest prelude.',
@@ -826,7 +826,7 @@ export class CollectiveAuthoring {
     const observationSchemas = typeof requestedWorlds === 'object' ? requestedWorlds.observationSchemas : undefined
     const fixtures = typeof requestedWorlds === 'object' ? requestedWorlds.fixtures : undefined
     const prompt = [
-      'Define the executable environments for this OmniCog collective. Return {"worlds":[...]}. Each world is a typed state machine driven by actions from participants.',
+      'Define the executable environments for this Merocosm collective. Return {"worlds":[...]}. Each world is a typed state machine driven by actions from participants.',
       'The fields scenarioSchema and stateSchema are JSON Schema documents. Use arrays of {id,schema} for actions, observations, and feedback, with one JSON Schema per named entry. Use an empty array when appropriate.',
       'Preserve the shape of each payload. For a positive integer payload the action schema is {"type":"integer","minimum":1}. Give each signal that an evaluator will publish its own entry in observations or feedback. Use the name of the signal as its ID.',
       'A seat links to the local deployment using {id,members}, where members is a selector such as {kind:"role",role:"steward"}. Use declared deployment roles.',
@@ -894,7 +894,7 @@ export class CollectiveAuthoring {
   }
 
   private authorWorldEvaluator(input: AuthoringInput, builder: CollectiveExtensionBuilder, context: unknown,
-    opening = 'Write a complete Rust environment evaluator for this approved OmniCog world description.') {
+    opening = 'Write a complete Rust environment evaluator for this approved Merocosm world description.') {
     return this.authorRust(input, builder, [
       opening,
       'Write the initialize and advance functions. The guest library decodes the wire request and dispatches it to the correct function.',
@@ -924,7 +924,7 @@ export class CollectiveAuthoring {
     if (!missing.length) return { ...pinned }
     const validator = z.strictObject(Object.fromEntries(missing.map(({ id }) => [id, collectiveWorldFixtures])))
     const prompt = [
-      'Draft runnable OmniCog world fixtures before the evaluator is implemented. Return an object keyed by the world IDs below, each value an array of fixtures.',
+      'Draft runnable Merocosm world fixtures before the evaluator is implemented. Return an object keyed by the world IDs below, each value an array of fixtures.',
       'Each fixture has id, scenario, initial, and steps. Each expectation has state, status (open or finished), and optional observations and feedback keyed by seat and signal. The initial expectation checks frame 0. Each step has moves and expect for the newly committed frame.',
       'A move has participantId, seat, opportunity, action and payload. Choose enrolled participants whose roles satisfy each seat, use the opportunity IDs described in the world specification, and keep payloads within the action schema. Use an empty moves array for an operator transition with no eligible actions required.',
       'Calculate expected states and signals from the requested behavior, independently of code. Cover a valid nontrivial transition when the specification admits one. Include initialization, differing scenarios or inputs, and termination where specified.',
@@ -1107,13 +1107,13 @@ export class CollectiveAuthoring {
         '    }',
         '}',
       ].join('\n') : ''
-      const entry = kind === 'world' ? 'omnicog_world_entry' : kind === 'replay' ? 'expect' : 'run'
+      const entry = kind === 'world' ? 'merocosm_world_entry' : kind === 'replay' ? 'expect' : 'run'
       const code = [
-        'mod omnicog_prelude { pub use serde_json::{json, Value}; ' + extensionImports[kind] + ' }',
+        'mod merocosm_prelude { pub use serde_json::{json, Value}; ' + extensionImports[kind] + ' }',
         preludeImport,
         implementation,
         dispatch,
-        'omnicog_extension_guest::export_extension!(' + entry + ');',
+        'merocosm_extension_guest::export_extension!(' + entry + ');',
         '',
       ].join('\n')
       try { return await builder.compile(code, input.signal) }
@@ -1132,7 +1132,7 @@ export class CollectiveAuthoring {
     const validator = collectiveExecutionFixtureDraft(manifest, !pinned)
     const schema = z.toJSONSchema(validator, { target: 'draft-7', io: 'input' })
     const prompt = [
-      'Draft the OmniCog execution fixture for this validated graph.' + (pinned
+      'Draft the Merocosm execution fixture for this validated graph.' + (pinned
         ? ' The operator supplied the fixed invocation input; return work, signals, and expect for it.'
         : ' Return input, work, signals, and expect.'),
       'Work is an object keyed by work and applyMechanism node IDs. Ordinary work returns its value directly. Mechanism work returns {effects:[...],output:...}. For a nomination, use {participantId,expectedRevision} as the output. The runtime computes the output of every other node.',
@@ -1156,7 +1156,7 @@ export class CollectiveAuthoring {
         if (fixture.expect.status === 'completed' && manifest.graph.nodes[output].action.kind === 'work' &&
           !isDeepStrictEqual(work[output], fixture.expect.output)) {
           const response = await this.reply(input.providerId, [
-            'Correct the output of this ordinary OmniCog worker. Return {"value":<the worker result>}.',
+            'Correct the output of this ordinary Merocosm worker. Return {"value":<the worker result>}.',
             'The worker is the graph output. Represent its result directly as value so it agrees with the fixture expectation.',
             JSON.stringify({ node: output, instruction: graph.nodes.find(node => node.id === output)?.action,
               original: work[output], expectation: fixture.expect.output }),
@@ -1186,7 +1186,7 @@ export class CollectiveAuthoring {
     const validator = collectiveDeploymentDraftGrammar(manifest, roles.map(role => role.id), members.map(member => member.id), families, actorIds)
     const schema = z.toJSONSchema(validator, { target: 'draft-7', io: 'input' })
     const prompt = [
-      'Author the OmniCog deployment for this validated graph. Return one object with deployment and fixture.',
+      'Author the Merocosm deployment for this validated graph. Return one object with deployment and fixture.',
       'Role definitions and initial fixture members are already declared in the context. Use those identifiers in selectors, role changes, and fixture assignments. Selectors use {kind:"activeMember"}, {kind:"role",role}, {kind:"all"|"any",selectors} or {kind:"not",selector}. Use selector objects directly.',
       'A world seat is a selector over deployment members. World seat bindings and observations do not require a deployment relationship or a communication channel. Leave these out when the brief has no such policy.',
       'Deployment channels use [{id,senders,audience,routing,discloseSender,messages}]. Routing is {kind:"broadcast"} or {kind:"direct",requiredRelationships?}; each guard has relationshipType and direction "senderToRecipient" or "recipientToSender". Messages are [{id,schema}], with schema as JSON Schema. Relationship types use [{id,source,target,readers,editors?}]. Readers and editors list source and target endpoint labels.',
@@ -1256,7 +1256,7 @@ export class CollectiveAuthoring {
     details: AppointmentRoleMismatch['details']) {
     const validator = collectiveRoleChangeDraftGrammar(roleIds)
     const prompt = [
-      'Correct the role change for this single OmniCog appointment. Return addRoles and removeRoles.',
+      'Correct the role change for this single Merocosm appointment. Return addRoles and removeRoles.',
       'Keep the fixture role expectation, enrollment, and candidate selector fixed. Declare the explicit grants and removals required by the appointment in the brief. Use declared role IDs and keep the two arrays disjoint.',
       JSON.stringify({ brief: input.brief, request: input.request, roleIds, ...details, prior: transitions.get(details.policy) }),
     ].join('\n')
@@ -1277,7 +1277,7 @@ export class CollectiveAuthoring {
       action.kind === 'work' || action.kind === 'applyMechanism' ? [action.actor] : []))]
     const policyIds = workflow.nodes.flatMap(({ action }) => action.kind === 'appointMember' ? [action.policyId] : [])
     const prompt = [
-      'Declare the OmniCog roles and their initial fixture members for this validated graph.',
+      'Declare the Merocosm roles and their initial fixture members for this validated graph.',
       'Return actorRoles, roles [{id,initialMembers,appointmentEffects}], optional unassignedMembers, and optional additionalPolicyFamilies. actorRoles maps each execution actor ID to the role IDs allowed to run it. Declare every role named there in roles. Also declare roles with no execution actors, including applicant or candidate roles. Use each role ID once.',
       'A role may start with no members. List only the fixture participants who hold it at enrollment. For a participant with multiple initial roles, list the participant under each role. List participants with no roles in unassignedMembers. Keep privileges that an appointment will grant out of the candidate’s initial roles. Assign actors needed before the appointment to the appropriate initial role.',
       'appointmentEffects maps each affecting appointment policy ID to "add" or "remove". For a change from applicant to maintainer, put the policy ID with "remove" on the applicant role and with "add" on the maintainer role. Give every appointment at least one role effect. Omit the field for unaffected roles.',
@@ -1491,7 +1491,7 @@ export class CollectiveAuthoring {
 
   private async execute(project: CollectiveProject, attempt: Attempt, signal: AbortSignal) {
     let observedSequence: number | undefined
-    const worker = process.env.OMNICOG_EXTENSION_WORKER
+    const worker = process.env.MEROCOSM_EXTENSION_WORKER
     const result = await this.runner.execute(project.source, {
       runId: attempt.runId,
       mode: attempt.mode,
@@ -1518,7 +1518,7 @@ export class CollectiveAuthoring {
     const timeout = AbortSignal.any([signal, AbortSignal.timeout(35_000)])
     try {
       const response = await this.reply(attempt.providerId, [
-        'Execute the assigned OmniCog task. Return exactly one JSON value.',
+        'Execute the assigned Merocosm task. Return exactly one JSON value.',
         ballotNode ? 'Return a vote of approve, reject, or abstain with an optional reason.' : '',
         job.mechanism ? 'Return an object with effects (an array of permitted changes) and output. The mechanism view is the complete input to this task.' : '',
         suppliesAppointmentNomination(project.source.manifest, job.node)

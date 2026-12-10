@@ -2,8 +2,8 @@ import { parentPort, workerData } from 'node:worker_threads'
 import { AuditDocument } from "../runtime/audit-document.js"
 import { z } from 'zod'
 function reason(cause: unknown) {
-  if (cause instanceof SyntaxError) return 'This file is not valid JSON. Choose an Omnicog workflow audit export.'
-  if (cause instanceof z.ZodError) return 'This file does not match the Omnicog workflow audit format. ' + cause.issues.slice(0, 3).map(issue => issue.message).join(' ')
+  if (cause instanceof SyntaxError) return 'This file is not valid JSON. Choose an Merocosm workflow audit export.'
+  if (cause instanceof z.ZodError) return 'This file does not match the Merocosm workflow audit format. ' + cause.issues.slice(0, 3).map(issue => issue.message).join(' ')
   return cause instanceof Error ? cause.message : 'This audit could not be verified.'
 }
 try {

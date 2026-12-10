@@ -69,14 +69,14 @@ export function AdaptiveCharter({ desktop, societyId, node, revision, disabled, 
       if (!result.spec) throw new Error(result.adaptive?.problem ?? 'This unit needs a valid agent/model configuration before its charter can be exported.')
       if (result.adaptive?.revision !== revision) throw new Error('The organization changed during export. Export the latest saved charter again.')
       const url = URL.createObjectURL(new Blob([JSON.stringify(result.spec, null, 2)], { type: 'application/json' })), anchor = document.createElement('a')
-      anchor.href = url;anchor.download = node.id + '-revision-' + revision + '.omnicog-charter.json';anchor.click();setTimeout(() => URL.revokeObjectURL(url), 1000)
+      anchor.href = url;anchor.download = node.id + '-revision-' + revision + '.merocosm-charter.json';anchor.click();setTimeout(() => URL.revokeObjectURL(url), 1000)
       setNotice('Exported the unit charter at saved revision ' + revision + ' for calibration.')
     } catch (cause) { setError(problem(cause)) }
   }
   function exportSavedInput() {
     if (node.kernel?.reorganization === undefined) return
     const url = URL.createObjectURL(new Blob([JSON.stringify(node.kernel.reorganization, null, 2)], { type: 'application/json' })), anchor = document.createElement('a')
-    anchor.href = url;anchor.download = node.id + '-revision-' + revision + '.omnicog-adaptive.json';anchor.click();setTimeout(() => URL.revokeObjectURL(url), 1000)
+    anchor.href = url;anchor.download = node.id + '-revision-' + revision + '.merocosm-adaptive.json';anchor.click();setTimeout(() => URL.revokeObjectURL(url), 1000)
     setNotice('Downloaded the saved adaptive input shown at revision ' + revision + '. This preserves the supplied data; it does not authenticate calibration.')
   }
   return <details className="adaptive-charter" aria-label="Adaptive decision rules"><summary>Adapt when conditions change</summary>

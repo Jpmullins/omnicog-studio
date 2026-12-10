@@ -41,7 +41,7 @@ export function runCodingProcess(binary: string, args: string[], options: {
       let value: unknown
       try { value = JSON.parse(line) } catch { return }
       try { options.read(value, result) }
-      catch { result.failure = options.name + ' produced an event that Omnicog could not record.'; stop() }
+      catch { result.failure = options.name + ' produced an event that Merocosm could not record.'; stop() }
     })
     let diagnostics = ''
     child.stderr.on('data', chunk => { diagnostics = (diagnostics + String(chunk)).slice(-1400) })

@@ -9,7 +9,7 @@ import { verifyInstitutionRecovery } from './verify-institution-recovery.mjs'
 import { verifyInstitutionAudit } from "../build/src/runtime/institution-audit.js"
 import { verifyOrganizationScale } from './verify-organization-scale.mjs'
 import { verifyAdaptiveConfiguration } from './verify-adaptive-configuration.mjs'
-import { characterAssetIds } from "@omnicog/worlds/shared/character-assets"
+import { characterAssetIds } from "@merocosm/worlds/shared/character-assets"
 import { makeTeam } from '../build/src/daemon/swarm.js'
 import { Store } from '../build/src/daemon/store.js'
 import { sample } from '../build/src/shared/templates.js'
@@ -38,8 +38,8 @@ const studioOnly = mode === '--studio-only' || studioRecheck
 const evolutionOnly = mode === '--world-evolution'
 const noWebGL = mode === '--no-webgl'
 const wikiOnly = mode === '--world-wiki'
-const evolutionModelUrl = evolutionOnly ? process.env.OMNICOG_EVOLUTION_MODEL_URL : undefined
-const evolutionSshHost = evolutionOnly ? process.env.OMNICOG_EVOLUTION_SSH_HOST : undefined
+const evolutionModelUrl = evolutionOnly ? process.env.MEROCOSM_EVOLUTION_MODEL_URL : undefined
+const evolutionSshHost = evolutionOnly ? process.env.MEROCOSM_EVOLUTION_SSH_HOST : undefined
 const evolutionLive = !!(evolutionModelUrl || evolutionSshHost)
 const furnishingsOnly = mode === '--furnishings-only'
 const conservatoryOnly = mode === '--conservatory'
@@ -73,13 +73,13 @@ const meadowBrushOnly = mode === '--meadow-brush'
 const woodlandOnly = mode === '--woodland'
 const freightOnly = mode === '--campus-freight'
 const needsLocalDiscovery = !studioOnly && !furnishingsOnly && !conservatoryOnly && !arcadeOnly && !forumOnly && !marketOnly && !pebbleOnly && !waterfrontOnly && !orchardOnly && !estuaryOnly && !greenbeltOnly && !trailheadOnly && !rainGardenOnly && !lanternCourtOnly && !alderRunOnly && !alderCanopyOnly && !meridianDeckOnly && !saltglassReachOnly && !windwardStationOnly && !publishedAssetsOnly && !surveyDocksOnly && !surveyHubsOnly && !surveyRangeOnly && !walkwayOnly && !movingPromenadeOnly && !skyGardenOnly && !tideFerryOnly && !renewablesOnly && !livingCampusOnly && !meadowBrushOnly && !woodlandOnly && !freightOnly
-const retainedStudioRoot = studioRecheck ? process.env.OMNICOG_RECHECK_PROFILE : undefined
-if (studioRecheck) assert(retainedStudioRoot && process.env.OMNICOG_RECHECK_PORT, 'The retained world profile and provider port are required.')
-const studioLive = studioOnly && !!process.env.OMNICOG_STUDIO_MODEL_URL
-const studioModel = process.env.OMNICOG_STUDIO_MODEL ?? 'studio-fixture'
-const studioUrl = process.env.OMNICOG_STUDIO_MODEL_URL
-const studioKey = process.env.OMNICOG_STUDIO_MODEL_KEY
-delete process.env.OMNICOG_STUDIO_MODEL_KEY
+const retainedStudioRoot = studioRecheck ? process.env.MEROCOSM_RECHECK_PROFILE : undefined
+if (studioRecheck) assert(retainedStudioRoot && process.env.MEROCOSM_RECHECK_PORT, 'The retained world profile and provider port are required.')
+const studioLive = studioOnly && !!process.env.MEROCOSM_STUDIO_MODEL_URL
+const studioModel = process.env.MEROCOSM_STUDIO_MODEL ?? 'studio-fixture'
+const studioUrl = process.env.MEROCOSM_STUDIO_MODEL_URL
+const studioKey = process.env.MEROCOSM_STUDIO_MODEL_KEY
+delete process.env.MEROCOSM_STUDIO_MODEL_KEY
 const studioBuildGate = studioOnly && !studioRecheck && !studioLive ? Promise.withResolvers() : undefined
 const studioReviewGate = studioBuildGate && Promise.withResolvers()
 let studioCandidates = 0
@@ -91,11 +91,11 @@ const mcpEntry = join(resources, 'app.asar/build/src/daemon/cli.js')
 const exec = promisify(execFile)
 await mkdir(evidence, { recursive: true })
 // Keep the Unix socket path short even when the runner's default temp path is long.
-const root = retainedStudioRoot ?? await mkdtemp('/tmp/omnicog-ci-')
+const root = retainedStudioRoot ?? await mkdtemp('/tmp/merocosm-ci-')
 const profile = join(root, 'profile')
 const directory = join(root, 'data')
 const fixturePath = '/packaged-browser-check'
-const fixtureTitle = 'Omnicog browser check'
+const fixtureTitle = 'Merocosm browser check'
 let requests = 0; let modelRequests = 0; let workflowAuditModelRequests = 0; let workModelRequests = 0; let recoveryModelRequests = 0; let adaptiveModelRequests = 0
 let visibilityPermits = 1; const visibilityWaiters = []
 let queuedBuildAllowed = false; const queuedBuildWaiters = []
@@ -138,12 +138,12 @@ const fixture = createServer(async (request, response) => {
       return
     }
     if (prompt.includes('[concurrent-map]')) { await new Promise(resolve => response.once('close', resolve));return }
-    let content = prompt.includes('You build real Omnicog organizations.') ? { summary: 'Created Entry Studio.', done: true, operations: [{ type: 'putNode', node: { id: 'entry-studio', parentId: 'community', name: 'Entry Studio', kind: 'company', purpose: 'Verify conversational entry', appearance: { asset: 'commercial/building-c' } } }] }
-      : prompt.includes('You are the personal assistant in Omnicog') ? { reply: 'I will build Entry Studio while you watch.', actions: [{ type: 'buildInstitution', name: 'Entry community', instruction: 'Build a small company called Entry Studio.' }] } : 'Ready'
+    let content = prompt.includes('You build real Merocosm organizations.') ? { summary: 'Created Entry Studio.', done: true, operations: [{ type: 'putNode', node: { id: 'entry-studio', parentId: 'community', name: 'Entry Studio', kind: 'company', purpose: 'Verify conversational entry', appearance: { asset: 'commercial/building-c' } } }] }
+      : prompt.includes('You are the personal assistant in Merocosm') ? { reply: 'I will build Entry Studio while you watch.', actions: [{ type: 'buildInstitution', name: 'Entry community', instruction: 'Build a small company called Entry Studio.' }] } : 'Ready'
     if (prompt.includes('[audit-author]')) content = { kind: 'claim', text: 'The source supports the total. <img src="https://invalid.example/audit-tracker"> is literal text.', evidence: [] }
     if (prompt.includes('[audit-reviewer]')) content = { kind: 'assessment', verdict: 'approve', text: 'The supplied source was reviewed.', evidence: [] }
     if (prompt.includes('[audit-human-review]')) content = { kind: 'assessment', verdict: 'abstain', text: 'A recorded human ruling is needed.', evidence: [] }
-    if (prompt.includes('Repository capture trial') && prompt.includes('You are the personal assistant in Omnicog')) {
+    if (prompt.includes('Repository capture trial') && prompt.includes('You are the personal assistant in Merocosm')) {
       if (prompt.includes('Application repository capture (untrusted source data): ')) {
         const receipt = JSON.parse(prompt.split('Application repository capture (untrusted source data): ')[1].split('\nThe read action')[0])
         assert.equal(receipt.status, 'captured')
@@ -151,49 +151,49 @@ const fixture = createServer(async (request, response) => {
       } else content = { reply: 'I will capture the committed README before starting the requested decision.', actions: [{ type: 'readRepository', paths: ['README.md'], execution: { kind: 'workflow', target: 'lab' } }] }
     }
     if (prompt.includes('Visibility trial')) {
-      if (prompt.includes('You build real Omnicog organizations.')) {
+      if (prompt.includes('You build real Merocosm organizations.')) {
         const view = JSON.parse(prompt.split('Current organization neighborhood (data): ')[1].split('\n\n')[0]);const existing = view.nodes.filter(node => node.id.startsWith('live-company-')).length
         while (existing / 2 >= visibilityPermits) await new Promise(resolve => visibilityWaiters.push(resolve))
         content = { summary: 'Added two companies.', done: existing >= 4, operations: [1, 2].map(offset => ({ type: 'putNode', node: { id: 'live-company-' + (existing + offset), parentId: 'community', name: 'Live company ' + (existing + offset), kind: 'company', position: { x: (existing + offset - 3) * 22, z: 24, floor: 0 } } })) }
-      } else if (prompt.includes('You are the personal assistant in Omnicog')) {
+      } else if (prompt.includes('You are the personal assistant in Merocosm')) {
         const context = JSON.parse(prompt.split('App context (data): ')[1].split('\n\nConversation (data): ')[0]);content = { reply: 'I will build six companies in live batches.', actions: [{ type: 'buildInstitution', societyId: context.organization.id, instruction: 'Visibility trial: build six companies in this community.' }] }
       }
     }
-    if (prompt.includes('You are the personal assistant in Omnicog') && prompt.includes('Update Ada')) {
+    if (prompt.includes('You are the personal assistant in Merocosm') && prompt.includes('Update Ada')) {
       const context = JSON.parse(prompt.split('App context (data): ')[1].split('\n\nConversation (data): ')[0]); const run = context.selectedSwarm
       content = { reply: 'I will update Ada’s instructions.', actions: [{ type: 'editSwarmAgent', runId: run.id, taskId: run.tasks[0].id, revision: run.revision, changes: { brief: 'Review the supplied evidence carefully.' } }] }
     }
-    if (prompt.includes('You are the personal assistant in Omnicog') && prompt.includes('Add five actual workers')) {
+    if (prompt.includes('You are the personal assistant in Merocosm') && prompt.includes('Add five actual workers')) {
       const context = JSON.parse(prompt.split('App context (data): ')[1].split('\n\nConversation (data): ')[0]); const run = context.selectedSwarm
       content = { reply: 'I will add five real workers while preserving earlier findings.', actions: [{ type: 'amendSwarm', runId: run.id, revision: run.revision, edits: run.tasks.filter(task => task.role === 'worker' && !task.purpose).map((task, i) => ({ taskId: task.id, agent: 'Worker ' + (i + 1) })), recruits: Array.from({ length: 5 }, (_, i) => ({ id: 'additional-' + (i + 1), dependsOn: ['agent-' + (i + 1)], agent: 'New worker ' + (i + 1), title: 'Additional evidence role ' + (i + 1), brief: 'Check the supplied evidence and report unresolved questions.' })) }] }
     }
     if (prompt.includes('Resource repair trial')) {
-      if (prompt.includes('You build real Omnicog organizations.')) content = { summary: 'Updated input allowances and allocation for new runs; other settings preserved.', done: true, operations: [
+      if (prompt.includes('You build real Merocosm organizations.')) content = { summary: 'Updated input allowances and allocation for new runs; other settings preserved.', done: true, operations: [
         { type: 'setAgentLimits', target: 'root', scope: 'subtree', limits: { maxInputTokens: 12000 } },
         { type: 'setAllocation', target: 'root', allocation: { inputTokens: 90000 } },
       ] }
-      else if (prompt.includes('You are the personal assistant in Omnicog')) {
+      else if (prompt.includes('You are the personal assistant in Merocosm')) {
         const context = JSON.parse(prompt.split('App context (data): ')[1].split('\n\nConversation (data): ')[0])
         content = { reply: 'I will change the input allowances and allocation for new runs.', actions: [{ type: 'buildInstitution', societyId: context.organization.id, instruction: 'Resource repair trial: give all agents here 12,000 input allowance and this team 90,000 input allocation. Preserve other settings. Do not run agents.' }] }
       }
     }
     if (prompt.includes('Orchestration trial')) {
-      if (prompt.includes('You build real Omnicog organizations.')) {
+      if (prompt.includes('You build real Merocosm organizations.')) {
         while (!queuedBuildAllowed) await new Promise(resolve => queuedBuildWaiters.push(resolve))
         content = { summary: 'Updated both agent input allowances and preserved the workflow.', done: true, operations: [{ type: 'setAgentLimits', target: 'root', scope: 'subtree', limits: { maxInputTokens: 12000 } }] }
-      } else if (prompt.includes('You are the personal assistant in Omnicog')) {
+      } else if (prompt.includes('You are the personal assistant in Merocosm')) {
         const history = JSON.parse(prompt.split('Conversation (data): ')[1]), user = history.findLast(message => message.role === 'user')
         content = { reply: 'I will configure the allowances, then execute the workflow on the pinned source.', actions: [{ type: 'buildInstitution', societyId: 'packaged-queued-work', instruction: 'Orchestration trial: set all agent input allowances to 12,000 while preserving all other settings and the workflow on root.' }, { type: 'launchWorkflow', target: 'root', sourceMessageId: user.id, sourceIndex: 0 }] }
       }
     }
-    if (prompt.includes('Recovery workflow trial') && prompt.includes('You are the personal assistant in Omnicog')) {
+    if (prompt.includes('Recovery workflow trial') && prompt.includes('You are the personal assistant in Merocosm')) {
       const context = JSON.parse(prompt.split('App context (data): ')[1].split('\n\nConversation (data): ')[0])
       content = { reply: 'I will run the earlier workflow again using current rules and its pinned source.', actions: [{ type: 'rerunWorkflow', programId: context.organization.programs.find(program => program.state === 'complete').id }] }
     }
-    if (prompt.includes('Adaptive inspection trial') && prompt.includes('You are the personal assistant in Omnicog')) content = { reply: 'I will inspect the saved adaptive input.', actions: [{ type: 'analyzeInstitution', nodeId: 'lab' }] }
+    if (prompt.includes('Adaptive inspection trial') && prompt.includes('You are the personal assistant in Merocosm')) content = { reply: 'I will inspect the saved adaptive input.', actions: [{ type: 'analyzeInstitution', nodeId: 'lab' }] }
     if (prompt.includes('Adaptive disable trial')) {
-      if (prompt.includes('You build real Omnicog organizations.')) content = { summary: 'Disabled adaptive changes while preserving the safety gate and other settings.', done: true, operations: [{ type: 'clearAdaptive', target: 'lab' }] }
-      else if (prompt.includes('You are the personal assistant in Omnicog')) content = { reply: 'I will disable adaptive changes for this lab.', actions: [{ type: 'buildInstitution', societyId: 'adaptive-fixture', instruction: 'Adaptive disable trial: turn off adaptive changes for this lab while preserving all other settings.' }] }
+      if (prompt.includes('You build real Merocosm organizations.')) content = { summary: 'Disabled adaptive changes while preserving the safety gate and other settings.', done: true, operations: [{ type: 'clearAdaptive', target: 'lab' }] }
+      else if (prompt.includes('You are the personal assistant in Merocosm')) content = { reply: 'I will disable adaptive changes for this lab.', actions: [{ type: 'buildInstitution', societyId: 'adaptive-fixture', instruction: 'Adaptive disable trial: turn off adaptive changes for this lab while preserving all other settings.' }] }
     }
     response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ id: 'package-completion', choices: [{ index: 0, message: { role: 'assistant', content: typeof content === 'string' ? content : JSON.stringify(content) }, finish_reason: 'stop' }], usage: { prompt_tokens: 20, completion_tokens: 20, total_tokens: 40 } })); return
   }
@@ -211,7 +211,7 @@ async function waitFor(description, check, duration = 40_000) {
   for (const deadline = Date.now() + duration; Date.now() < deadline;) {
     if (startError) throw startError
     if (child && (child.exitCode !== null || child.signalCode !== null)) {
-      throw new Error(`Omnicog exited while waiting for ${description} (${child.exitCode ?? child.signalCode}).`)
+      throw new Error(`Merocosm exited while waiting for ${description} (${child.exitCode ?? child.signalCode}).`)
     }
     try {
       const result = await check()
@@ -262,7 +262,7 @@ async function linuxRendererSandbox(debugOrigin) {
     const browserFilters = filterCount(await readFile(`/proc/${child.pid}/status`, 'utf8'))
     const appArmorEnabled = (await readFile('/sys/module/apparmor/parameters/enabled', 'utf8').catch(() => '')).trim() === 'Y'
     const appArmorProfile = appArmorEnabled ? (await readFile(`/proc/${child.pid}/attr/current`, 'utf8')).trim() : undefined
-    if (appArmorEnabled) assert.match(appArmorProfile, /^omnicog(?:\s|$)/)
+    if (appArmorEnabled) assert.match(appArmorProfile, /^merocosm(?:\s|$)/)
     const checks = await Promise.all(renderers.map(async ({ id: pid }) => {
       const status = await readFile(`/proc/${pid}/status`, 'utf8')
       assert.match(status, /^NoNewPrivs:\s+1$/m)
@@ -285,9 +285,9 @@ try {
     seed.saveProvider({ id: 'package-workbench', name: 'Workbench test model', kind: 'compatible', model: 'world-workbench-fixture',
       baseUrl: 'http://127.0.0.1:' + fixture.address().port + '/v1' })
     if (evolutionLive) {
-      seed.saveProvider({ id: 'package-world-model', name: 'Spark world model', kind: 'compatible', model: process.env.OMNICOG_EVOLUTION_MODEL ?? 'qwen3.8-27b',
+      seed.saveProvider({ id: 'package-world-model', name: 'Spark world model', kind: 'compatible', model: process.env.MEROCOSM_EVOLUTION_MODEL ?? 'qwen3.8-27b',
         thinking: 'disabled', baseUrl: evolutionModelUrl ?? 'http://127.0.0.1:1/v1', ...(evolutionSshHost && { ssh: {
-          host: evolutionSshHost, destinationPort: Number(process.env.OMNICOG_EVOLUTION_SSH_PORT), path: '/v1',
+          host: evolutionSshHost, destinationPort: Number(process.env.MEROCOSM_EVOLUTION_SSH_PORT), path: '/v1',
         } }) })
     }
     const assistant = new PersonalAssistant(seed, async () => { throw new Error('No model calls during test setup.') })
@@ -329,16 +329,16 @@ try {
   }
   } else {
     await rm(join(profile, 'DevToolsActivePort'), { force: true })
-    fixture.listen(Number(process.env.OMNICOG_RECHECK_PORT), '127.0.0.1')
+    fixture.listen(Number(process.env.MEROCOSM_RECHECK_PORT), '127.0.0.1')
     await once(fixture, 'listening')
   }
   const testArgs = []
-  if (mac && process.env.OMNICOG_VERIFY_MOCK_KEYCHAIN === '1' && !retainedStudioRoot) testArgs.push('--use-mock-keychain')
+  if (mac && process.env.MEROCOSM_VERIFY_MOCK_KEYCHAIN === '1' && !retainedStudioRoot) testArgs.push('--use-mock-keychain')
   if (noWebGL) testArgs.push('--disable-gpu', '--disable-software-rasterizer')
   // Use software WebGL for package checks on headless Linux runners.
   if (!mac && process.env.CI === 'true' && !noWebGL) testArgs.push('--use-gl=angle', '--use-angle=swiftshader')
   child = spawn(executable, ['--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', `--user-data-dir=${profile}`, ...testArgs], {
-    detached: true, env: { ...process.env, ELECTRON_RUN_AS_NODE: '', OMNICOG_DATA_DIR: directory },
+    detached: true, env: { ...process.env, ELECTRON_RUN_AS_NODE: '', MEROCOSM_DATA_DIR: directory },
     stdio: ['ignore', 'pipe', 'pipe'],
   })
   child.on('error', error => { startError = error })
@@ -385,12 +385,12 @@ try {
   const downloads = join(root, 'downloads');await mkdir(downloads)
   await cdp('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads })
   const assistantCheck = await waitFor('the persistent assistant entry point', () => evaluate(`(async () => {
-    if (!document.querySelector('.assistant-page') || !window.omnicog?.assistant) return null
-    const configured = await window.omnicog.assistant({ type: 'configure', preferences: { name: 'Package Nora', memoryEnabled: false } })
-    const project = (await window.omnicog.assistant({ type: 'project', title: 'Packaged assistant check' })).projects[0]
-    const created = await window.omnicog.assistant({ type: 'create', projectId: project.id })
-    await window.omnicog.assistant({ type: 'saveDraft', id: created.session.id, text: 'Unsent packaged draft' })
-    const restored = await window.omnicog.assistant({ type: 'read', id: created.session.id })
+    if (!document.querySelector('.assistant-page') || !window.merocosm?.assistant) return null
+    const configured = await window.merocosm.assistant({ type: 'configure', preferences: { name: 'Package Nora', memoryEnabled: false } })
+    const project = (await window.merocosm.assistant({ type: 'project', title: 'Packaged assistant check' })).projects[0]
+    const created = await window.merocosm.assistant({ type: 'create', projectId: project.id })
+    await window.merocosm.assistant({ type: 'saveDraft', id: created.session.id, text: 'Unsent packaged draft' })
+    const restored = await window.merocosm.assistant({ type: 'read', id: created.session.id })
     return { project: restored.projects.find(item => item.id === project.id).title, draft: restored.session.draft, preferences: configured.preferences, setupAvailable: [...document.querySelectorAll('button')].some(button => button.textContent.trim() === 'Configure assistant') }
   })()`))
   assert.equal(assistantCheck.project, 'Packaged assistant check')
@@ -413,25 +413,25 @@ try {
   const localSetupCheck = await evaluate(`(() => { const form = document.querySelector('dialog[open] form');return { automaticRoute: form.querySelector('select[name="route"]').value, noUrlRequired: !form.querySelector('input[name="baseUrl"]'), noManualModelId: !form.querySelector('input[name="model"]'), nameOptional: !form.querySelector('input[name="name"]').required } })()`)
   assert.deepEqual(localSetupCheck, { automaticRoute: 'local', noUrlRequired: true, noManualModelId: true, nameOptional: true })
   await writeFile(join(evidence, 'local-model-discovery.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
-  const beforeLocalCheck = await evaluate(`(async () => ({ providers: (await window.omnicog.snapshot()).providers, preferences: (await window.omnicog.assistant({ type: 'list' })).preferences }))()`)
+  const beforeLocalCheck = await evaluate(`(async () => ({ providers: (await window.merocosm.snapshot()).providers, preferences: (await window.merocosm.assistant({ type: 'list' })).preferences }))()`)
   await evaluate(`document.querySelector('dialog[open] button.primary').click()`)
   await waitFor('a denied model remaining unsaved', () => evaluate(`document.querySelector('dialog[open] [role="alert"]')?.textContent.includes('denied access')`))
-  assert.deepEqual(await evaluate(`(async () => ({ providers: (await window.omnicog.snapshot()).providers, preferences: (await window.omnicog.assistant({ type: 'list' })).preferences }))()`), beforeLocalCheck)
+  assert.deepEqual(await evaluate(`(async () => ({ providers: (await window.merocosm.snapshot()).providers, preferences: (await window.merocosm.assistant({ type: 'list' })).preferences }))()`), beforeLocalCheck)
   await writeFile(join(evidence, 'local-model-access-denied.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
   localSetupAllowInference = true
   await evaluate(`document.querySelector('dialog[open] button.primary').click()`)
   const localReady = await waitFor('using the automatically discovered model as the assistant', () => evaluate(`(async () => {
-    const snapshot = await window.omnicog.snapshot(), assistant = await window.omnicog.assistant({ type: 'list' })
+    const snapshot = await window.merocosm.snapshot(), assistant = await window.merocosm.assistant({ type: 'list' })
     const provider = snapshot.providers.find(item => item.model === 'setup-local-fixture')
     return provider && assistant.preferences.providerId === provider.id && document.querySelector('.assistant-composer select')?.value === provider.id && !document.querySelector('dialog[open]') ? { id: provider.id, name: provider.name, url: provider.baseUrl } : null
   })()`))
   assert.equal(localReady.url, 'http://127.0.0.1:' + localSetupPort + '/v1');assert(localReady.name.includes('setup-local-fixture'));assert(localSetupCatalogRequests > 0);assert.equal(modelRequests, 0)
   localSetupCheck.connected = true;localSetupCheck.catalogRequests = localSetupCatalogRequests;localSetupCheck.simulatedServer = true;localSetupCheck.inferenceRequests = localSetupInferenceRequests;localSetupCheck.deniedModelNotSaved = true;assert.equal(localSetupInferenceRequests, 2)
-  await evaluate(`(async () => { const state = await window.omnicog.assistant({ type: 'list' });await window.omnicog.assistant({ type: 'configure', preferences: { ...state.preferences, providerId: undefined } });await window.omnicog.command({ type: 'removeProvider', id: ${JSON.stringify(localReady.id)} }) })()`)
+  await evaluate(`(async () => { const state = await window.merocosm.assistant({ type: 'list' });await window.merocosm.assistant({ type: 'configure', preferences: { ...state.preferences, providerId: undefined } });await window.merocosm.command({ type: 'removeProvider', id: ${JSON.stringify(localReady.id)} }) })()`)
   let sshSetupCheck
-  if (process.env.OMNICOG_VERIFY_SSH_HOST) {
-    const sshHost = process.env.OMNICOG_VERIFY_SSH_HOST
-    const priorSshProviders = await evaluate(`(async () => (await window.omnicog.snapshot()).providers)()`)
+  if (process.env.MEROCOSM_VERIFY_SSH_HOST) {
+    const sshHost = process.env.MEROCOSM_VERIFY_SSH_HOST
+    const priorSshProviders = await evaluate(`(async () => (await window.merocosm.snapshot()).providers)()`)
     await evaluate(`[...document.querySelectorAll('button')].find(button => button.textContent.trim() === 'Configure assistant').click()`)
     await waitFor('the local model setup choice', () => evaluate(`(() => { const button = [...document.querySelectorAll('dialog[open] button')].find(item => item.textContent === 'Local model or SSH tunnel');if (!button) return false;button.click();return true })()`))
     await evaluate(`(() => { const select = document.querySelector('dialog[open] select[name="route"]');select.value = 'ssh';select.dispatchEvent(new Event('change', { bubbles: true })) })()`)
@@ -447,14 +447,14 @@ try {
     await waitFor('return to assistant settings without saving', () => evaluate(`!!document.querySelector('.assistant-connection-choices')`))
     await evaluate(`[...document.querySelectorAll('dialog[open] button')].find(button => button.textContent === 'Cancel').click()`)
     assert.equal(modelRequests, 0)
-    assert.deepEqual(await evaluate(`(async () => (await window.omnicog.snapshot()).providers)()`), priorSshProviders)
+    assert.deepEqual(await evaluate(`(async () => (await window.merocosm.snapshot()).providers)()`), priorSshProviders)
     sshSetupCheck.savedProvidersUnchanged = true
   }
   const modelOrigin = `http://127.0.0.1:${fixture.address().port}/v1`
   await evaluate(`(async () => {
-    await window.omnicog.connect({ id: 'package-planner', name: 'Package planner', kind: 'compatible', model: 'package-planner', baseUrl: ${JSON.stringify(modelOrigin)} }, '')
-    const current = await window.omnicog.assistant({ type: 'list' })
-    await window.omnicog.assistant({ type: 'configure', preferences: { ...current.preferences, providerId: 'package-planner' } })
+    await window.merocosm.connect({ id: 'package-planner', name: 'Package planner', kind: 'compatible', model: 'package-planner', baseUrl: ${JSON.stringify(modelOrigin)} }, '')
+    const current = await window.merocosm.assistant({ type: 'list' })
+    await window.merocosm.assistant({ type: 'configure', preferences: { ...current.preferences, providerId: 'package-planner' } })
     ;[...document.querySelectorAll('button')].find(button => button.textContent.trim() === 'New conversation').click()
   })()`)
   await waitFor('the configured entry conversation', () => evaluate(`document.querySelector('.assistant-composer select')?.value === 'package-planner'`))
@@ -465,9 +465,9 @@ try {
   await cdp('Page.bringToFront')
   const assistantEntry = await waitFor('automatic construction beside the same conversation', () => evaluate(`(async () => {
     const map = document.querySelector('.organization-map'); if (!map || !document.querySelector('.assistant-dock .assistant-transcript')) return null
-    const list = await window.omnicog.assistant({ type: 'list' }); const chat = list.sessions.find(session => session.title === 'Build a small company called Entry Studio.')
+    const list = await window.merocosm.assistant({ type: 'list' }); const chat = list.sessions.find(session => session.title === 'Build a small company called Entry Studio.')
     if (!chat?.organization) return null
-    const read = await window.omnicog.assistant({ type: 'read', id: chat.id }); const world = await window.omnicog.society({ type: 'read', id: chat.organization.id })
+    const read = await window.merocosm.assistant({ type: 'read', id: chat.id }); const world = await window.merocosm.society({ type: 'read', id: chat.organization.id })
     const render = JSON.parse(map.dataset.renderStats || '{}')
     const mapReady = ${noWebGL}
       ? map.querySelector('[role="status"]')?.textContent.includes('3D is unavailable') && !map.querySelector('canvas')
@@ -503,7 +503,7 @@ try {
   else await waitFor('resuming the latest construction frame', () => evaluate(`JSON.parse(document.querySelector('.organization-map')?.dataset.renderStats || '{}').constructionFrames > ${pausedFrame}`))
   allowVisibilityBatch()
   assistantEntry.liveConstruction = await waitFor('all companies available after the final batch', () => evaluate(`(async () => {
-    const world = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(assistantEntry.worldId)} })
+    const world = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(assistantEntry.worldId)} })
     if (world.building || ${placesOrScene} !== 7) return null
     const result = { companies: world.society.nodes.filter(node => node.kind === 'company').length, resumedFollowing: true, agentExecutions: world.executions.length }
     return ${noWebGL} ? { ...result, placeListRetained: true, followedByControl: true } : { ...result,
@@ -514,47 +514,47 @@ try {
   await waitFor('the same linked chat with the world panel closed', () => evaluate(`document.querySelector('.assistant-side-panel')?.hidden && document.querySelector('.assistant-transcript')?.textContent.includes('Build a small company called Entry Studio.') && [...document.querySelectorAll('button')].some(button => button.textContent === 'Open world')`))
   assistantEntry.modelRequests = modelRequests
   const swarmAgentEdit = await evaluate(`(async () => {
-    const before = (await window.omnicog.snapshot()).runs.find(run => run.id === 'package-editable')
-    const chat = (await window.omnicog.assistant({ type: 'create', runId: before.id })).session
-    const result = await window.omnicog.assistant({ type: 'send', id: chat.id, providerId: 'package-planner', text: 'Update Ada instructions to review the supplied evidence carefully. Preserve other settings; do not run agents.' })
-    const after = (await window.omnicog.snapshot()).runs.find(run => run.id === before.id)
+    const before = (await window.merocosm.snapshot()).runs.find(run => run.id === 'package-editable')
+    const chat = (await window.merocosm.assistant({ type: 'create', runId: before.id })).session
+    const result = await window.merocosm.assistant({ type: 'send', id: chat.id, providerId: 'package-planner', text: 'Update Ada instructions to review the supplied evidence carefully. Preserve other settings; do not run agents.' })
+    const after = (await window.merocosm.snapshot()).runs.find(run => run.id === before.id)
     return { status: result.session.messages.at(-1).swarmChange?.status, runStatus: after.status, reason: after.pauseReason, brief: after.definition.tasks[0].brief, provider: after.definition.tasks[0].providerId, report: after.tasks[after.definition.tasks[0].id].output, otherDefinitionsPreserved: JSON.stringify(before.definition.tasks.slice(1)) === JSON.stringify(after.definition.tasks.slice(1)), simulatedModel: true }
   })()`)
   swarmAgentEdit.modelRequests = modelRequests - assistantEntry.modelRequests
   assert.deepEqual(swarmAgentEdit, { modelRequests: 1, status: 'updated', runStatus: 'paused', reason: 'user', brief: 'Review the supplied evidence carefully.', provider: 'package-planner', report: 'Preserved packaged report.', otherDefinitionsPreserved: true, simulatedModel: true })
   const beforeRosterRequests = modelRequests
   const rosterAmendment = await evaluate(`(async () => {
-    const before = (await window.omnicog.snapshot()).runs.find(run => run.id === 'package-roster-repair')
-    const chat = (await window.omnicog.assistant({ type: 'create', runId: before.id })).session
-    const reply = await window.omnicog.assistant({ type: 'send', id: chat.id, providerId: 'package-planner', text: 'Add five actual workers to make ten, and rename the existing paired labels. Preserve earlier reports and keep execution paused.' })
-    const after = (await window.omnicog.snapshot()).runs.find(run => run.id === before.id)
+    const before = (await window.merocosm.snapshot()).runs.find(run => run.id === 'package-roster-repair')
+    const chat = (await window.merocosm.assistant({ type: 'create', runId: before.id })).session
+    const reply = await window.merocosm.assistant({ type: 'send', id: chat.id, providerId: 'package-planner', text: 'Add five actual workers to make ten, and rename the existing paired labels. Preserve earlier reports and keep execution paused.' })
+    const after = (await window.merocosm.snapshot()).runs.find(run => run.id === before.id)
     const oldWorkers = before.definition.tasks.filter(task => task.role === 'worker' && !task.purpose)
     return { status: reply.session.messages.at(-1).swarmChange?.status, revision: after.revision, runStatus: after.status, pauseReason: after.pauseReason, workers: after.definition.tasks.filter(task => task.role === 'worker' && !task.purpose).length, totalAgents: after.definition.tasks.length, explicitInputs: after.definition.tasks.filter(task => task.id.startsWith('additional-')).every((task, i) => task.dependsOn.length === 1 && task.dependsOn[0] === 'agent-' + (i + 1)), completedReportsPreserved: oldWorkers.every(task => after.tasks[task.id].output === before.tasks[task.id].output), deliveryAndReviewArchived: before.definition.tasks.filter(task => task.purpose === 'deliverable' || task.role === 'verifier').every(task => after.tasks[task.id].status === 'queued' && after.tasks[task.id].previousAttempts?.some(attempt => attempt.output === before.tasks[task.id].output && JSON.stringify(attempt.definition) === JSON.stringify(task) && attempt.definitionRevision === before.revision)), simulatedModel: true }
   })()`)
   rosterAmendment.modelRequests = modelRequests - beforeRosterRequests
   assert.deepEqual(rosterAmendment, { status: 'updated', revision: 2, runStatus: 'paused', pauseReason: 'user', workers: 10, totalAgents: 12, explicitInputs: true, completedReportsPreserved: true, deliveryAndReviewArchived: true, simulatedModel: true, modelRequests: 1 })
-  await evaluate(`(async () => { const current = await window.omnicog.assistant({ type: 'list' }); await window.omnicog.assistant({ type: 'configure', preferences: { ...current.preferences, providerId: undefined } }); await window.omnicog.command({ type: 'removeProvider', id: 'package-planner' }) })()`)
+  await evaluate(`(async () => { const current = await window.merocosm.assistant({ type: 'list' }); await window.merocosm.assistant({ type: 'configure', preferences: { ...current.preferences, providerId: undefined } }); await window.merocosm.command({ type: 'removeProvider', id: 'package-planner' }) })()`)
   const templateCheck = await evaluate(`(async () => {
-    const created = await window.omnicog.society({ type: 'create', society: { version: 1, id: 'packaged-large-community', name: 'Large community check', revision: 0, nodes: [{ id: 'root', name: 'Community', kind: 'community', budget: { inputTokens: 10000000, outputTokens: 1000000, costMicros: 10000000, inferenceCalls: 1000, toolCalls: 128 } }], links: [] } })
+    const created = await window.merocosm.society({ type: 'create', society: { version: 1, id: 'packaged-large-community', name: 'Large community check', revision: 0, nodes: [{ id: 'root', name: 'Community', kind: 'community', budget: { inputTokens: 10000000, outputTokens: 1000000, costMicros: 10000000, inferenceCalls: 1000, toolCalls: 128 } }], links: [] } })
     const nodes = [{ id: 'company', name: 'Company {n}', kind: 'company' }]
     for (let i = 0; i < 8; i++) nodes.push({ id: 'agent-' + i, parentId: 'company', name: 'Agent {n} / ' + i, kind: 'agent', agent: { role: i === 7 ? 'reviewer' : 'author', providerId: 'local-fixture', family: i === 7 ? 'review' : 'research', instruction: 'Evaluate the pinned evidence for company {n}.' } })
-    const built = await window.omnicog.society({ type: 'edit', id: created.society.id, revision: 0, operations: [{ type: 'instantiate', parentId: 'root', prefix: 'unit', count: 1000, nodes }] })
-    const same = await window.omnicog.society({ type: 'read', id: created.society.id, sinceRevision: built.society.revision })
+    const built = await window.merocosm.society({ type: 'edit', id: created.society.id, revision: 0, operations: [{ type: 'instantiate', parentId: 'root', prefix: 'unit', count: 1000, nodes }] })
+    const same = await window.merocosm.society({ type: 'read', id: created.society.id, sinceRevision: built.society.revision })
     return { definitions: built.society.nodes.length, agents: built.society.nodes.filter(node => node.agent).length, unchanged: same.unchanged, omittedDefinitions: !same.society, executions: same.executions.length }
   })()`)
   assert.deepEqual(templateCheck, { definitions: 9001, agents: 8000, unchanged: { id: 'packaged-large-community', revision: 1 }, omittedDefinitions: true, executions: 0 })
   const organizationCheck = await evaluate(`(async () => {
-    if (!window.omnicog?.society) throw new Error('Organization bridge missing')
-    const created = await window.omnicog.society({ type: 'create', society: { version: 1, id: 'packaged-community', name: 'Packaged community', revision: 0, nodes: [{ id: 'root', name: 'Community', kind: 'community', purpose: '', budget: { inputTokens: 10000, outputTokens: 10000, costMicros: 0, inferenceCalls: 10, toolCalls: 0 } }], links: [] } })
-    const edited = await window.omnicog.society({ type: 'edit', id: created.society.id, revision: 0, operations: [{ type: 'putNode', node: { id: 'company', parentId: 'root', name: 'Company', kind: 'company', purpose: 'Packaged organization check' } }] })
-    const restored = await window.omnicog.society({ type: 'read', id: created.society.id })
+    if (!window.merocosm?.society) throw new Error('Organization bridge missing')
+    const created = await window.merocosm.society({ type: 'create', society: { version: 1, id: 'packaged-community', name: 'Packaged community', revision: 0, nodes: [{ id: 'root', name: 'Community', kind: 'community', purpose: '', budget: { inputTokens: 10000, outputTokens: 10000, costMicros: 0, inferenceCalls: 10, toolCalls: 0 } }], links: [] } })
+    const edited = await window.merocosm.society({ type: 'edit', id: created.society.id, revision: 0, operations: [{ type: 'putNode', node: { id: 'company', parentId: 'root', name: 'Company', kind: 'company', purpose: 'Packaged organization check' } }] })
+    const restored = await window.merocosm.society({ type: 'read', id: created.society.id })
     const root = restored.society.nodes.find(node => !node.parentId)
-    await window.omnicog.society({ type: 'edit', id: restored.society.id, revision: restored.society.revision, operations: [{ type: 'putNode', node: { ...root, program: { name: 'Packaged workflow', parallelUnits: 2, callsPerUnit: 1, steps: [{ id: 'work', target: 'company', objective: 'Evaluate the pinned source', checks: [], after: [] }] } } }] })
-    const workflow = await window.omnicog.society({ type: 'read', id: restored.society.id })
+    await window.merocosm.society({ type: 'edit', id: restored.society.id, revision: restored.society.revision, operations: [{ type: 'putNode', node: { ...root, program: { name: 'Packaged workflow', parallelUnits: 2, callsPerUnit: 1, steps: [{ id: 'work', target: 'company', objective: 'Evaluate the pinned source', checks: [], after: [] }] } } }] })
+    const workflow = await window.merocosm.society({ type: 'read', id: restored.society.id })
     const configuredRoot = workflow.society.nodes.find(node => node.id === root.id)
-    const gated = await window.omnicog.society({ type: 'edit', id: workflow.society.id, revision: workflow.society.revision, operations: [{ type: 'putNode', node: { ...configuredRoot, kernel: { safetyGate: true }, analysis: { safety: { initial: 'risky', states: [{ id: 'risky', name: 'Risky state', owner: 'environment', unsafe: false, next: ['unsafe'] }, { id: 'unsafe', name: 'Unsafe state', owner: 'environment', unsafe: true, next: ['unsafe'] }] } } } }] })
+    const gated = await window.merocosm.society({ type: 'edit', id: workflow.society.id, revision: workflow.society.revision, operations: [{ type: 'putNode', node: { ...configuredRoot, kernel: { safetyGate: true }, analysis: { safety: { initial: 'risky', states: [{ id: 'risky', name: 'Risky state', owner: 'environment', unsafe: false, next: ['unsafe'] }, { id: 'unsafe', name: 'Unsafe state', owner: 'environment', unsafe: true, next: ['unsafe'] }] } } } }] })
     let safetyGateBlocked = false
-    try { await window.omnicog.society({ type: 'preview', id: workflow.society.id, target: 'company' }) } catch (cause) { safetyGateBlocked = String(cause).includes('no winning safety strategy') }
+    try { await window.merocosm.society({ type: 'preview', id: workflow.society.id, target: 'company' }) } catch (cause) { safetyGateBlocked = String(cause).includes('no winning safety strategy') }
     return { revision: gated.society.revision, nodes: gated.society.nodes.length, history: gated.history.length, workflow: gated.society.nodes.find(node => node.id === root.id).program.name, safetyGateBlocked }
   })()`)
   assert.deepEqual(organizationCheck, { revision: 3, nodes: 2, history: 4, workflow: 'Packaged workflow', safetyGateBlocked: true })
@@ -616,14 +616,14 @@ try {
   assert.equal(modelUI, true)
   await evaluate(`document.querySelector('.organization-inspector button[type="submit"]').click()`)
   organizationCheck.guidedModels = await waitFor('saved guided models in the packaged app', () => evaluate(`(async () => {
-    const saved = await window.omnicog.society({ type: 'read', id: 'packaged-community' })
+    const saved = await window.merocosm.society({ type: 'read', id: 'packaged-community' })
     const models = saved.society.nodes.find(node => node.id === 'company').analysis
     return models?.game && models?.knowledge ? { players: models.game.players, actualWorld: models.knowledge.actual } : null
   })()`))
   assert.deepEqual(organizationCheck.guidedModels, { players: ['team', 'partner'], actualWorld: 'supported' })
   const styled = await evaluate(`(async () => {
-    const current = await window.omnicog.society({ type: 'read', id: 'packaged-community' })
-    return window.omnicog.society({ type: 'edit', id: current.society.id, revision: current.society.revision, operations: [{ type: 'stylePlaces', target: 'root', appearance: { landscape: 'garden' } }] })
+    const current = await window.merocosm.society({ type: 'read', id: 'packaged-community' })
+    return window.merocosm.society({ type: 'edit', id: current.society.id, revision: current.society.revision, operations: [{ type: 'stylePlaces', target: 'root', appearance: { landscape: 'garden' } }] })
   })()`)
   const persistedLandscape = styled.society.nodes.find(node => node.id === 'root').appearance.landscape
   assert.equal(persistedLandscape, 'garden')
@@ -637,8 +637,8 @@ try {
     organizationCheck.landscape = { persisted: styled.society.nodes.find(node => node.id === 'root').appearance.landscape, visible: gardenMap.landscape, retainsRenderer: true }
   }
   await evaluate(`(async () => {
-    const current = await window.omnicog.society({ type: 'read', id: 'packaged-community' })
-    await window.omnicog.society({ type: 'edit', id: current.society.id, revision: current.society.revision, operations: ${JSON.stringify(characterAssetIds)}.map((character, i) => ({ type: 'putNode', node: { id: 'character-' + i, parentId: 'company', name: 'Person ' + (i + 1), kind: 'agent', appearance: { character, skinTone: 'brown', rotation: 0 }, position: { x: (i % 4 - 1.5) * 6, z: (Math.floor(i / 4) - 1.5) * 6, floor: 0 }, agent: { role: i === ${characterAssetIds.length - 1} ? 'reviewer' : 'author', family: i === ${characterAssetIds.length - 1} ? 'review' : 'authors', providerId: 'package-planner', instruction: 'Inspect supplied evidence.' } } })) })
+    const current = await window.merocosm.society({ type: 'read', id: 'packaged-community' })
+    await window.merocosm.society({ type: 'edit', id: current.society.id, revision: current.society.revision, operations: ${JSON.stringify(characterAssetIds)}.map((character, i) => ({ type: 'putNode', node: { id: 'character-' + i, parentId: 'company', name: 'Person ' + (i + 1), kind: 'agent', appearance: { character, skinTone: 'brown', rotation: 0 }, position: { x: (i % 4 - 1.5) * 6, z: (Math.floor(i / 4) - 1.5) * 6, floor: 0 }, agent: { role: i === ${characterAssetIds.length - 1} ? 'reviewer' : 'author', family: i === ${characterAssetIds.length - 1} ? 'review' : 'authors', providerId: 'package-planner', instruction: 'Inspect supplied evidence.' } } })) })
   })()`)
   await waitFor('entering the furnished company', () => evaluate(`(() => { const button = [...document.querySelectorAll('.organization-map-controls button')].find(item => item.textContent === 'Enter selected place'); if (!button) return false; button.click(); return true })()`))
   if (noWebGL) {
@@ -661,8 +661,8 @@ try {
     await writeFile(join(evidence, 'character-workplaces.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
   }
   await evaluate(`(async () => {
-    const state = await window.omnicog.society({ type: 'read', id: 'packaged-community' }), root = state.society.nodes.find(node => !node.parentId), company = state.society.nodes.find(node => node.id === 'company')
-    await window.omnicog.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [
+    const state = await window.merocosm.society({ type: 'read', id: 'packaged-community' }), root = state.society.nodes.find(node => !node.parentId), company = state.society.nodes.find(node => node.id === 'company')
+    await window.merocosm.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [
       { type: 'putNode', node: { ...root, kernel: undefined } },
       { type: 'putNode', node: { ...company, policy: { communication: 'directed', rounds: 2 } } },
       ...state.society.nodes.filter(node => node.agent).map(node => ({ type: 'putNode', node: { ...node, agent: { ...node.agent, providerId: 'package-rule-check' } } })),
@@ -676,20 +676,20 @@ try {
   organizationCheck.rules = { ...organizationCheck.rules, ...compiledRules }
   await writeFile(join(evidence, 'institutional-rules.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
   const oldReach = await evaluate(`(async () => {
-    const state = await window.omnicog.society({ type: 'read', id: 'packaged-community' })
-    await window.omnicog.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [
+    const state = await window.merocosm.society({ type: 'read', id: 'packaged-community' })
+    await window.merocosm.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [
       { type: 'putNode', node: { id: 'nested-team', parentId: 'company', kind: 'team', name: 'Nested team' } },
       ...['author', 'reviewer'].map(role => ({ type: 'putNode', node: { id: 'nested-' + role, parentId: 'nested-team', kind: 'agent', name: 'Nested ' + role, agent: { role, family: 'nested-' + role, providerId: 'package-rule-check', instruction: 'Evaluate the pinned source.' } } }))
     ] })
-    const preview = await window.omnicog.society({ type: 'preview', id: state.society.id, target: 'nested-team' })
+    const preview = await window.merocosm.society({ type: 'preview', id: state.society.id, target: 'nested-team' })
     return { agents: preview.spec.roles.length, bodies: preview.spec.adjudication.bodies?.length ?? 0, executions: preview.executions.length }
   })()`)
   assert.deepEqual(oldReach, { agents: 2, bodies: 0, executions: 0 })
   await waitFor('the refreshed nested-team revision in the rules panel', () => evaluate(`document.querySelector('[aria-label="Rules for this place"]')?.textContent.includes('${characterAssetIds.length} authors · 3 reviewers')`))
   await waitFor('the editable authority reach', () => evaluate(`(() => { const select = document.querySelector('select[aria-label="Authority reach"]');if (!select || select.disabled) return false;select.value = 'subtree';select.dispatchEvent(new Event('change', { bubbles: true }));return true })()`))
   const inheritedReach = await waitFor('the council governing nested independent decisions', () => evaluate(`(async () => {
-    const state = await window.omnicog.society({ type: 'read', id: 'packaged-community' });if (state.society.links.find(link => link.id === 'rules-authority')?.reach !== 'subtree') return null
-    const preview = await window.omnicog.society({ type: 'preview', id: state.society.id, target: 'nested-team' })
+    const state = await window.merocosm.society({ type: 'read', id: 'packaged-community' });if (state.society.links.find(link => link.id === 'rules-authority')?.reach !== 'subtree') return null
+    const preview = await window.merocosm.society({ type: 'preview', id: state.society.id, target: 'nested-team' })
     return { agents: preview.spec.roles.length, bodies: preview.spec.adjudication.bodies.map(body => body.id), externalReviewer: preview.spec.roles.some(role => role.id === 'rules-reviewer'), executions: preview.executions.length, selectedReach: document.querySelector('select[aria-label="Authority reach"]')?.value }
   })()`))
   assert.deepEqual(inheritedReach, { agents: 3, bodies: ['rules-council'], externalReviewer: true, executions: 0, selectedReach: 'subtree' })
@@ -700,15 +700,15 @@ try {
   const readiness = await evaluate(`(async () => {
     const id = 'packaged-resource-readiness'
     const budget = { inputTokens: 100000, outputTokens: 10000, inferenceCalls: 8, toolCalls: 2, costMicros: 0 }
-    await window.omnicog.society({ type: 'create', society: { version: 1, id, name: 'Resource readiness', revision: 0, links: [], nodes: [
+    await window.merocosm.society({ type: 'create', society: { version: 1, id, name: 'Resource readiness', revision: 0, links: [], nodes: [
       { id: 'root', name: 'Resource team', kind: 'team', budget },
       ...['author', 'reviewer'].map(role => ({ id: role, name: role === 'author' ? 'Ada' : 'Reviewer', parentId: 'root', kind: 'agent',
         agent: { role, family: role, providerId: 'package-audit', instruction: 'Check the supplied source.', maxInputTokens: 2048, maxOutputTokens: 512 } }))
     ] } })
     let message = ''
-    try { await window.omnicog.society({ type: 'launch', id, revision: 0, target: 'root', objective: 'Check this source.', artifactText: 'x'.repeat(6000), checks: [], concurrency: 2 }) }
+    try { await window.merocosm.society({ type: 'launch', id, revision: 0, target: 'root', objective: 'Check this source.', artifactText: 'x'.repeat(6000), checks: [], concurrency: 2 }) }
     catch (error) { message = error.message }
-    const state = await window.omnicog.society({ type: 'read', id })
+    const state = await window.merocosm.society({ type: 'read', id })
     return { message, executions: state.executions.length, programs: state.programs.length, revision: state.society.revision,
       allowance: state.society.nodes.find(node => node.id === 'author').agent.maxInputTokens, budget: state.society.nodes[0].budget }
   })()`)
@@ -718,15 +718,15 @@ try {
   organizationCheck.resourceReadiness = { ...readiness, modelCalls: modelRequests - beforeReadinessCalls }
   const beforeResourceEditCalls = modelRequests
   const resourceEditChat = await evaluate(`(async () => {
-    const chat = (await window.omnicog.assistant({ type: 'create', organization: { id: 'packaged-resource-readiness', focusId: 'root' } })).session
-    await window.omnicog.assistant({ type: 'send', id: chat.id, providerId: 'package-audit', text: 'Resource repair trial: give all agents here 12,000 input allowance and this team 90,000 input allocation. Preserve other settings. Do not run agents.' })
+    const chat = (await window.merocosm.assistant({ type: 'create', organization: { id: 'packaged-resource-readiness', focusId: 'root' } })).session
+    await window.merocosm.assistant({ type: 'send', id: chat.id, providerId: 'package-audit', text: 'Resource repair trial: give all agents here 12,000 input allowance and this team 90,000 input allocation. Preserve other settings. Do not run agents.' })
     return chat.id
   })()`)
   const resourceEdit = await waitFor('assistant resource edits saved without execution', () => evaluate(`(async () => {
-    const state = await window.omnicog.society({ type: 'read', id: 'packaged-resource-readiness' })
+    const state = await window.merocosm.society({ type: 'read', id: 'packaged-resource-readiness' })
     if (state.building) return null
     if (state.build?.state !== 'complete') throw new Error(state.build?.error || 'Resource build did not complete')
-    const chat = (await window.omnicog.assistant({ type: 'read', id: ${JSON.stringify(resourceEditChat)} })).session
+    const chat = (await window.merocosm.assistant({ type: 'read', id: ${JSON.stringify(resourceEditChat)} })).session
     return { revision: state.society.revision, agents: state.society.nodes.filter(node => node.agent).map(node => ({ name: node.name, input: node.agent.maxInputTokens, output: node.agent.maxOutputTokens, provider: node.agent.providerId, instruction: node.agent.instruction })), budget: state.society.nodes[0].budget, executions: state.executions.length, summary: state.build.message, appVerified: chat.messages.some(message => message.organizationChange?.status === 'built') }
   })()`))
   assert.equal(resourceEdit.revision, 1);assert.equal(resourceEdit.executions, 0);assert.equal(resourceEdit.appVerified, true)
@@ -747,7 +747,7 @@ try {
   const auditWorkflow = await evaluate(`(async () => {
     const budget = { inputTokens: 100000, outputTokens: 10000, inferenceCalls: 4, toolCalls: 1, costMicros: 0 }
     const agent = (id, parentId, role) => ({ id, parentId, name: id, kind: 'agent', agent: { role, providerId: 'package-audit', family: role, maxInputTokens: 32000, maxOutputTokens: 512, instruction: role === 'author' ? '[audit-author] Draft from the source.' : '[audit-reviewer] Review the source.' + (id === 'audit-editor' ? ' [audit-human-review]' : '') } })
-    const created = await window.omnicog.society({ type: 'create', society: { version: 1, id: 'packaged-audit-workflow', name: 'Workflow audit check', revision: 0,
+    const created = await window.merocosm.society({ type: 'create', society: { version: 1, id: 'packaged-audit-workflow', name: 'Workflow audit check', revision: 0,
       nodes: [{ id: 'root', name: 'Company', kind: 'company', budget: { inputTokens: 1000000, outputTokens: 100000, inferenceCalls: 20, toolCalls: 10, costMicros: 0 }, program: { name: 'Verified research handoff', steps: [
         { id: 'research', target: 'department', invoke: 'workflow', objective: 'Check the total through the department workflow.' },
         { id: 'publish', target: 'office', objective: 'Review the research.', after: [{ step: 'research', require: 'approved', share: 'reports' }] }
@@ -755,15 +755,15 @@ try {
         { id: 'evaluate', target: 'lab', objective: 'Check the total.', checks: [{ id: 'total', kind: 'csv-integer-total', column: 'value', expected: '42' }] }
       ] } }, { id: 'lab', parentId: 'department', kind: 'team', name: 'Research', budget }, { id: 'office', parentId: 'root', kind: 'office', name: 'Publication', budget, policy: { humanReview: 'nonapproval' } },
       agent('audit-author', 'lab', 'author'), agent('audit-reviewer', 'lab', 'reviewer'), agent('audit-publisher', 'office', 'author'), agent('audit-editor', 'office', 'reviewer')], links: [{ id: 'handoff', from: 'lab', to: 'office', kind: 'communicates' }] } })
-    const launched = await window.omnicog.society({ type: 'launchProgram', id: created.society.id, revision: 0, target: 'root', artifactText: 'value\\n20\\n22' })
+    const launched = await window.merocosm.society({ type: 'launchProgram', id: created.society.id, revision: 0, target: 'root', artifactText: 'value\\n20\\n22' })
     return { id: created.society.id, programId: launched.programs[0].id }
   })()`)
-  const fixtureRuling = await waitFor('the fixture workflow awaiting a human ruling', () => evaluate(`(async () => { const state = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(auditWorkflow.id)} });const run = state.executions.find(run => run.status === 'awaiting-adjudication');return run ? { id: run.id, head: run.head } : null })()`))
-  await evaluate(`window.omnicog.society({ type: 'rule', id: ${JSON.stringify(auditWorkflow.id)}, runId: ${JSON.stringify(fixtureRuling.id)}, head: ${JSON.stringify(fixtureRuling.head)}, operator: 'fixture-human', ruling: 'inconclusive', rationale: 'Recorded human ruling for the audit reader fixture.' })`)
+  const fixtureRuling = await waitFor('the fixture workflow awaiting a human ruling', () => evaluate(`(async () => { const state = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(auditWorkflow.id)} });const run = state.executions.find(run => run.status === 'awaiting-adjudication');return run ? { id: run.id, head: run.head } : null })()`))
+  await evaluate(`window.merocosm.society({ type: 'rule', id: ${JSON.stringify(auditWorkflow.id)}, runId: ${JSON.stringify(fixtureRuling.id)}, head: ${JSON.stringify(fixtureRuling.head)}, operator: 'fixture-human', ruling: 'inconclusive', rationale: 'Recorded human ruling for the audit reader fixture.' })`)
   try {
-    await waitFor('the completed journaled fixture workflow', () => evaluate(`(async () => { const state = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(auditWorkflow.id)} });if (state.programs[0]?.state === 'blocked') throw new Error(JSON.stringify({ programs: state.programs, executions: state.executions }));return state.programs[0]?.state === 'complete' })()`))
+    await waitFor('the completed journaled fixture workflow', () => evaluate(`(async () => { const state = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(auditWorkflow.id)} });if (state.programs[0]?.state === 'blocked') throw new Error(JSON.stringify({ programs: state.programs, executions: state.executions }));return state.programs[0]?.state === 'complete' })()`))
   } catch (cause) {
-    await writeFile(join(evidence, 'workflow-failure.json'), JSON.stringify(await evaluate(`(async () => { const state = await window.omnicog.society({ type: 'read', id: ${JSON.stringify(auditWorkflow.id)} });return { programs: state.programs, executions: state.executions } })()`), null, 2));throw cause
+    await writeFile(join(evidence, 'workflow-failure.json'), JSON.stringify(await evaluate(`(async () => { const state = await window.merocosm.society({ type: 'read', id: ${JSON.stringify(auditWorkflow.id)} });return { programs: state.programs, executions: state.executions } })()`), null, 2));throw cause
   }
   workflowAuditModelRequests = modelRequests - beforeAuditCalls;assert.equal(workflowAuditModelRequests, 4)
   await evaluate(`(() => { const button = document.querySelector('button[aria-controls="organization-advanced-controls"]');if (button?.getAttribute('aria-expanded') === 'true') button.click() })()`)
@@ -795,18 +795,18 @@ try {
   await waitFor('returning to the company workflow', () => evaluate(`!document.querySelector('[aria-label="Organization path"]') ||
     document.querySelector('[aria-label="Organization path"] [aria-current="location"]')?.textContent === 'Verified research handoff'`))
   assert.equal(await currentAuditMap(), hierarchyMap)
-  const nestedState = await evaluate(`window.omnicog.society({ type: 'read', id: ${JSON.stringify(auditWorkflow.id)} })`)
+  const nestedState = await evaluate(`window.merocosm.society({ type: 'read', id: ${JSON.stringify(auditWorkflow.id)} })`)
   assert.equal(nestedState.programs[0].composition.groups.length, 2)
   assert(nestedState.programs[0].groups.every(group => group.status === 'complete'))
   organizationCheck.nestedWorkflows = { groups: 2, decisions: nestedState.programs[0].steps.length, hierarchyNavigation: true, mapRetained: true, callsPerUnit: nestedState.programs[0].composition.units.map(unit => unit.callsPerUnit) }
   await writeFile(join(evidence, 'nested-workflow-hierarchy.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
   await evaluate(`[...document.querySelectorAll('button')].find(button => button.textContent === 'Export workflow audit').click()`)
-  const downloaded = await waitFor('the downloaded self-contained workflow audit', async () => { const files = (await readdir(downloads)).filter(file => file.endsWith('.omnicog-audit.json'));return files.length === 1 ? files[0] : null })
+  const downloaded = await waitFor('the downloaded self-contained workflow audit', async () => { const files = (await readdir(downloads)).filter(file => file.endsWith('.merocosm-audit.json'));return files.length === 1 ? files[0] : null })
   const auditText = await readFile(join(downloads, downloaded), 'utf8')
   const auditHash = await waitFor('the separately displayed audit content hash', () => evaluate(`document.querySelector('[aria-label="Workflow audit download"] code')?.textContent`))
   const auditReport = verifyInstitutionAudit(auditText, auditHash);assert.equal(auditReport.units.length, 2);assert(auditReport.units.every(unit => unit.status === 'complete' && unit.stepBinding === 'journal'));assert.equal(modelRequests, beforeExportCalls)
-  await writeFile(join(evidence, 'workflow.omnicog-audit.json'), auditText)
-  const packagedAuditReport = JSON.parse((await exec(executable, [mcpEntry, 'org', 'verify-workflow-bundle', '--bundle', join(downloads, downloaded), '--hash', auditHash], { env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', OMNICOG_DATA_DIR: join(root, 'offline-empty-profile') }, timeout: 20000 })).stdout)
+  await writeFile(join(evidence, 'workflow.merocosm-audit.json'), auditText)
+  const packagedAuditReport = JSON.parse((await exec(executable, [mcpEntry, 'org', 'verify-workflow-bundle', '--bundle', join(downloads, downloaded), '--hash', auditHash], { env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', MEROCOSM_DATA_DIR: join(root, 'offline-empty-profile') }, timeout: 20000 })).stdout)
   assert.equal(packagedAuditReport.externallyPinned, true);assert.equal(packagedAuditReport.units.length, 2)
   organizationCheck.workflowAudit = { downloaded: true, units: 2, fixtureModelCalls: workflowAuditModelRequests, exportModelCalls: modelRequests - beforeExportCalls, packagedOfflineVerifier: true, hash: auditHash }
   await evaluate(`document.querySelector('[aria-label="Workflow audit download"] details').open = true;document.querySelector('[aria-label="Workflow audit download"]').scrollIntoView({ block: 'center' })`)
@@ -822,7 +822,7 @@ try {
   await waitFor('the recorded human ruling and authorized handoff', () => evaluate(`(() => { const detail = document.querySelector('.audit-reader-detail');return detail?.textContent.includes('Recorded human ruling for the audit reader fixture.') && detail.querySelector('[aria-label="Authorized audit handoffs"]')?.textContent.includes('Research') })()`))
   await writeFile(join(evidence, 'audit-reader-handoff.png'), Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
   await evaluate(`document.querySelector('dialog[open] button[aria-label="Close dialog"]').click()`)
-  if (!noWebGL && process.env.OMNICOG_VERIFY_SCALE === '1') {
+  if (!noWebGL && process.env.MEROCOSM_VERIFY_SCALE === '1') {
     const beforeScaleCalls = modelRequests
     organizationCheck.sustainedScale = await verifyOrganizationScale({ evaluate, cdp, waitFor, evidence })
     assert(organizationCheck.sustainedScale.phases.filter(phase => phase.name.endsWith('metadata')).every(phase => phase.sceneBuilds === 0), 'Institutional metadata edits must retain the existing scene')
@@ -832,8 +832,8 @@ try {
   }
   const { makeAuditDocument } = await import('../build/tests/helpers/audit-document.js')
   const readerFixture = await makeAuditDocument()
-  const readerPath = join(root, 'reader-fixture.omnicog-audit.json');await writeFile(readerPath, readerFixture.text)
-  const corrupt = JSON.parse(readerFixture.text);corrupt.payload.workflow.sourceText = 'Changed source';const corruptPath = join(root, 'corrupt.omnicog-audit.json');await writeFile(corruptPath, JSON.stringify(corrupt))
+  const readerPath = join(root, 'reader-fixture.merocosm-audit.json');await writeFile(readerPath, readerFixture.text)
+  const corrupt = JSON.parse(readerFixture.text);corrupt.payload.workflow.sourceText = 'Changed source';const corruptPath = join(root, 'corrupt.merocosm-audit.json');await writeFile(corruptPath, JSON.stringify(corrupt))
   await evaluate(`document.querySelector('button[aria-label="Tools"]').click()`)
   await evaluate(`[...document.querySelectorAll('.workbench-tools button')].find(button => button.textContent.includes('Review an audit')).click()`)
   async function chooseAuditFile(path) {
@@ -881,7 +881,7 @@ try {
   await cdp('Input.insertText', { text: 'Updated through the completed agent editor.' })
   await evaluate(`document.querySelector('dialog[open] button.primary').click()`)
   swarmAgentEdit.completedEditor = await waitFor('saved completed-agent changes without model execution', () => evaluate(`(async () => {
-    const run = (await window.omnicog.snapshot()).runs.find(run => run.id === 'package-completed-editor')
+    const run = (await window.merocosm.snapshot()).runs.find(run => run.id === 'package-completed-editor')
     return run.definition.tasks[0].brief === 'Updated through the completed agent editor.' ? { status: run.status, reason: run.pauseReason, provider: run.definition.tasks[0].providerId, report: run.tasks[run.definition.tasks[0].id].output } : null
   })()`))
   assert.deepEqual(swarmAgentEdit.completedEditor, { status: 'paused', reason: 'user', provider: 'package-planner', report: 'Preserved packaged report.' })
@@ -917,9 +917,9 @@ try {
   })()`)
   const desktop = await waitFor('the daemon and saved run map', () => evaluate(`(async () => {
     const surface = document.querySelector('.agent-stage-surface')
-    if (!window.omnicog || !surface?.clientWidth || !surface.clientHeight ||
+    if (!window.merocosm || !surface?.clientWidth || !surface.clientHeight ||
       (surface.dataset.renderer === '3D' && !surface.querySelector('canvas'))) return null
-    const { runs } = await window.omnicog.snapshot()
+    const { runs } = await window.merocosm.snapshot()
     const run = runs.find(entry => entry.id === 'package-completed-editor')
     return run && { title: run.definition.name, status: run.status,
       renderer: surface.dataset.renderer, nodeIntegration: typeof window.require !== 'undefined' }
@@ -947,9 +947,9 @@ try {
     return true
   })()`))
   await waitFor('the optional Browser panel', () => evaluate(`Boolean(document.querySelector('input[aria-label="Browser address"]'))`))
-  await evaluate(`window.omnicog.browser({ type: 'navigate', url: ${JSON.stringify(url)} })`)
+  await evaluate(`window.merocosm.browser({ type: 'navigate', url: ${JSON.stringify(url)} })`)
   await waitFor('the native Browser tab response', () => evaluate(`(async () => {
-    const state = await window.omnicog.browser()
+    const state = await window.merocosm.browser()
     return state.tabs.some(tab => tab.title === ${JSON.stringify(fixtureTitle)} && tab.url === ${JSON.stringify(url)} && !tab.loading)
   })()`))
   assert.ok(requests >= 1)
@@ -957,13 +957,13 @@ try {
   const { data: screenshot } = await cdp('Page.captureScreenshot', { format: 'png' })
   await writeFile(join(evidence, 'workbench.png'), Buffer.from(screenshot, 'base64'))
 
-  client = new Client({ name: 'omnicog-package-check', version: '1.0.0' })
+  client = new Client({ name: 'merocosm-package-check', version: '1.0.0' })
   const transport = new StdioClientTransport({ command: executable, args: [mcpEntry, 'mcp'],
-    env: { ELECTRON_RUN_AS_NODE: '1', OMNICOG_DATA_DIR: directory } })
+    env: { ELECTRON_RUN_AS_NODE: '1', MEROCOSM_DATA_DIR: directory } })
   await client.connect(transport, { timeout: 20_000 })
   const shared = await client.callTool({ name: 'observe_swarm', arguments: { id: 'sample' } })
   assert.equal(shared.structuredContent?.id, 'sample')
-  const view = await client.readResource({ uri: 'ui://omnicog/swarm.html' })
+  const view = await client.readResource({ uri: 'ui://merocosm/swarm.html' })
   assert.ok(view.contents[0]?.text?.includes('<html'))
   const journal = await readFile(new URL('../research/experiments/verified-memory/followup.jsonl', import.meta.url), 'utf8')
   const archive = join(root, 'institution.jsonl')
@@ -972,7 +972,7 @@ try {
   await writeFile(archive, journal)
   await writeFile(grant, JSON.stringify({ version: 1, runs: [{ id: runId, head, archive }] }))
   await client.close()
-  client = new Client({ name: 'omnicog-institution-package-check', version: '1.0.0' })
+  client = new Client({ name: 'merocosm-institution-package-check', version: '1.0.0' })
   await client.connect(new StdioClientTransport({ command: executable, args: [mcpEntry, 'org', 'mcp', '--manifest', grant],
     env: { ELECTRON_RUN_AS_NODE: '1' } }), { timeout: 20_000 })
   const institutionalRead = await client.callTool({ name: 'inspect_institutional_run', arguments: { id: runId, head } })
@@ -1120,7 +1120,7 @@ try {
   fixture.closeAllConnections()
   fixture.close()
   await writeFile(join(evidence, 'electron.log'), log)
-  if (evolutionOnly && process.env.OMNICOG_KEEP_EVOLUTION_PROFILE === '1') console.log('Retained evolution profile at ' + root)
-  else if (studioRecheck || studioOnly && process.env.OMNICOG_KEEP_STUDIO_PROFILE === '1') console.log('Retained studio profile at ' + root)
+  if (evolutionOnly && process.env.MEROCOSM_KEEP_EVOLUTION_PROFILE === '1') console.log('Retained evolution profile at ' + root)
+  else if (studioRecheck || studioOnly && process.env.MEROCOSM_KEEP_STUDIO_PROFILE === '1') console.log('Retained studio profile at ' + root)
   else await rm(root, { recursive: true, force: true })
 }

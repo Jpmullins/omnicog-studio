@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
 import type { AssistantCommand, AssistantResult } from '../shared/assistant.js'
 import type { CollectiveAttempt, CollectiveAuthoringJob, CollectiveProjectReference, CollectiveWorldComparison } from '../shared/collective-authoring.js'
-import type { Json } from "@omnicog/core/sdk/collective"
+import type { Json } from "@merocosm/core/sdk/collective"
 
 function exportPackage(name: string, source: unknown) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(source, null, 2) + '\n'], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = name + '.omnicog-collective.json'
+  link.download = name + '.merocosm-collective.json'
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

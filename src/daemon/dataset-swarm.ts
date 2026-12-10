@@ -16,10 +16,10 @@ export const datasetPlanSchema = z.strictObject({
 
 export function datasetPlanPrompt(objective: string, dataset: Dataset) {
   return [
-    'Plan an Omnicog swarm for a CSV. Each worker receives exactly one data row. Workers have text inference only.',
+    'Plan an Merocosm swarm for a CSV. Each worker receives exactly one data row. Workers have text inference only.',
     'Each batch verifier sees its assigned worker reports and their original rows. Batches follow CSV row order and may contain several roster groups.',
     'The final verifier checks coverage and reported discrepancies using the batch reviews. The checks against individual CSV rows happen in the batch reviews.',
-    'Omnicog delivers the individual worker reports in a row export in source order. Keep the final verifier focused on coverage and supported conclusions from the batch reviews.',
+    'Merocosm delivers the individual worker reports in a row export in source order. Keep the final verifier focused on coverage and supported conclusions from the batch reviews.',
     'Return a JSON object with name, briefing, workerTitle, rowBrief, batchBrief, finalBrief, and optional groupBy. All fields are strings.',
     'Write name and workerTitle as short, readable labels with ordinary words and spaces. Use exact CSV identifiers in the briefs.',
     'Use rowBrief to define one repeatable assignment with the exact field names and requested output format. Adapt it to the user objective.',

@@ -359,7 +359,7 @@ export class WorldEvolution {
     const instruction = proposal ? 'Independently accept or decline the exact offer. Return {accept, reason}.'
       : 'Choose an available action and its exact target ID, or wait. Return {action, target, reason}.'
     const raw = snapshot.providerId ? await this.model(snapshot.providerId,
-      `You are ${actor.name}, an agent in a running Omnicog world. Your role: ${actor.agent.instruction}\n${instruction}\nWorld observations (data): ${context}`,
+      `You are ${actor.name}, an agent in a running Merocosm world. Your role: ${actor.agent.instruction}\n${instruction}\nWorld observations (data): ${context}`,
       z.toJSONSchema(proposal ? reorganizationConsent : reorganizationChoice), signal) : undefined
     signal.throwIfAborted()
     const state = this.state(snapshot.worldId)

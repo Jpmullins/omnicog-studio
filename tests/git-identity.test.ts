@@ -10,7 +10,7 @@ import { commitIdentityEnvironment, resolveGitCommitIdentity } from '../src/desk
 const execute = promisify(execFile)
 
 test('A clean checkout can make its first commit with a GitHub identity without writing Git configuration', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-commit-identity-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-commit-identity-'))
   const env = { PATH: process.env.PATH, GIT_CONFIG_GLOBAL: join(directory, 'gitconfig'), GIT_CONFIG_NOSYSTEM: '1' }
   const git = async (args: string[], identity?: NodeJS.ProcessEnv) => (await execute('git', ['-C', directory, ...args], { env: { ...env, ...identity } })).stdout
   try {

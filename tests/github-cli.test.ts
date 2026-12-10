@@ -8,7 +8,7 @@ import { authorizeCli } from '../src/desktop/github-cli.js'
 const authorizedToken = 'fixture_managed_github_token_123'
 
 test('Built-in GitHub sign-in presents a trusted device code and reads the approved token from a private profile', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'omnicog-github-sign-in-'))
+  const root = await mkdtemp(join(tmpdir(), 'merocosm-github-sign-in-'))
   const binary = join(root, 'gh')
   try {
     await writeFile(binary, `#!${process.execPath}
@@ -37,7 +37,7 @@ if (args[1] === 'login') {
 })
 
 test('GitHub sign-in rejects an unexpected device URL and removes canceled profiles', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'omnicog-github-cancel-'))
+  const root = await mkdtemp(join(tmpdir(), 'merocosm-github-cancel-'))
   const binary = join(root, 'gh')
   try {
     const contents = (url: string, pending: boolean) => `#!${process.execPath}

@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { LineSegments, Matrix4, Scene } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
+import { lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
 import { createRainGarden } from '../src/shared/survey-campus.js'
-import { advanceRainAmount, makeCampusRain } from "@omnicog/worlds/ui/luma-campus-rain"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { advanceRainAmount, makeCampusRain } from "@merocosm/worlds/ui/luma-campus-rain"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 test('Weather moves one particle batch and keeps overcast lighting with motion reduced', () => {
   const scene = new Scene()

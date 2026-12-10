@@ -62,7 +62,7 @@ export async function verifyGeneratedAssetEditor({ evaluate,cdp,waitFor,evidence
   await evaluate(`${form}.requestSubmit()`)
   const id = await waitFor('Signal Garden opens with a generated object',()=>evaluate(
     `${readMap}.generatedWorld?.count===8 && ${worldPicker}?.selectedOptions[0]?.textContent==='Signal Garden' && ${worldPicker}.value`))
-  const read = `window.omnicog.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
+  const read = `window.merocosm.society({type:'read',id:${JSON.stringify(id)}}).then(result=>result.society)`
   const original = (await evaluate(read)).nodes[0].appearance.sites[0].generated.find(item=>item.id==='commission-0')
   assert.ok(original.artifact && original.motionInputs)
   await openKit()

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { canonicalJson } from "@omnicog/core/sdk/canonical-json"
+import { canonicalJson } from "@merocosm/core/sdk/canonical-json"
 
 const hash = data => createHash('sha256').update(data).digest('hex')
 const wireDigest = value => hash(JSON.stringify(value))
@@ -53,7 +53,7 @@ function worldJournal(episode, events, definitionDigest) {
     assert.equal(event.episodeId, episode.id)
     assert.equal(event.sequence, index + 1)
     assert.equal(event.previous, previous)
-    previous = wireDigest(['omnicog.world.event.v1', event.version, event.worldId, event.episodeId,
+    previous = wireDigest(['merocosm.world.event.v1', event.version, event.worldId, event.episodeId,
       event.sequence, event.atMs, event.previous, event.transition])
     assert.equal(event.hash, previous)
     if (event.transition.kind === 'frameCommitted') {
@@ -314,7 +314,7 @@ if (process.argv[3]) {
         recipes[n].includes('fn expect(') && extension.source.code.includes('\n' + recipes[n] + '\n')),
       'The replay oracle must contain the complete model response produced before evaluator authoring.')
     }
-    const resultIndex = prompts.findLastIndex(prompt => prompt.startsWith('Recompute the expected outputs for these fixed OmniCog world replays'))
+    const resultIndex = prompts.findLastIndex(prompt => prompt.startsWith('Recompute the expected outputs for these fixed Merocosm world replays'))
     if (resultIndex !== -1) {
       assert.ok(resultIndex < index, 'Replay expectations must precede evaluator authoring.')
       const expected = JSON.parse(trace[resultIndex].response.choices[0].message.content)[comparison.world]

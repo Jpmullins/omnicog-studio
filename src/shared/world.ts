@@ -4,8 +4,8 @@ import type { SocietyNode, SocietyExecution, institutionPolicy } from './society
 import type { Usage } from "../kernel/spec.js"
 import type { WorldCommission } from './world-work.js'
 
-import { designBrief } from "@omnicog/worlds/shared/generated-design"
-import { generatedScene } from "@omnicog/worlds/shared/generated-scene"
+import { designBrief } from "@merocosm/worlds/shared/generated-design"
+import { generatedScene } from "@merocosm/worlds/shared/generated-scene"
 import { worldSceneBlueprint } from './world-scene-file.js'
 
 export const worldProject = z.strictObject({

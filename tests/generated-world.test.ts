@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Matrix4 } from 'three'
-import { generatedDesign,generatedDistrictObjects,generatedObject,generateObjectFromBrief } from "@omnicog/worlds/shared/generated-design"
-import { realizeGeneratedScene } from "@omnicog/worlds/shared/generated-scene"
+import { generatedDesign,generatedDistrictObjects,generatedObject,generateObjectFromBrief } from "@merocosm/worlds/shared/generated-design"
+import { realizeGeneratedScene } from "@merocosm/worlds/shared/generated-scene"
 import { applySocietyOperations,initialSociety,societyOperation,societySchema } from '../src/shared/society.js'
-import { generatedSiteGeometryKey,makeGeneratedAssetFigure,makeGeneratedWorldModels } from "@omnicog/worlds/ui/generated-world-models"
-import { changePartShape,fitAssetBounds,removeGeneratedJoint } from "@omnicog/worlds/ui/generated-asset-design"
-import { chartValues,worldArtifact } from "@omnicog/worlds/shared/world-artifact"
-import { readWorldObject,writeWorldArtifact,writeWorldObject } from "@omnicog/worlds/shared/world-object-file"
+import { generatedSiteGeometryKey,makeGeneratedAssetFigure,makeGeneratedWorldModels } from "@merocosm/worlds/ui/generated-world-models"
+import { changePartShape,fitAssetBounds,removeGeneratedJoint } from "@merocosm/worlds/ui/generated-asset-design"
+import { chartValues,worldArtifact } from "@merocosm/worlds/shared/world-artifact"
+import { readWorldObject,writeWorldArtifact,writeWorldObject } from "@merocosm/worlds/shared/world-object-file"
 
 test('A brief changes scene layout and generates distinctive built-in geometry and an editable artifact', () => {
   const court = generatedDistrictObjects('A celadon garden court')
@@ -84,7 +84,7 @@ test('An artifact input edit persists as a bounded field update and feeds its li
   const world = applySocietyOperations(initialSociety('Market','market-test'),[{
     type:'designOutdoorObject',target:'community',floor:0,object,
   }])
-  const patch = (changes:Parameters<typeof import("@omnicog/worlds/shared/world-artifact").applyArtifactInputs>[1]) =>
+  const patch = (changes:Parameters<typeof import("@merocosm/worlds/shared/world-artifact").applyArtifactInputs>[1]) =>
     applySocietyOperations(world,[{type:'setWorldArtifactInputs',target:'community',floor:0,objectId:object.id,changes}])
   const saved = patch([{id:'rate',value:1.5},{id:'shift',value:'evening'},{id:'note',value:'Reset after the market closes.'}])
   const reopened = societySchema.parse(JSON.parse(JSON.stringify(saved)))
@@ -185,9 +185,9 @@ test('World files recreate the saved panel or the complete animated object at a 
   assert.equal(panel.design.name,'Celadon information stand')
   assert.equal(panel.design.joints?.length,0)
   assert.throws(()=>readWorldObject(file.replace('"rate": "rate"','"rate": "unknown"')), /Bind moving geometry/)
-  assert.throws(()=>readWorldObject(file.replace('world-object.v1','world-object.v2')), /Omnicog world artifact/)
-  assert.throws(()=>readWorldObject('{oops'), /readable Omnicog JSON/)
-  assert.throws(()=>readWorldObject(JSON.stringify({ format:'omnicog.world-object.v1',object:{ ...assembly,x:1 } })),/unrecognized key/i)
+  assert.throws(()=>readWorldObject(file.replace('world-object.v1','world-object.v2')), /Merocosm world artifact/)
+  assert.throws(()=>readWorldObject('{oops'), /readable Merocosm JSON/)
+  assert.throws(()=>readWorldObject(JSON.stringify({ format:'merocosm.world-object.v1',object:{ ...assembly,x:1 } })),/unrecognized key/i)
 })
 
 test('Custom turned profiles and extruded outlines render within their declared footprint and survive export', () => {

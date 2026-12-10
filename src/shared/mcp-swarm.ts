@@ -4,9 +4,9 @@ import type { RunStatus } from './protocol.js'
 import { swarmTeamSizeSchema, swarmTopologySchema } from './topology.js'
 import type { Workspace } from './workspace.js'
 
-export const swarmAppUri = 'ui://omnicog/swarm.html'
+export const swarmAppUri = 'ui://merocosm/swarm.html'
 export const swarmAppRefresh = 'refresh_swarm_view'
-export const swarmAppData = 'omnicog/swarm-view'
+export const swarmAppData = 'merocosm/swarm-view'
 export const swarmRunId = z.union([z.uuid(), z.literal('sample')])
 export const swarmViewGrant = z.strictObject({
   runId: swarmRunId.optional(),

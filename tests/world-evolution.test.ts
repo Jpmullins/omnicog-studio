@@ -113,7 +113,7 @@ test('A changed law cancels an in-flight decision and rejects stale edits', asyn
 })
 
 test('A persisted monitor resumes on restart and opens one task per threshold crossing', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'omnicog-evolution-'))
+  const dir = await mkdtemp(join(tmpdir(), 'merocosm-evolution-'))
   const path = join(dir, 'world.sqlite')
   let f = fixture(path)
   try {

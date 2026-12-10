@@ -60,7 +60,7 @@ async function captureVisibleView(window: BrowserWindow, view: WebContentsView):
   const contents = window.webContents
   const frame = contents.mainFrame
   const session = contents.session
-  const source = { id: window.getMediaSourceId(), name: 'Omnicog', thumbnail: nativeImage.createEmpty(), display_id: '' }
+  const source = { id: window.getMediaSourceId(), name: 'Merocosm', thumbnail: nativeImage.createEmpty(), display_id: '' }
   let granted = false
   session.setDisplayMediaRequestHandler((request, respond) => {
     if (granted || request.frame !== frame || !request.userGesture || !request.videoRequested || request.audioRequested ||

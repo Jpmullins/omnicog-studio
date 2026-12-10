@@ -167,7 +167,7 @@ export function Repositories({ desktop, reviewInSwarm, useIssueInSwarm, useRepos
         <button className="quiet" onClick={() => void action({ type: 'githubCancel' })}>Cancel sign-in</button>
       </div>}
       {github?.userCode && <div className="repo-area">
-        <p>Enter <strong className="device-code">{github.userCode}</strong> on the GitHub sign-in page{github.pending === 'sign-in' ? ' to authorize GitHub CLI for Omnicog.' : '.'}</p>
+        <p>Enter <strong className="device-code">{github.userCode}</strong> on the GitHub sign-in page{github.pending === 'sign-in' ? ' to authorize GitHub CLI for Merocosm.' : '.'}</p>
         <div className="repo-actions">
           <button className="quiet" onClick={() => void action({ type: 'githubCopyCode' })}><Copy size={15} /> Copy code</button>
           {github.verificationUri && <button className="quiet" onClick={() => void action({ type: 'githubOpen', url: github.verificationUri! })}><ExternalLink size={15} /> Open GitHub sign-in</button>}

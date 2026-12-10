@@ -10,9 +10,9 @@ import { setTimeout } from 'node:timers/promises'
 import { promisify } from 'node:util'
 import { serve } from '../build/src/daemon/server.js'
 import { call } from '../build/src/daemon/transport.js'
-import { CollectiveRuntime } from "@omnicog/core/sdk/collective"
-import { CollectivePackageRunner, collectivePackageDigest, extractPackageExtension, validateEvaluatorRevision, verifyRevisionReplayOracles } from "@omnicog/core/sdk/collective-package"
-import { portableReplayExecutor } from "@omnicog/core/sdk/extension-executor"
+import { CollectiveRuntime } from "@merocosm/core/sdk/collective"
+import { CollectivePackageRunner, collectivePackageDigest, extractPackageExtension, validateEvaluatorRevision, verifyRevisionReplayOracles } from "@merocosm/core/sdk/collective-package"
+import { portableReplayExecutor } from "@merocosm/core/sdk/extension-executor"
 
 const exec = promisify(execFile)
 
@@ -69,7 +69,7 @@ function worldFixture(start, capacity, moves, end, id) {
 }
 
 function portableFixtureReply(prompt, buildAttempts, revision) {
-  if (prompt.startsWith('Author a runnable OmniCog collective')) return {
+  if (prompt.startsWith('Author a runnable Merocosm collective')) return {
     id: 'shade-compiler-fixture', title: 'Shading compiler fixture', actors: [{ id: 'sol' }], collectives: [],
     useDeployment: true, useWorlds: true, institution: { records: { reading: null } },
     nodes: [{ id: 'readings', dependencies: [], action: { kind: 'input' } },
@@ -79,14 +79,14 @@ function portableFixtureReply(prompt, buildAttempts, revision) {
       { id: 'result', dependencies: ['median'], action: { kind: 'collect' } }],
     output: 'result',
   }
-  if (prompt.startsWith('Draft the OmniCog execution fixture')) return {
+  if (prompt.startsWith('Draft the Merocosm execution fixture')) return {
     work: { median: { effects: [{ kind: 'setRecord', record: 'reading', value: 4 }], output: 4 } },
     signals: {}, expect: { status: 'completed', output: 4 },
   }
-  if (prompt.startsWith('Declare the OmniCog roles')) return {
+  if (prompt.startsWith('Declare the Merocosm roles')) return {
     actorRoles: { sol: ['steward'] }, roles: [{ id: 'steward', initialMembers: ['sol'] }],
   }
-  if (prompt.startsWith('Author the OmniCog deployment')) return {
+  if (prompt.startsWith('Author the Merocosm deployment')) return {
     deployment: {}, fixture: { workers: [{ actor: 'sol', participant: 'sol' }] },
   }
   if (prompt.startsWith('Resolve the output binding for this failed native fixture.')) {
@@ -111,7 +111,7 @@ function portableFixtureReply(prompt, buildAttempts, revision) {
       feedback: [], seats: [{ id: 'yard', members: { kind: 'role', role: 'steward' } }],
     }] }
   }
-  if (prompt.startsWith('Draft runnable OmniCog world fixtures')) return { 'shade-yard': [
+  if (prompt.startsWith('Draft runnable Merocosm world fixtures')) return { 'shade-yard': [
     worldFixture(1, 6, 2, revision ? 2 : 3, 'normal'), worldFixture(4, 9, 12, 9, 'capped'),
   ] }
   if (prompt.startsWith('Write a Rust replay oracle')) {
@@ -188,9 +188,9 @@ fn advance(view: &WorldEvaluation, state: &Value, moves: &[WorldMove]) -> Option
 
 async function checkExport(directory, source, digest) {
   const token = randomUUID()
-  const server = spawn(process.env.OMNICOG_RUNTIME_BIN ?? './platform/target/debug/omnicog-runtime',
+  const server = spawn(process.env.MEROCOSM_RUNTIME_BIN ?? './platform/target/debug/merocosm-runtime',
     ['--database', join(directory, 'package-import.sqlite'), '--listen', '127.0.0.1:0'],
-    { env: { ...process.env, OMNICOG_RUNTIME_TOKEN: token }, stdio: ['ignore', 'pipe', 'inherit'] })
+    { env: { ...process.env, MEROCOSM_RUNTIME_TOKEN: token }, stdio: ['ignore', 'pipe', 'inherit'] })
   const exited = once(server, 'exit')
   const output = createInterface({ input: server.stdout })
   try {
@@ -198,10 +198,10 @@ async function checkExport(directory, source, digest) {
       exited.then(([code]) => { throw new Error('The import runtime exited with code ' + code) })])
     const url = 'http://' + address
     const runtime = new CollectiveRuntime(url, token)
-    const file = join(directory, 'repair.omnicog-collective.json')
+    const file = join(directory, 'repair.merocosm-collective.json')
     await writeFile(file, JSON.stringify(source))
     const cli = ['build/src/daemon/cli.js', 'runtime']
-    const env = { ...process.env, OMNICOG_RUNTIME_TOKEN: token, OMNICOG_RUNTIME_URL: url }
+    const env = { ...process.env, MEROCOSM_RUNTIME_TOKEN: token, MEROCOSM_RUNTIME_URL: url }
     const command = async (...args) => JSON.parse((await exec(process.execPath, [...cli, ...args], { env })).stdout)
     assert.deepEqual(await command('validate-package', file), { digest })
     await assert.rejects(runtime.manifest(digest), { status: 404 })
@@ -343,8 +343,8 @@ function design() {
 }
 
 export async function checkCollectiveAuthoring({ directory, runtime, origin, token }) {
-  const liveModel = process.env.OMNICOG_AUTHORING_MODEL
-  const liveModelUrl = process.env.OMNICOG_AUTHORING_MODEL_URL
+  const liveModel = process.env.MEROCOSM_AUTHORING_MODEL
+  const liveModelUrl = process.env.MEROCOSM_AUTHORING_MODEL_URL
   assert.equal(Boolean(liveModel), Boolean(liveModelUrl), 'Set both live authoring model settings.')
   let authorCalls = 0, workerCalls = 0
   let version = 1, previousId, institutional = false, institutionalCalls = 0, institutionalGraphs = 0, draftRepairs = 0
@@ -367,7 +367,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
           return
         }
         answer = portableFixtureReply(prompt, buildAttempts, revision)
-      } else if (prompt.startsWith('Declare the OmniCog roles')) {
+      } else if (prompt.startsWith('Declare the Merocosm roles')) {
         const { deployment: { roles, appointments }, fixture: { members } } = deploymentDesign()
         const actorRoles = Object.fromEntries(roles.flatMap(role => role.actors.map(actor => [actor, [role.id]])))
         answer = { actorRoles, roles: roles.map(({ id }) => ({ id,
@@ -376,7 +376,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
         })) }
         if (roleDrafts++ === 0) actorRoles.reviewer = ['unknown-role']
         else assert.match(prompt, /Declare the role unknown-role assigned to actor reviewer/)
-      } else if (prompt.startsWith('Correct the role change for this single OmniCog appointment.')) {
+      } else if (prompt.startsWith('Correct the role change for this single Merocosm appointment.')) {
         roleChangeRepairs++
         const details = JSON.parse(prompt.split('\n').at(-1))
         assert.equal(details.policy, 'grant-review')
@@ -384,7 +384,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
         assert.deepEqual(details.after, ['applicant', 'reviewer'])
         assert.deepEqual(details.expected, ['reviewer'])
         answer = { addRoles: ['reviewer'], removeRoles: ['applicant'] }
-      } else if (prompt.startsWith('Author the OmniCog deployment')) {
+      } else if (prompt.startsWith('Author the Merocosm deployment')) {
         const { deployment: { roles, appointments, ...policies }, fixture: { workers, relationships, expectedRoles } } = deploymentDesign()
         policies.appointments = appointments.map(({ addRoles: _add, removeRoles: _remove, ...appointment }) => appointment)
         answer = { deployment: policies, fixture: { workers, relationships, expectedRoles } }
@@ -412,13 +412,13 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
         } else {
           assert.match(prompt, /candidate selector excludes fixture nominee lin/)
         }
-      } else if (prompt.startsWith('Author a runnable OmniCog collective.') || prompt.startsWith('Repair this OmniCog graph draft')) {
+      } else if (prompt.startsWith('Author a runnable Merocosm collective.') || prompt.startsWith('Repair this Merocosm graph draft')) {
         authorCalls++
         if (institutional) {
           institutionalGraphs++
           const { deployment: _deployment, fixture: _fixture, ...graph } = deploymentDesign()
           answer = { ...graph, useDeployment: true }
-          if (prompt.startsWith('Repair this OmniCog graph draft')) {
+          if (prompt.startsWith('Repair this Merocosm graph draft')) {
             assert.match(JSON.parse(prompt.split('\n').at(-1)).feedback, /Unrecognized key: "scope"/)
             draftRepairs++
           } else if (!draftRepairs) {
@@ -433,7 +433,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
             answer.nodes.at(-1).action.instruction = 'Return the invocation input and acknowledge approval.'
           }
         }
-      } else if (prompt.startsWith('Draft the OmniCog execution fixture')) {
+      } else if (prompt.startsWith('Draft the Merocosm execution fixture')) {
         const { fixture: { input, work, signals, expect } } = institutional ? deploymentDesign() : design()
         const properties = call.response_format.json_schema.schema.properties
         answer = { ...(Object.hasOwn(properties, 'input') && { input }), work: Object.fromEntries(work.map(({ node, value }) => [node, value])),
@@ -452,12 +452,12 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
             answer.work.record = { output: { accepted: true } }
           }
         }
-      } else if (prompt.startsWith('Correct the output of this ordinary OmniCog worker.')) {
+      } else if (prompt.startsWith('Correct the output of this ordinary Merocosm worker.')) {
         fixtureCorrections++
         const schema = call.response_format.json_schema.schema.properties.value
         assert.deepEqual(schema.properties, { accepted: { type: 'boolean' } })
         answer = { value: { accepted: true } }
-      } else if (prompt.startsWith('Execute the assigned OmniCog task.')) {
+      } else if (prompt.startsWith('Execute the assigned Merocosm task.')) {
         workerCalls++
         const data = JSON.parse(prompt.split('\n').at(-1))
         if (institutional && prompt.includes('Nominate the participant')) {
@@ -495,14 +495,14 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
   })
   provider.listen(0, '127.0.0.1')
   await once(provider, 'listening')
-  const saved = { url: process.env.OMNICOG_RUNTIME_URL, token: process.env.OMNICOG_RUNTIME_TOKEN }
-  Object.assign(process.env, { OMNICOG_RUNTIME_URL: origin, OMNICOG_RUNTIME_TOKEN: token })
+  const saved = { url: process.env.MEROCOSM_RUNTIME_URL, token: process.env.MEROCOSM_RUNTIME_TOKEN }
+  Object.assign(process.env, { MEROCOSM_RUNTIME_URL: origin, MEROCOSM_RUNTIME_TOKEN: token })
   let app
-  const portableEvidence = process.env.OMNICOG_AUTHORING_PORTABLE_EVIDENCE
-  const revisionEvidence = process.env.OMNICOG_AUTHORING_REVISION_EVIDENCE
-  const generateRevisionFixtures = process.env.OMNICOG_AUTHORING_GENERATE_REVISION_FIXTURES === '1'
-  if (revisionEvidence && !portableEvidence) throw new Error('Set OMNICOG_AUTHORING_PORTABLE_EVIDENCE for the revision base evidence.')
-  const testCompiler = process.env.OMNICOG_TEST_ASSISTANT_COMPILER === '1'
+  const portableEvidence = process.env.MEROCOSM_AUTHORING_PORTABLE_EVIDENCE
+  const revisionEvidence = process.env.MEROCOSM_AUTHORING_REVISION_EVIDENCE
+  const generateRevisionFixtures = process.env.MEROCOSM_AUTHORING_GENERATE_REVISION_FIXTURES === '1'
+  if (revisionEvidence && !portableEvidence) throw new Error('Set MEROCOSM_AUTHORING_PORTABLE_EVIDENCE for the revision base evidence.')
+  const testCompiler = process.env.MEROCOSM_TEST_ASSISTANT_COMPILER === '1'
   const readCommand = command => call('/assistant', command, app.socketPath, liveModel ? 125_000 : 10_000).catch(error => {
     throw new Error(command.type + ': ' + error.message, { cause: error })
   })
@@ -662,8 +662,8 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
       const providerId = 'live-authoring-model'
       app.store.saveProvider({ id: providerId, name: 'Live authoring model', kind: 'compatible', model: liveModel, baseUrl: liveModelUrl })
     }
-    const deploymentEvidence = process.env.OMNICOG_AUTHORING_DEPLOYMENT_EVIDENCE
-    const matchingEvidence = process.env.OMNICOG_AUTHORING_EVIDENCE
+    const deploymentEvidence = process.env.MEROCOSM_AUTHORING_DEPLOYMENT_EVIDENCE
+    const matchingEvidence = process.env.MEROCOSM_AUTHORING_EVIDENCE
     if (liveModel && ((!deploymentEvidence && !portableEvidence) || matchingEvidence)) {
       const providerId = 'live-authoring-model'
       const { session } = await request({ type: 'create' })
@@ -719,7 +719,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
         ...(compilerFixture ? {} : { fixtures: { 'shade-yard': [worldFixture(1, 6, 2, 3, 'normal'), worldFixture(4, 9, 12, 9, 'capped')] } }),
         } },
         text: [
-          'Author and save a deployable OmniCog collective with a custom Rust mechanism and Rust world evaluator for a rooftop shading cooperative.',
+          'Author and save a deployable Merocosm collective with a custom Rust mechanism and Rust world evaluator for a rooftop shading cooperative.',
           'Each invocation receives an odd nonempty list of integer field readings. The custom mechanism takes the median, writes it to a scoped institutional record called reading, and returns that integer as the workflow output.',
           'Its initial reading is null. The fixture readings are [2,8,4] and the expected output is 4. One member Sol has the steward role and runs the mechanism. The invocation graph passes input directly to the Rust mechanism, which is the final output. It needs no model workers or additional rules.',
           'Use only steward membership with a worker grant. The environment brief is separate. Include a mechanism that writes the median to the reading record and returns it directly.',
@@ -760,7 +760,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
       await writeFile(exported, JSON.stringify(source))
       const cli = async () => JSON.parse((await exec(process.execPath, ['build/src/daemon/cli.js', 'runtime',
         'evaluate-package-worlds', exported, 'shade-export', 'shade-yard'], { env: { ...process.env,
-        OMNICOG_RUNTIME_TOKEN: token, OMNICOG_RUNTIME_URL: origin } })).stdout)
+        MEROCOSM_RUNTIME_TOKEN: token, MEROCOSM_RUNTIME_URL: origin } })).stdout)
       const portableReceipts = await cli()
       assert.deepEqual(await cli(), portableReceipts)
       assert.deepEqual(portableReceipts.map(receipt => [receipt.fixture, receipt.implementationDigest]),
@@ -771,7 +771,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
       assert.equal(run.institution.records.reading.value, 4)
       const binding = Object.values(source.manifest.graph.nodes).find(node => node.action.kind === 'applyMechanism').action.mechanism
       assert.equal(source.extensions[binding.implementationDigest].source.language, 'rust')
-      const worker = resolve(process.env.OMNICOG_EXTENSION_WORKER)
+      const worker = resolve(process.env.MEROCOSM_EXTENSION_WORKER)
       const attemptId = randomUUID()
       await request({ type: 'startCollective', id, projectId, attemptId, mode: 'live', providerId, input: [100, 3, 7, 11, 1] })
       const live = await waitFor(id, attemptId, 'completed', 60_000)
@@ -791,7 +791,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
       await writeFile(config, JSON.stringify({ runtimeUrl: origin, capability: published.capability,
         implementationDigest: published.implementationDigest, kind: 'world', module }))
       const grant = await runtime.grant(published.evaluatorDigest, published.actor, undefined, published.implementationDigest)
-      const evaluate = () => exec(worker, ['once', config], { env: { OMNICOG_WORKER_TOKEN: grant.token }, timeout: 15_000 })
+      const evaluate = () => exec(worker, ['once', config], { env: { MEROCOSM_WORKER_TOKEN: grant.token }, timeout: 15_000 })
       await runtime.openWorld(worldId, { id: 'base', seed: '31'.repeat(32), scenario: { start: 3, capacity: 7 } })
       await evaluate()
       const initial = await runtime.worldCheckpoint(worldId, 'base', 0)
@@ -932,7 +932,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
         await writeFile(config, JSON.stringify({ runtimeUrl: origin, capability: revisedBinding.capability,
           implementationDigest: revisedBinding.implementationDigest, kind: 'world', module }))
         const revisedGrant = await runtime.grant(revisedBinding.evaluatorDigest, revisedBinding.actor, undefined, revisedBinding.implementationDigest)
-        const evaluateRevised = () => exec(worker, ['once', config], { env: { OMNICOG_WORKER_TOKEN: revisedGrant.token }, timeout: 15_000 })
+        const evaluateRevised = () => exec(worker, ['once', config], { env: { MEROCOSM_WORKER_TOKEN: revisedGrant.token }, timeout: 15_000 })
         await runtime.openWorld(revisedWorld, { id: 'replay', seed: base.seed, scenario: base.scenario })
         await evaluateRevised()
         const revisedInvitation = randomUUID(), revisedCredential = randomUUID()
@@ -968,7 +968,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
       const projectAnswer = await request({ type: 'send', id: projectSession.id, requestId: randomUUID(), providerId,
         collectiveFixtureInput: fixedInput,
         text: [
-          'Author a runnable OmniCog collective package I can export and deploy for a neighborhood tool library.',
+          'Author a runnable Merocosm collective package I can export and deploy for a neighborhood tool library.',
           'Quinn is the intake member. River starts as an applicant. A scoped intake mechanism reads an application, marks a run record named vetted as true, and nominates the same participant with the exact expectedRevision from the application. Its decision is the source of a native appointment that changes an applicant into a maintainer.',
           'Only the appointed maintainer can claim the job that files clearance. The receipt from that job is {"clearance":"granted"}. Expose a typed notices channel for maintainers. Quinn has only the intake role.',
           'Use the role IDs intake, applicant, and maintainer. Admission removes only applicant and adds only maintainer. It preserves all other roles.',
@@ -1022,7 +1022,7 @@ export async function checkCollectiveAuthoring({ directory, runtime, origin, tok
     }
   } finally {
     await stop()
-    for (const [name, value] of Object.entries({ OMNICOG_RUNTIME_URL: saved.url, OMNICOG_RUNTIME_TOKEN: saved.token })) {
+    for (const [name, value] of Object.entries({ MEROCOSM_RUNTIME_URL: saved.url, MEROCOSM_RUNTIME_TOKEN: saved.token })) {
       if (value === undefined) delete process.env[name]
       else process.env[name] = value
     }

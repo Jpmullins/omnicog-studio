@@ -24,7 +24,7 @@ export function swarmMcpServer({ allowedRuns, allowedTemplates, providerId, work
   { allowedRuns: Set<string>; allowedTemplates?: Set<string>; providerId?: string; workspace?: string; sample?: boolean;
     socketPath?: string; scope?: string; getRun?: (id: string) => Run | undefined; drafts?: DraftAccess }) {
   const started = new Set<string>()
-  const server = new McpServer({ name: 'omnicog', version: '0.1.0' })
+  const server = new McpServer({ name: 'merocosm', version: '0.1.0' })
   const show = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] })
   const readable = (id: string) => (sample && id === 'sample') || allowedRuns.has(id) || started.has(id)
   const canRead = async (id: string) => readable(id) || Boolean(drafts && (await drafts.runs()).includes(id))
@@ -43,7 +43,7 @@ export function swarmMcpServer({ allowedRuns, allowedTemplates, providerId, work
     }
   }
 
-  registerAppResource(server, 'Omnicog swarm viewer', swarmAppUri, {
+  registerAppResource(server, 'Merocosm swarm viewer', swarmAppUri, {
     description: 'Interactive 3D observation and replay for a shared swarm.',
     _meta: { ui: { csp: {} } },
   }, async () => {
@@ -69,8 +69,8 @@ export function swarmMcpServer({ allowedRuns, allowedTemplates, providerId, work
     const draftSecurity = scope && drafts.scope ? { securitySchemes: [{ type: 'oauth2', scopes: [scope, drafts.scope] }] } : {}
     const draftResult = (result: McpDraftStatus) => ({ ...show(result), structuredContent: result })
     server.registerTool('draft_swarm', {
-      title: 'Send a swarm draft to Omnicog',
-      description: 'Propose a swarm objective for the operator to edit and review in Omnicog. The draft stays pending until the operator starts the reviewed plan. Use swarm_draft_status to follow the decision.',
+      title: 'Send a swarm draft to Merocosm',
+      description: 'Propose a swarm objective for the operator to edit and review in Merocosm. The draft stays pending until the operator starts the reviewed plan. Use swarm_draft_status to follow the decision.',
       inputSchema: mcpDraftInput, outputSchema: mcpDraftStatusSchema,
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
       _meta: draftSecurity,
@@ -85,7 +85,7 @@ export function swarmMcpServer({ allowedRuns, allowedTemplates, providerId, work
   }
 
   if (allowedTemplates) server.registerTool('list_templates', {
-    description: 'List Omnicog workflow templates approved for this MCP connection.',
+    description: 'List Merocosm workflow templates approved for this MCP connection.',
     inputSchema: {},
   }, async () => {
     const { templates } = await call<Snapshot>('/snapshot', undefined, socketPath)
@@ -149,10 +149,10 @@ export function swarmMcpServer({ allowedRuns, allowedTemplates, providerId, work
 }
 
 export async function runMcp(onClose?: () => void) {
-  const scope = z.uuid().optional().parse(process.env.OMNICOG_MCP_DRAFT_SCOPE || undefined)
-  const server = swarmMcpServer({ sample: true, allowedRuns: list(process.env.OMNICOG_MCP_RUNS),
-    allowedTemplates: list(process.env.OMNICOG_MCP_TEMPLATES), providerId: process.env.OMNICOG_MCP_PROVIDER,
-    workspace: z.uuid().optional().parse(process.env.OMNICOG_MCP_VIEW || undefined), drafts: scope ? {
+  const scope = z.uuid().optional().parse(process.env.MEROCOSM_MCP_DRAFT_SCOPE || undefined)
+  const server = swarmMcpServer({ sample: true, allowedRuns: list(process.env.MEROCOSM_MCP_RUNS),
+    allowedTemplates: list(process.env.MEROCOSM_MCP_TEMPLATES), providerId: process.env.MEROCOSM_MCP_PROVIDER,
+    workspace: z.uuid().optional().parse(process.env.MEROCOSM_MCP_VIEW || undefined), drafts: scope ? {
       submit: draft => call<McpDraftStatus>('/mcp-drafts', { type: 'submit', scope, draft }),
       status: id => call<McpDraftStatus>('/mcp-drafts', { type: 'status', scope, id }),
       runs: () => call<string[]>('/mcp-drafts', { type: 'runs', scope }),

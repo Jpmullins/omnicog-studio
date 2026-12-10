@@ -4,11 +4,11 @@ import test from 'node:test'
 import { Euler, Matrix4, Vector3 } from 'three'
 import type { InstancedMesh } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
-import { meadowButterfly, meadowCapacity, meadowRoutes, sampleMeadowFlight } from "@omnicog/worlds/ui/luma-meadow"
-import type { PlaceLibrary } from "@omnicog/worlds/ui/organization-place-models"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
+import { meadowButterfly, meadowCapacity, meadowRoutes, sampleMeadowFlight } from "@merocosm/worlds/ui/luma-meadow"
+import type { PlaceLibrary } from "@merocosm/worlds/ui/organization-place-models"
 
 test('The meadow uses authored flower positions and one shared batch per butterfly primitive', async () => {
   const items = stampSitePreset('pollinator-garden', 1, 0, 0, 'meadow', 20)!

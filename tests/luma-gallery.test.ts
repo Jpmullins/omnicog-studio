@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { stat } from 'node:fs/promises'
 import test from 'node:test'
-import { findGalleryAssets, galleryEntries, galleryGroupLabels } from "@omnicog/worlds/shared/luma-gallery"
-import { placeAssetIds } from "@omnicog/worlds/shared/place-assets"
-import { roomFurnishingIds } from "@omnicog/worlds/shared/room-furnishing-catalog"
-import { siteKitIds } from "@omnicog/worlds/shared/luma-site-kit"
-import { sitePresetIds } from "@omnicog/worlds/shared/luma-site-presets"
+import { findGalleryAssets, galleryEntries, galleryGroupLabels } from "@merocosm/worlds/shared/luma-gallery"
+import { placeAssetIds } from "@merocosm/worlds/shared/place-assets"
+import { roomFurnishingIds } from "@merocosm/worlds/shared/room-furnishing-catalog"
+import { siteKitIds } from "@merocosm/worlds/shared/luma-site-kit"
+import { sitePresetIds } from "@merocosm/worlds/shared/luma-site-presets"
 
 test('The gallery includes the authored placement catalogs and has packaged files for every entry', async () => {
   assert.equal(new Set(galleryEntries.map(entry => entry.id)).size, galleryEntries.length)

@@ -19,13 +19,13 @@ import type { GoogleWorkspaceClient } from './google-workspace-oauth.js'
 import { openGoogleWorkspaceService } from './google-workspace-mcp.js'
 import type { GoogleWorkspaceConnection, ReviewWorkspace } from './google-workspace-mcp.js'
 
-export const appScheme = 'omnicog-app'
+export const appScheme = 'merocosm-app'
 const appUrl = (id: string) => appScheme + '://' + id + '.sandbox/proxy'
 const timeout = { timeout: 25_000 }
 const MAX_HTML = 4_000_000
 const linearServerId = createHash('sha256').update(linearMcpEndpoint).digest('hex')
 const slackServerId = createHash('sha256').update(slackMcpEndpoint).digest('hex')
-const googleServerId = createHash('sha256').update('Omnicog Google Workspace').digest('hex')
+const googleServerId = createHash('sha256').update('Merocosm Google Workspace').digest('hex')
 const googleServices = Object.keys(googleWorkspaceEndpoints) as GoogleWorkspaceService[]
 
 // This document is served from its own origin. It relays messages only between its
@@ -99,9 +99,9 @@ export class McpApps {
   private readonly profiles = new Map<string, McpProfile>()
   private readonly credentialNeeds = new Map<string, AppServer['needs']>()
   private readonly notices = new Map<string, string>()
-  private readonly defaultSlackClient = slackClientId.safeParse(process.env.OMNICOG_SLACK_CLIENT_ID).data
-  private readonly defaultGoogleClient = googleWorkspaceClient.safeParse({ id: process.env.OMNICOG_GOOGLE_WORKSPACE_CLIENT_ID,
-    secret: process.env.OMNICOG_GOOGLE_WORKSPACE_CLIENT_SECRET }).data
+  private readonly defaultSlackClient = slackClientId.safeParse(process.env.MEROCOSM_SLACK_CLIENT_ID).data
+  private readonly defaultGoogleClient = googleWorkspaceClient.safeParse({ id: process.env.MEROCOSM_GOOGLE_WORKSPACE_CLIENT_ID,
+    secret: process.env.MEROCOSM_GOOGLE_WORKSPACE_CLIENT_SECRET }).data
   private loaded?: Promise<void>
   private restoring?: AbortController
   private profilesReadable = true
@@ -249,7 +249,7 @@ export class McpApps {
 
   private notify() { this.persistence?.changed(this.list().servers ?? []) }
   private saveProfiles() {
-    if (!this.profilesReadable) throw new Error('Omnicog could not read the saved MCP servers.')
+    if (!this.profilesReadable) throw new Error('Merocosm could not read the saved MCP servers.')
     return this.persistence?.store.save([...this.profiles.values()])
   }
 
@@ -324,7 +324,7 @@ export class McpApps {
           headers: bearer ? { authorization: 'Bearer ' + bearer } : {}, redirect: 'error', signal,
         },
       })
-      client = new Client({ name: 'Omnicog', version: '0.1.0' }, {
+      client = new Client({ name: 'Merocosm', version: '0.1.0' }, {
         capabilities: { extensions: { 'io.modelcontextprotocol/ui': { mimeTypes: [RESOURCE_MIME_TYPE] } } },
       })
       await client.connect(transport, { ...timeout, signal })
@@ -354,7 +354,7 @@ export class McpApps {
         const saved = await this.persistence?.store.writeCredential(id, { url: url.href, ...updated })
         if (!saved) throw new Error()
       } catch {
-        this.notices.set(id, 'Omnicog could not save the refreshed credentials.')
+        this.notices.set(id, 'Merocosm could not save the refreshed credentials.')
         this.notify()
       }
     }
@@ -407,7 +407,7 @@ export class McpApps {
         const auth = slack ? 'slack' : bearer ? 'bearer' : oauth?.tokens() ? 'oauth' : 'none'
         try {
           const protectedEndpoint = Boolean(url.search)
-          if (!this.profilesReadable) throw new Error('Omnicog could not read the saved MCP servers.')
+          if (!this.profilesReadable) throw new Error('Merocosm could not read the saved MCP servers.')
           this.profiles.set(id, { id, name, endpoint: displayEndpoint(url), privateEndpoint: protectedEndpoint, auth, enabled: true })
           await this.saveProfiles()
           if ((auth !== 'none' || protectedEndpoint) && (auth !== 'oauth' || authorization)) {
@@ -419,7 +419,7 @@ export class McpApps {
           oauth?.remember(state => keepCredential({ oauth: state }))
           slack?.remember(state => keepCredential({ slack: state }))
         } catch {
-          this.notices.set(id, 'Connected, but Omnicog could not save this server.')
+          this.notices.set(id, 'Connected, but Merocosm could not save this server.')
         }
       }
       return this.list()
@@ -455,7 +455,7 @@ export class McpApps {
       if (!this.persistence || signal.aborted || !this.profiles.has(id) ||
           this.connecting.get(id)?.cancel !== cancel && this.connections.get(id)?.cancel !== cancel) return
       if (!await this.persistence.store.writeCredential(id, { url: googleWorkspaceEndpoints.Drive, google: state }).catch(() => false)) {
-        this.notices.set(id, 'Omnicog could not save the Google Workspace credentials in the system keyring.')
+        this.notices.set(id, 'Merocosm could not save the Google Workspace credentials in the system keyring.')
         this.notify()
       }
     }
@@ -501,13 +501,13 @@ export class McpApps {
       if (prior) void this.closeConnection(prior)
       if (this.persistence) {
         try {
-          if (!this.profilesReadable) throw new Error('Omnicog could not read the saved MCP servers.')
+          if (!this.profilesReadable) throw new Error('Merocosm could not read the saved MCP servers.')
           this.profiles.set(id, { id, name, endpoint, privateEndpoint: false, auth: 'google', enabled: true })
           await this.saveProfiles()
           await keepCredential(authorization.snapshot())
           authorization.remember(keepCredential)
         } catch {
-          this.notices.set(id, 'Connected, but Omnicog could not save this server.')
+          this.notices.set(id, 'Connected, but Merocosm could not save this server.')
         }
       }
       return this.list()

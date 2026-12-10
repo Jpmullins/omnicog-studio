@@ -10,16 +10,16 @@ import { call } from '../src/daemon/transport.js'
 import type { Snapshot } from '../src/shared/protocol.js'
 
 test('The daemon announces readiness over IPC after it can serve snapshots', { timeout: 15_000 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'omnicog-ready-'))
+  const directory = await mkdtemp(join(tmpdir(), 'merocosm-ready-'))
   const child = fork(fileURLToPath(new URL('../src/daemon/server.js', import.meta.url)), [], {
-    env: { ...process.env, OMNICOG_DATA_DIR: directory },
+    env: { ...process.env, MEROCOSM_DATA_DIR: directory },
     stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
   })
   const exit = once(child, 'exit')
   try {
     const [message] = await once(child, 'message', { signal: AbortSignal.timeout(8_000) })
     assert.deepEqual(message, { type: 'runtime-ready' })
-    const snapshot = await call<Snapshot>('/snapshot', undefined, join(directory, 'omnicog.sock'), 2_000)
+    const snapshot = await call<Snapshot>('/snapshot', undefined, join(directory, 'merocosm.sock'), 2_000)
     assert.ok(snapshot.runs.some(run => run.sample))
   } finally {
     child.kill('SIGTERM')

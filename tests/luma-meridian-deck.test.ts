@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Matrix4, Scene } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles, publishedAssetMotion } from "@omnicog/worlds/shared/luma-assets"
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
+import { lumaAssetFiles, publishedAssetMotion } from "@merocosm/worlds/shared/luma-assets"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
 import { createMeridianDeck } from '../src/shared/survey-campus.js'
-import { makeCampusLighting } from "@omnicog/worlds/ui/luma-campus-lighting"
-import { makeSiteInstances, templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+import { makeCampusLighting } from "@merocosm/worlds/ui/luma-campus-lighting"
+import { makeSiteInstances, templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 const moonwatch = 'luma/moonwatch-refractor'
 const console = 'luma/meridian-chart-console'

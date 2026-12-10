@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
 import type { DesktopBridge, Provider } from '../shared/protocol.js'
 import type { WorldStarter } from '../shared/world.js'
-import { siteKit } from "@omnicog/worlds/shared/luma-site-kit"
+import { siteKit } from "@merocosm/worlds/shared/luma-site-kit"
 import { readWorldScene,sceneContents,worldSceneFileByteLimit } from '../shared/world-scene-file.js'
 import type { WorldSceneBlueprint } from '../shared/world-scene-file.js'
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 const campusStarters = {
   'generated-district': { name: 'Generated district', thumbnail: '', alt: '',

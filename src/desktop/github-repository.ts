@@ -7,7 +7,7 @@ export async function createGitHubRepository(input: { name: string; description:
   try {
     response = await fetch('https://api.github.com/user/repos', {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20_000),
-      headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'Omnicog' },
+      headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'Merocosm' },
       body: JSON.stringify({ ...input, auto_init: true }),
     })
   } catch { throw new Error('GitHub did not confirm repository creation. Check your GitHub repositories before retrying.') }

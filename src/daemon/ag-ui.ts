@@ -23,7 +23,7 @@ const bodyLimit = 400_000
 const sessionMax = 512
 const waitLimit = 12 * 60_000
 const capabilities: AgentCapabilities = {
-  identity: { name: 'Omnicog', type: 'swarm' },
+  identity: { name: 'Merocosm', type: 'swarm' },
   transport: { streaming: true, websocket: false, httpBinary: false, resumable: false },
   state: { snapshots: true, deltas: true },
   multiAgent: { supported: true, delegation: true, handoffs: true },
@@ -63,18 +63,18 @@ async function readInput(request: IncomingMessage): Promise<RunAgentInput> {
   if (!result.success) throw new RequestError(400, 'The AG-UI request has invalid input fields.')
   const input = result.data
   if (!input.runId || input.runId.length > 200 || !input.threadId || input.threadId.length > 200) throw new RequestError(400, 'Use runId and threadId values between 1 and 200 characters.')
-  if (input.protocolVersion && !/^1\.\d+$/.test(input.protocolVersion)) throw new RequestError(400, 'Omnicog supports AG-UI protocol version 1.x.')
+  if (input.protocolVersion && !/^1\.\d+$/.test(input.protocolVersion)) throw new RequestError(400, 'Merocosm supports AG-UI protocol version 1.x.')
   return input
 }
 
-const forwarded = z.object({ omnicog: z.object({
+const forwarded = z.object({ merocosm: z.object({
   observe: z.boolean().optional(),
   a2ui: z.boolean().optional(),
   topology: swarmTopologySchema.optional(),
   teamSize: swarmTeamSizeSchema.optional(),
   view: z.string().trim().min(1).max(4000).optional(),
 }).optional() })
-type Preferences = NonNullable<z.infer<typeof forwarded>['omnicog']>
+type Preferences = NonNullable<z.infer<typeof forwarded>['merocosm']>
 const reply = z.strictObject({ recipient: z.string().min(1).max(80), message: z.string().trim().min(1).max(8000) })
 
 function inputAction(session: Session, thread: Thread, input: RunAgentInput, preferences: Preferences, run?: Run): InputAction {
@@ -154,23 +154,23 @@ function runDelta(previous: RunProjection, snapshot: RunProjection): StateOperat
   const delta: StateOperations = []
   for (const [key, value] of Object.entries(fields)) {
     if (JSON.stringify(previous[key as keyof typeof fields]) !== JSON.stringify(value)) {
-      delta.push({ op: 'replace', path: '/omnicog/' + key, value })
+      delta.push({ op: 'replace', path: '/merocosm/' + key, value })
     }
   }
   if (members.length !== previous.members.length || members.some((member, index) => member.id !== previous.members[index].id)) {
-    delta.push({ op: 'replace', path: '/omnicog/members', value: members })
+    delta.push({ op: 'replace', path: '/merocosm/members', value: members })
   } else {
     for (const [index, member] of members.entries()) {
-      if (!sameFields(previous.members[index], member)) delta.push({ op: 'replace', path: '/omnicog/members/' + index, value: member })
+      if (!sameFields(previous.members[index], member)) delta.push({ op: 'replace', path: '/merocosm/members/' + index, value: member })
     }
   }
 
   const offset = previous.board.length ? previous.board.findIndex(post => post.id === board[0]?.id) : 0
   const retained = offset >= 0 ? previous.board.slice(offset) : []
   if (offset >= 0 && retained.length <= board.length && retained.every((post, index) => sameFields(post, board[index]))) {
-    for (let index = 0; index < offset; index += 1) delta.push({ op: 'remove', path: '/omnicog/board/0' })
-    for (const post of board.slice(retained.length)) delta.push({ op: 'add', path: '/omnicog/board/-', value: post })
-  } else delta.push({ op: 'replace', path: '/omnicog/board', value: board })
+    for (let index = 0; index < offset; index += 1) delta.push({ op: 'remove', path: '/merocosm/board/0' })
+    for (const post of board.slice(retained.length)) delta.push({ op: 'add', path: '/merocosm/board/-', value: post })
+  } else delta.push({ op: 'replace', path: '/merocosm/board', value: board })
   return delta
 }
 
@@ -240,7 +240,7 @@ export class AgUiBridge {
     const connection = { url: '', token: randomBytes(32).toString('base64url'), grant }
     const server = createServer({ requestTimeout: 30_000 }, (request, response) => {
       void this.request(session, request, response).catch(() => {
-        if (!response.headersSent) json(response, 500, { error: 'Omnicog could not handle the AG-UI request.' })
+        if (!response.headersSent) json(response, 500, { error: 'Merocosm could not handle the AG-UI request.' })
         else response.destroy()
       })
     })
@@ -262,7 +262,7 @@ export class AgUiBridge {
     this.session = undefined
     if (!session) return
     for (const response of session.responses) {
-      response.end(encoder.encode({ type: EventType.RUN_ERROR, code: 'BRIDGE_CLOSED', message: 'The Omnicog AG-UI connection was closed.' }))
+      response.end(encoder.encode({ type: EventType.RUN_ERROR, code: 'BRIDGE_CLOSED', message: 'The Merocosm AG-UI connection was closed.' }))
     }
     await new Promise<void>(resolve => {
       session.server.close(() => resolve())
@@ -290,11 +290,11 @@ export class AgUiBridge {
     }
     const expected = Buffer.from('Bearer ' + session.connection.token)
     const credential = Buffer.from(request.headers.authorization ?? '')
-    if (credential.length !== expected.length || !timingSafeEqual(credential, expected)) return json(response, 401, { error: 'Use the bearer token shown in Omnicog Connections.' })
+    if (credential.length !== expected.length || !timingSafeEqual(credential, expected)) return json(response, 401, { error: 'Use the bearer token shown in Merocosm Connections.' })
     if (request.method === 'GET' && [endpoint, endpoint + '/capabilities'].includes(request.url ?? '')) return json(response, 200, {
       ...capabilities,
       humanInTheLoop: { interrupts: session.connection.grant.access === 'run' },
-      custom: { omnicog: { access: session.connection.grant.access, a2uiVersion: '1.0', a2uiDefault: session.connection.grant.a2ui === true,
+      custom: { merocosm: { access: session.connection.grant.access, a2uiVersion: '1.0', a2uiDefault: session.connection.grant.a2ui === true,
         canGenerateView: session.connection.grant.access === 'run', workspace: session.workspace?.name } },
     })
     if (request.url !== endpoint) return json(response, 404, { error: 'Unknown AG-UI endpoint.' })
@@ -311,8 +311,8 @@ export class AgUiBridge {
       const known = runId ? this.store.getRun(runId) : undefined
       if (runId && !known) throw new RequestError(404, 'The swarm attached to this thread is no longer available.')
       const settings = forwarded.safeParse(input.forwardedProps ?? {})
-      if (!settings.success) throw new RequestError(400, 'Omnicog view or swarm settings are invalid.')
-      preferences = settings.data.omnicog ?? {}
+      if (!settings.success) throw new RequestError(400, 'Merocosm view or swarm settings are invalid.')
+      preferences = settings.data.merocosm ?? {}
       action = inputAction(session, thread, input, preferences, known)
       session.accepted.add(input.runId)
       session.threads.set(input.threadId, thread)
@@ -352,7 +352,7 @@ export class AgUiBridge {
         if (generated) disconnected.signal.throwIfAborted()
         await this.advance(grant, thread, action, input, preferences)
         const localId = grant.access === 'observe' ? grant.runId : thread.localRunId
-        if (!localId) throw new Error('Omnicog did not create a swarm for this thread.')
+        if (!localId) throw new Error('Merocosm did not create a swarm for this thread.')
         if (generated) thread.workspace = generated
         if (action.type === 'view' && generated) {
           thread.submitted.add(action.id)
@@ -429,7 +429,7 @@ export class AgUiBridge {
           if (!run) throw new Error('The swarm is no longer available.')
           const snapshot = projectRun(run)
           const delta = previous ? runDelta(previous, snapshot) : []
-          if (!previous) send({ type: EventType.STATE_SNAPSHOT, snapshot: { omnicog: snapshot } })
+          if (!previous) send({ type: EventType.STATE_SNAPSHOT, snapshot: { merocosm: snapshot } })
           else if (delta.length) send({ type: EventType.STATE_DELTA, delta })
           if (view.render && (!previous || delta.length)) {
             if (view.workspace) {

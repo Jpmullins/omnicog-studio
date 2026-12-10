@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { RemoteExecution, WorkerStatus } from "../shared/workers.js"
-import { Modal } from "@omnicog/worlds/ui/Modal"
+import { Modal } from "@merocosm/worlds/ui/Modal"
 
 export function ExecutionSettings({ workers, execution, save, close }: {
   workers: WorkerStatus[]; execution?: RemoteExecution; save: (pool?: RemoteExecution) => void; close: () => void

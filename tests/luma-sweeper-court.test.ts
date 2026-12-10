@@ -2,12 +2,12 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { lumaAssetFiles } from "@omnicog/worlds/shared/luma-assets"
-import { planWalkwayRoutes } from "@omnicog/worlds/shared/luma-pedestrian-route"
-import { stampSitePreset } from "@omnicog/worlds/shared/luma-site-presets"
+import { lumaAssetFiles } from "@merocosm/worlds/shared/luma-assets"
+import { planWalkwayRoutes } from "@merocosm/worlds/shared/luma-pedestrian-route"
+import { stampSitePreset } from "@merocosm/worlds/shared/luma-site-presets"
 import { attachedSweeperDock, makeSweepers, sweeperAsset, sweeperClip, sweeperCourt, sweeperCourts,
-  sweeperDock } from "@omnicog/worlds/ui/luma-sweeper-court"
-import { templatesForPlace } from "@omnicog/worlds/ui/organization-place-models"
+  sweeperDock } from "@merocosm/worlds/ui/luma-sweeper-court"
+import { templatesForPlace } from "@merocosm/worlds/ui/organization-place-models"
 
 test('Pebble courts retain their dock and connected crossings through all four rotations', () => {
   for (const turn of [0, 1, 2, 3] as const) {

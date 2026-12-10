@@ -17,7 +17,7 @@ export async function verifyOrganizationScale({ evaluate, cdp, waitFor, evidence
   async function sample(name, change) {
     await evaluate(`(() => {
       const probe = { started: performance.now(), last: performance.now(), frames: [], stats: [], longTasks: [], hiddenFrames: 0 }
-      window.__omnicogScaleProbe = probe
+      window.__merocosmScaleProbe = probe
       const tick = now => { probe.frames.push(now - probe.last);probe.last = now;if (document.hidden) probe.hiddenFrames++;probe.frame = requestAnimationFrame(tick) }
       probe.frame = requestAnimationFrame(tick)
       probe.timer = setInterval(() => { const value = document.querySelector('.organization-map')?.dataset.renderStats;if (value) probe.stats.push(JSON.parse(value)) }, 500)
@@ -29,7 +29,7 @@ export async function verifyOrganizationScale({ evaluate, cdp, waitFor, evidence
       const at = Date.now();await change(index);changes.push({ index, elapsedMs: Date.now() - start, durationMs: Date.now() - at })
     }
     const remaining = start + 20000 - Date.now();if (remaining > 0) await delay(remaining)
-    const raw = await evaluate(`(() => { const probe = window.__omnicogScaleProbe;cancelAnimationFrame(probe.frame);clearInterval(probe.timer);probe.observer?.disconnect();const value = { durationMs: performance.now() - probe.started, frames: probe.frames, stats: probe.stats, longTasks: probe.longTasks, hiddenFrames: probe.hiddenFrames, longTasksSupported: !!probe.observer };delete window.__omnicogScaleProbe;return value })()`)
+    const raw = await evaluate(`(() => { const probe = window.__merocosmScaleProbe;cancelAnimationFrame(probe.frame);clearInterval(probe.timer);probe.observer?.disconnect();const value = { durationMs: performance.now() - probe.started, frames: probe.frames, stats: probe.stats, longTasks: probe.longTasks, hiddenFrames: probe.hiddenFrames, longTasksSupported: !!probe.observer };delete window.__merocosmScaleProbe;return value })()`)
     await writeFile(join(evidence, 'scale-' + name + '-observations.json'), JSON.stringify(raw, null, 2))
     const frames = [...raw.frames].sort((a, b) => a - b), resources = key => raw.stats.map(stat => stat[key])
     assert(raw.stats.length >= 20 && frames.length >= 60, 'The sustained scenario must actually render and sample')
@@ -48,15 +48,15 @@ export async function verifyOrganizationScale({ evaluate, cdp, waitFor, evidence
   }
   const phases = []
   await chooseWorld('packaged-large-community', 1000)
-  phases.push(await sample('city-metadata', index => evaluate(`(async () => { const state = await window.omnicog.society({ type: 'read', id: 'packaged-large-community' });await window.omnicog.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [{ type: 'setAgentLimits', target: 'unit-1000-company', scope: 'subtree', limits: { maxOutputTokens: ${2048} + ${index} } }] }) })()`)))
+  phases.push(await sample('city-metadata', index => evaluate(`(async () => { const state = await window.merocosm.society({ type: 'read', id: 'packaged-large-community' });await window.merocosm.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [{ type: 'setAgentLimits', target: 'unit-1000-company', scope: 'subtree', limits: { maxOutputTokens: ${2048} + ${index} } }] }) })()`)))
   const created = await evaluate(`(async () => {
     const started = performance.now(), id = 'packaged-scale-agents'
-    let result = await window.omnicog.society({ type: 'create', society: { version: 1, id, name: 'Sustained agent scale', revision: 0, links: [], nodes: [
+    let result = await window.merocosm.society({ type: 'create', society: { version: 1, id, name: 'Sustained agent scale', revision: 0, links: [], nodes: [
       { id: 'root', name: 'Community', kind: 'community', appearance: { landscape: 'bare' }, budget: { inputTokens: 1000000000, outputTokens: 1000000000, inferenceCalls: 100000, toolCalls: 0, costMicros: 0 } }
     ] } })
     // Exercise ordinary bounded authoring requests rather than bypassing the
     // daemon's request-size limit to seed a large definition directly in SQL.
-    for (let start = 0; start < 9999; start += 750) result = await window.omnicog.society({ type: 'edit', id, revision: result.society.revision,
+    for (let start = 0; start < 9999; start += 750) result = await window.merocosm.society({ type: 'edit', id, revision: result.society.revision,
       operations: Array.from({ length: Math.min(750, 9999 - start) }, (_, offset) => { const index = start + offset;return { type: 'putNode', node: {
         id: 'scale-' + index, name: 'Scale agent ' + index, parentId: 'root', kind: 'agent', agent: { role: index % 10 === 0 ? 'reviewer' : 'author', providerId: 'package-audit', family: index % 10 === 0 ? 'review' : 'work', instruction: 'Evaluate supplied evidence.' }
       } } }) })
@@ -64,7 +64,7 @@ export async function verifyOrganizationScale({ evaluate, cdp, waitFor, evidence
   })()`)
   assert.equal(created.definitions, 10000);assert.equal(created.executions, 0)
   await chooseWorld('packaged-scale-agents', 9999)
-  const metadata = index => evaluate(`(async () => { const state = await window.omnicog.society({ type: 'read', id: 'packaged-scale-agents' });await window.omnicog.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [{ type: 'setAgentLimits', target: 'scale-9998', scope: 'self', limits: { maxInputTokens: 32000 + ${index} } }] }) })()`)
+  const metadata = index => evaluate(`(async () => { const state = await window.merocosm.society({ type: 'read', id: 'packaged-scale-agents' });await window.merocosm.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [{ type: 'setAgentLimits', target: 'scale-9998', scope: 'self', limits: { maxInputTokens: 32000 + ${index} } }] }) })()`)
   phases.push(await sample('agent-overview-metadata', metadata))
   await evaluate(`(() => { const input = document.querySelector('.organization-toolbar input');input.focus();input.select() })()`)
   await cdp('Input.insertText', { text: 'Scale agent 9998' })
@@ -72,11 +72,11 @@ export async function verifyOrganizationScale({ evaluate, cdp, waitFor, evidence
   await waitFor('close detail for the final saved agent', () => evaluate(`(() => { const value = JSON.parse(document.querySelector('.organization-map')?.dataset.renderStats || '{}');return value.selected === 'scale-9998' && value.characterAssets > 0 })()`))
   phases.push(await sample('agent-focus-metadata', index => metadata(index + 3)))
   phases.push(await sample('agent-visual-edits', index => evaluate(`(async () => {
-    const state = await window.omnicog.society({ type: 'read', id: 'packaged-scale-agents' }), node = state.society.nodes.find(node => node.id === 'scale-9998')
+    const state = await window.merocosm.society({ type: 'read', id: 'packaged-scale-agents' }), node = state.society.nodes.find(node => node.id === 'scale-9998')
     const changed = ${index} === 1 ? { ...node, name: 'Scale agent 9998 revised' } : ${index} === 2 ? { ...node, position: { x: 922.5, z: 941.5, floor: 0 } } : { ...node, appearance: { ...node.appearance, character: 'lab-c', skinTone: 'brown' } }
-    await window.omnicog.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [{ type: 'putNode', node: changed }] })
+    await window.merocosm.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [{ type: 'putNode', node: changed }] })
   })()`)))
-  const saved = await evaluate(`(async () => { const result = await window.omnicog.society({ type: 'read', id: 'packaged-scale-agents' });return { agent: result.society.nodes.find(node => node.id === 'scale-9998'), executions: result.executions.length } })()`)
+  const saved = await evaluate(`(async () => { const result = await window.merocosm.society({ type: 'read', id: 'packaged-scale-agents' });return { agent: result.society.nodes.find(node => node.id === 'scale-9998'), executions: result.executions.length } })()`)
   assert.equal(saved.agent.name, 'Scale agent 9998 revised');assert.equal(saved.agent.agent.maxInputTokens, 32006);assert.equal(saved.agent.appearance.skinTone, 'brown');assert.equal(saved.executions, 0)
   const beforeDrag = await evaluate(`JSON.parse(document.querySelector('.organization-map').dataset.renderStats)`)
   await evaluate(`(() => {
@@ -89,12 +89,12 @@ export async function verifyOrganizationScale({ evaluate, cdp, waitFor, evidence
   const canvas = await evaluate(`(() => { const rect = document.querySelector('.organization-map canvas').getBoundingClientRect();return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, left: rect.left, top: rect.top, width: rect.width, height: rect.height } })()`)
   await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', x: canvas.x, y: canvas.y, button: 'left', buttons: 1, clickCount: 1 })
   await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: canvas.x + 8, y: canvas.y + 4, buttons: 1 })
-  await evaluate(`(async () => { const state = await window.omnicog.society({ type: 'read', id: 'packaged-scale-agents' });await window.omnicog.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [{ type: 'setAgentLimits', target: 'scale-9998', scope: 'self', limits: { maxOutputTokens: 2123 } }] }) })()`)
+  await evaluate(`(async () => { const state = await window.merocosm.society({ type: 'read', id: 'packaged-scale-agents' });await window.merocosm.society({ type: 'edit', id: state.society.id, revision: state.society.revision, operations: [{ type: 'setAgentLimits', target: 'scale-9998', scope: 'self', limits: { maxOutputTokens: 2123 } }] }) })()`)
   await waitFor('the concurrent limit edit visible during the drag', () => evaluate(`document.querySelector('.organization-focus-context')?.textContent.includes('2,123 output tokens')`))
   await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: canvas.x + 35, y: canvas.y + 16, buttons: 1 })
   await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', x: canvas.x + 35, y: canvas.y + 16, button: 'left', buttons: 0, clickCount: 1 })
   const moved = await waitFor('a real moved agent preserving the concurrent limit change', () => evaluate(`(async () => {
-    const state = await window.omnicog.society({ type: 'read', id: 'packaged-scale-agents' }), node = state.society.nodes.find(node => node.id === 'scale-9998')
+    const state = await window.merocosm.society({ type: 'read', id: 'packaged-scale-agents' }), node = state.society.nodes.find(node => node.id === 'scale-9998')
     return node.position && (Math.abs(node.position.x - 922.5) > .1 || Math.abs(node.position.z - 941.5) > .1) && node.agent.maxOutputTokens === 2123 ? { position: node.position, outputLimit: node.agent.maxOutputTokens } : null
   })()`))
   const afterDrag = await waitFor('the moved agent scene without context replacement', () => evaluate(`(() => { const value = JSON.parse(document.querySelector('.organization-map')?.dataset.renderStats || '{}');return value.sceneBuilds > ${beforeDrag.sceneBuilds} ? value : null })()`))
